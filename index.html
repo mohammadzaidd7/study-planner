@@ -1170,6 +1170,59 @@
   @media(max-width:759px){
     .overlay{backdrop-filter:none;-webkit-backdrop-filter:none}
   }
+
+  /* ---------- Profile, onboarding & personalised dashboard ---------- */
+  .profile-menu-wrap{margin-left:auto;position:relative;flex:0 0 auto}
+  .avatar-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);padding:2px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  .avatar{border-radius:50%;display:inline-grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#64D2FF,var(--blue,#0071E3));color:#fff;font-weight:750;flex:0 0 auto;text-transform:uppercase}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar-sm{width:40px;height:40px;font-size:15px}.avatar-md{width:56px;height:56px;font-size:20px}
+  .avatar-lg{width:88px;height:88px;font-size:32px}.avatar-xl{width:112px;height:112px;font-size:40px}
+  .avatar svg{width:55%;height:55%}
+  .profile-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,calc(100vw - 32px));z-index:80;border-radius:22px;padding:10px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.18);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+  .profile-menu[hidden]{display:none}
+  .profile-menu-head{display:flex;gap:12px;align-items:center;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;min-width:0}
+  .profile-menu-head strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .profile-menu-head span{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .profile-menu button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;text-align:left;padding:12px 10px;border-radius:13px;cursor:pointer;min-height:46px}
+  .profile-menu button:hover,.profile-menu button:focus-visible{background:color-mix(in srgb,var(--blue,#0071E3) 10%,transparent)}
+  .profile-menu .menu-note{color:var(--muted);font-size:13px;font-weight:600}
+  .greeting{display:flex;gap:16px;align-items:center}
+  .greeting .greet-text{min-width:0}
+  .profile-prompt{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px}
+  .profile-prompt p{margin:3px 0 0;color:var(--muted)}
+  .personal-grid{margin-bottom:20px}
+  .exam-big{font-size:clamp(38px,7vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:8px 0}
+  .exam-big small{font-size:17px;letter-spacing:0;color:var(--muted);font-weight:650}
+  .profile-hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .profile-hero h2{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:-.03em}
+  .profile-hero p{color:var(--muted);margin:5px 0 0}
+  .avatar-editor{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:6px 0 20px}
+  .avatar-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .avatar-status{color:var(--muted);font-size:14px;min-height:20px}
+  .profile-section-title{font-size:19px;margin:26px 0 4px}
+  .onboarding-overlay{align-items:center}
+  .onboarding-sheet{width:min(680px,100%);max-height:calc(100dvh - 24px);overflow:auto;border-radius:28px;padding:clamp(22px,5vw,42px)}
+  .onboarding-progress{display:flex;gap:7px;margin:0 0 28px}
+  .onboarding-progress i{height:5px;flex:1;border-radius:99px;background:var(--line)}
+  .onboarding-progress i.on{background:var(--blue,#0071E3)}
+  .onboarding-sheet h2{font-size:clamp(30px,6vw,44px);letter-spacing:-.035em;line-height:1.05;margin:8px 0 12px}
+  .onboarding-sheet .lead{color:var(--muted);font-size:17px;line-height:1.55;margin:0 0 24px}
+  .onboarding-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .onboarding-actions .btn{flex:1;min-width:130px}
+  .onboarding-skip{width:100%;margin-top:8px}
+  .ob-subjects{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 18px}
+  .ob-subjects .chip[aria-pressed="true"]{background:var(--blue,#0071E3);color:#fff;border-color:transparent}
+  .ob-centre{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .notif-row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  @media(max-width:560px){
+    .topbar{gap:12px}.topbar h1{font-size:27px}.brand-mark{width:40px;height:40px;flex-basis:40px}
+    .greeting{align-items:flex-start}.greeting .avatar-md{width:48px;height:48px;font-size:18px}
+    .onboarding-sheet{border-radius:24px 24px 0 0;max-height:calc(100dvh - 10px)}
+    .profile-hero{gap:14px}.avatar-lg{width:72px;height:72px;font-size:27px}
+  }
+  @media(prefers-reduced-motion:reduce){.profile-menu,.onboarding-sheet{transition:none!important}}
+  .topbar .dateline{display:none}
 </style>
 </head>
 <body>
@@ -1196,11 +1249,23 @@
       <h1>Studify</h1>
       <div class="dateline" id="headerDate"></div>
     </div>
-    <div class="account-chip">
-      <span class="pill" id="syncStatus" role="status">Synced</span>
-      <span class="account-email" id="headerEmail"></span>
-      <button type="button" class="btn small cmd-btn" data-action="open-palette" aria-label="Open command palette (Control or Command K)">Search <kbd>Ctrl K</kbd></button>
-      <button type="button" class="btn small" data-action="logout">Log out</button>
+    <div class="profile-menu-wrap">
+      <button type="button" class="avatar-btn" id="avatarBtn" data-action="profile-menu" aria-label="Open profile menu" aria-haspopup="menu" aria-expanded="false">
+        <span class="avatar avatar-sm" id="headerAvatar" aria-hidden="true"></span>
+      </button>
+      <div class="profile-menu" id="profileMenu" role="menu" aria-label="Profile menu" hidden>
+        <div class="profile-menu-head">
+          <span class="avatar avatar-md" id="menuAvatar" aria-hidden="true"></span>
+          <div style="min-width:0"><strong id="menuName">Your profile</strong><span id="menuEmail">Loading account…</span><span id="headerEmail" hidden></span></div>
+        </div>
+        <button type="button" role="menuitem" data-action="profile-nav" data-view="profile">My Profile</button>
+        <button type="button" role="menuitem" data-action="profile-edit">Edit Profile</button>
+        <button type="button" role="menuitem" data-action="profile-settings">Settings</button>
+        <button type="button" role="menuitem" data-action="open-palette">Search <span class="menu-note">Ctrl K</span></button>
+        <button type="button" role="menuitem" data-action="sync-now">Sync status <span class="menu-note" id="syncStatus" role="status">Synced</span></button>
+        <button type="button" role="menuitem" data-action="profile-backup">Backup &amp; Restore</button>
+        <button type="button" role="menuitem" data-action="logout">Log Out</button>
+      </div>
     </div>
   </header>
 
@@ -1239,6 +1304,10 @@
       <span class="nav-label">Calendar</span>
     </button>
     <span class="nav-side-label" aria-hidden="true">Account</span>
+    <button type="button" role="tab" class="nav-secondary" data-action="nav" data-view="profile" aria-selected="false" aria-label="My profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span class="nav-label">Profile</span>
+    </button>
     <button type="button" role="tab" class="nav-more" id="navMoreBtn" data-action="nav" data-view="more" aria-selected="false" aria-haspopup="dialog" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
       <span class="nav-label">More</span>
@@ -1249,6 +1318,11 @@
     <!-- TODAY -->
     <section class="view active" id="view-today" aria-label="Today">
       <div id="welcome"></div>
+      <div id="profilePrompt"></div>
+      <div class="grid-2 personal-grid" id="personalWidgets">
+        <article class="card" id="academicOverview"></article>
+        <article class="card" id="examCountdown"></article>
+      </div>
       <div class="grid-2 wide-left" style="margin-top:0">
         <article class="card">
           <h2>Today&rsquo;s progress</h2>
@@ -1396,6 +1470,7 @@
           <button type="button" class="chip" data-action="timer-duration" data-minutes="25" aria-pressed="true">25 min</button>
           <button type="button" class="chip" data-action="timer-duration" data-minutes="45" aria-pressed="false">45 min</button>
           <button type="button" class="chip" data-action="timer-duration" data-minutes="60" aria-pressed="false">60 min</button>
+          <button type="button" class="chip" data-action="timer-duration" data-minutes="90" aria-pressed="false">90 min</button>
         </div>
         <div class="timer-wrap">
           <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
@@ -1447,8 +1522,20 @@
         </div>
       </div>
 
-      <article class="card" id="moreAccount">
-        <h2>Your account</h2>
+      <article class="card" id="moreProfile">
+        <h2>My Profile</h2>
+        <div class="profile-hero" style="margin-bottom:6px">
+          <span class="avatar avatar-md" id="moreAvatar" aria-hidden="true"></span>
+          <div style="min-width:0"><strong id="moreProfileName" style="font-size:19px">Your profile</strong><p id="moreProfileMeta">Name, photo and academic details.</p></div>
+        </div>
+        <div class="backup-actions">
+          <button type="button" class="btn primary" data-action="profile-nav" data-view="profile">View profile</button>
+          <button type="button" class="btn" data-action="profile-edit">Edit profile</button>
+        </div>
+      </article>
+
+      <article class="card" id="moreAccount" style="margin-top:16px">
+        <h2>Account &amp; security</h2>
         <p class="sub">Signed in as <strong id="moreEmail">Loading account…</strong>. Your entries sync to your cloud account, so you can log in on another phone or tablet and pick up where you left off. Sync needs an internet connection; changes made offline save on this device and sync when you are back online.</p>
         <p class="sub" id="syncDetail" role="status"></p>
         <div class="backup-actions">
@@ -1478,7 +1565,7 @@
       </article>
 
       <article class="card" id="moreSettings" style="margin-top:16px">
-        <h2>Study goals &amp; settings</h2>
+        <h2>Appearance &amp; study preferences</h2>
         <p class="sub">Set daily and weekly study targets. Progress is measured from your completed sessions and shown on the dashboard and in Analytics. A study day for your streak is any day with at least one completed session.</p>
         <div class="field">
           <label id="appearanceLabel">Appearance</label>
@@ -1505,8 +1592,18 @@
         </form>
       </article>
 
+      <article class="card" id="moreNotifications" style="margin-top:16px">
+        <h2>Notifications</h2>
+        <div class="notif-row">
+          <div style="max-width:560px"><strong>Study reminders</strong>
+          <p class="sub" style="margin:4px 0 0">While Studify is open in this browser, get a notification when a planned session is due to start. This is not background push — reminders only arrive while the app is open and notifications are allowed.</p>
+          <p class="sub" id="notifStatus" role="status" style="margin:6px 0 0"></p></div>
+          <button type="button" class="btn" id="notifToggle" data-action="notifications-toggle" aria-pressed="false">Turn on</button>
+        </div>
+      </article>
+
       <article class="card" id="moreBackup" style="margin-top:16px">
-        <h2>Backup</h2>
+        <h2>Data, backup &amp; restore</h2>
         <p class="sub">Your subjects, sessions, syllabus checklist and chat save automatically and sync to your cloud account. A backup file is an extra safety copy you can restore from, or use to move entries if you ever change accounts.</p>
         <div class="backup-actions">
           <button type="button" class="btn primary" data-action="export">
@@ -1560,6 +1657,68 @@
         <p class="sub" style="margin-top:18px"><strong>Delete cloud data and log out</strong> removes your planner data from your cloud account and this device, then logs you out. Your login stays, so you can sign in again to an empty planner.</p>
         <p class="sub">Neither action can be undone — export a backup first if you might want your entries back.</p>
         <button type="button" class="btn danger" data-action="delete-cloud-data">Delete cloud data and log out</button>
+      </article>
+    </section>
+
+
+    <!-- PROFILE -->
+    <section class="view" id="view-profile" aria-label="My profile">
+      <div class="section-head"><div><h2>My Profile</h2><p>Your personal student profile — private to your account and synced across your devices.</p></div></div>
+      <article class="card">
+        <div class="profile-hero">
+          <span class="avatar avatar-lg" id="profileHeroAvatar" aria-hidden="true"></span>
+          <div style="min-width:0"><h2 id="profileHeroName">Your profile</h2><p id="profileHeroMeta">Add your name and academic details to personalise Studify.</p></div>
+        </div>
+        <form id="profileForm" novalidate>
+          <div class="form-error" id="profileError" role="alert"></div>
+          <div class="avatar-editor">
+            <span class="avatar avatar-lg" id="pfAvatarPreview" aria-hidden="true"></span>
+            <div>
+              <div class="avatar-actions">
+                <button type="button" class="btn" data-action="avatar-upload">Upload photo</button>
+                <button type="button" class="btn" data-action="avatar-remove" id="avatarRemoveBtn">Remove photo</button>
+              </div>
+              <p class="avatar-status" id="avatarStatus" role="status">PNG, JPEG or WebP up to 5 MB. It is cropped, resized and stored privately in your account.</p>
+              <input type="file" id="pfAvatarFile" accept="image/png,image/jpeg,image/webp" class="visually-hidden" aria-label="Choose a profile photo">
+            </div>
+          </div>
+          <h3 class="profile-section-title">Basic information</h3>
+          <div class="form-grid two">
+            <div class="field"><label for="pfFullName">Full name</label><input type="text" id="pfFullName" autocomplete="name" maxlength="80" placeholder="Your full name"></div>
+            <div class="field"><label for="pfDisplayName">Display name <span class="hint">(used in your greeting)</span></label><input type="text" id="pfDisplayName" autocomplete="nickname" maxlength="40" placeholder="What should Studify call you?"></div>
+          </div>
+          <div class="field"><label for="pfEmail">Email address</label><input type="email" id="pfEmail" readonly aria-readonly="true"></div>
+          <div class="field"><label for="pfBio">Short bio <span class="hint">(optional)</span></label><textarea id="pfBio" rows="3" maxlength="280" placeholder="A line about you and your goals"></textarea></div>
+          <h3 class="profile-section-title">Academic information</h3>
+          <div class="form-grid two">
+            <div class="field"><label for="pfClassGrade">Class or grade</label><input type="text" id="pfClassGrade" maxlength="40" placeholder="e.g. Class 10"></div>
+            <div class="field"><label for="pfBoard">Education board</label><input type="text" id="pfBoard" maxlength="60" placeholder="e.g. CBSE, ICSE, State board"></div>
+            <div class="field"><label for="pfSchool">School name <span class="hint">(optional)</span></label><input type="text" id="pfSchool" maxlength="100" autocomplete="organization"></div>
+            <div class="field"><label for="pfStream">Stream <span class="hint">(if applicable)</span></label><input type="text" id="pfStream" maxlength="60" placeholder="e.g. Science, Commerce, Humanities"></div>
+            <div class="field"><label for="pfAcademicYear">Academic year</label><input type="text" id="pfAcademicYear" maxlength="30" placeholder="e.g. 2026–27"></div>
+            <div class="field"><label for="pfTargetYear">Target examination year</label><input type="number" id="pfTargetYear" min="2020" max="2100" step="1" inputmode="numeric" placeholder="e.g. 2027"></div>
+          </div>
+          <div class="field"><label>Selected subjects</label><div id="pfSubjects" class="sub"></div>
+            <button type="button" class="btn small" data-action="nav" data-view="subjects">Manage subjects</button></div>
+          <h3 class="profile-section-title">Examination</h3>
+          <div class="form-grid two">
+            <div class="field"><label for="pfTargetExam">Target examination</label><input type="text" id="pfTargetExam" maxlength="80" placeholder="e.g. Board exams, JEE, NEET"></div>
+            <div class="field"><label for="pfExamName">Exam countdown name</label><input type="text" id="pfExamName" maxlength="80" placeholder="e.g. Maths board exam"></div>
+            <div class="field"><label for="pfExamDate">Exam date</label><input type="date" id="pfExamDate"></div>
+          </div>
+          <h3 class="profile-section-title">Study preferences</h3>
+          <div class="form-grid two">
+            <div class="field"><label for="pfDailyGoal">Daily study goal <span class="hint">(minutes)</span></label><input type="number" id="pfDailyGoal" min="5" max="1440" step="5" inputmode="numeric"></div>
+            <div class="field"><label for="pfWeeklyGoal">Weekly study goal <span class="hint">(minutes)</span></label><input type="number" id="pfWeeklyGoal" min="5" max="10080" step="10" inputmode="numeric"></div>
+            <div class="field"><label for="pfPreferredDuration">Preferred focus duration <span class="hint">(minutes)</span></label>
+              <select id="pfPreferredDuration"><option value="15">15 minutes</option><option value="25">25 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></div>
+          </div>
+          <div class="field"><label for="pfAcademicGoals">Personal academic goals</label><textarea id="pfAcademicGoals" rows="3" maxlength="500" placeholder="What are you working towards this year?"></textarea></div>
+          <div class="sheet-actions" style="justify-content:flex-start">
+            <button type="submit" class="btn primary">Save profile</button>
+            <button type="button" class="btn" data-action="reopen-onboarding">Redo setup</button>
+          </div>
+        </form>
       </article>
     </section>
 
@@ -1732,11 +1891,17 @@
       <button type="button" class="more-item" data-action="more-nav" data-view="analytics" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="more-text"><span class="more-label">Analytics</span><span class="more-sub">Trends & goals</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="calendar" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="more-text"><span class="more-label">Calendar</span><span class="more-sub">Month & day view</span></span></button>
       <p class="more-group">Account & data</p>
+      <button type="button" class="more-item" data-action="more-nav" data-view="profile" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">My Profile</span><span class="more-sub">Name, photo &amp; academic details</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreAccount" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">Account</span><span class="more-sub">Sync & password</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreSettings" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="more-text"><span class="more-label">Settings & goals</span><span class="more-sub">Daily & weekly targets</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreBackup" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span><span class="more-text"><span class="more-label">Backup & restore</span><span class="more-sub">Export & import</span></span></button>
     </div>
   </div>
+</div>
+
+<!-- Onboarding -->
+<div class="overlay onboarding-overlay" id="onboardingOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+  <div class="sheet onboarding-sheet"><div id="onboardingContent"></div></div>
 </div>
 
 <!-- Command palette -->
@@ -1860,7 +2025,72 @@
       weeklyGoalMinutes: clamp(raw.weeklyGoalMinutes, DEFAULT_SETTINGS.weeklyGoalMinutes, 5, 10080)
     };
   }
-  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[], settings:cleanSettings(null) }; }
+  function cleanProfile(raw){
+    raw=(raw&&typeof raw==="object")?raw:{};
+    function str(v,max){ return String(v==null?"":v).trim().slice(0,max); }
+    var year=Math.round(Number(raw.targetYear));
+    var dur=Math.round(Number(raw.preferredDuration));
+    var avatar=typeof raw.avatar==="string"?raw.avatar:"";
+    /* Avatar lives in the user's private JSONB row as a small data URL.
+       Cap it hard so a crafted backup cannot bloat sync. */
+    if(!/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(avatar) || avatar.length>160000) avatar="";
+    var notif=(raw.notifications&&typeof raw.notifications==="object")?raw.notifications:{};
+    return {
+      fullName:str(raw.fullName,80), displayName:str(raw.displayName,40),
+      bio:str(raw.bio,280), classGrade:str(raw.classGrade,40), board:str(raw.board,60),
+      school:str(raw.school,100), stream:str(raw.stream,60), academicYear:str(raw.academicYear,30),
+      targetExam:str(raw.targetExam,80),
+      targetYear:(year>=2020&&year<=2100)?year:null,
+      examName:str(raw.examName,80),
+      examDate:parseDate(raw.examDate)?raw.examDate:"",
+      preferredDuration:[15,25,45,60,90].indexOf(dur)>=0?dur:25,
+      academicGoals:str(raw.academicGoals,500),
+      onboarded:raw.onboarded===true, onboardingSkipped:raw.onboardingSkipped===true,
+      avatar:avatar, notifications:{ reminders:notif.reminders===true }
+    };
+  }
+  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[], settings:cleanSettings(null), profile:cleanProfile(null) }; }
+  function profileOf(data){ return cleanProfile(data&&data.profile); }
+  function profileHasInfo(pr){
+    return !!(pr.fullName||pr.displayName||pr.classGrade||pr.board||pr.school||pr.stream||
+      pr.targetExam||pr.examDate||pr.avatar);
+  }
+  function hasEntriesIn(d){ return !!(d&&(d.subjects.length||d.sessions.length||d.syllabus.length)); }
+  function onboardingEligibleIn(d){
+    if(!d) return false;
+    var pr=profileOf(d);
+    if(pr.onboarded||pr.onboardingSkipped) return false;
+    if(hasEntriesIn(d)) return false; /* existing users are never forced */
+    if(profileHasInfo(pr)) return false;
+    return true;
+  }
+  function greetingNameIn(d){
+    var pr=profileOf(d);
+    if(pr.displayName) return pr.displayName;
+    if(pr.fullName) return pr.fullName.split(/\s+/)[0];
+    return ""; /* never the email prefix */
+  }
+  function initialsFor(name){
+    var parts=String(name||"").trim().split(/\s+/).filter(Boolean);
+    if(!parts.length) return "";
+    var first=parts[0].charAt(0), last=parts.length>1?parts[parts.length-1].charAt(0):"";
+    return (first+last).toUpperCase();
+  }
+  function examCountdownIn(pr,today){
+    pr=cleanProfile(pr);
+    if(!pr.examDate) return { state:"none", days:null, name:pr.examName||pr.targetExam||"", date:"" };
+    var days=daysBetween(today,pr.examDate);
+    return { state:days>0?"future":(days===0?"today":"past"), days:days,
+      name:pr.examName||pr.targetExam||"Your exam", date:pr.examDate };
+  }
+  function validateAvatarFile(file){
+    if(!file) return { ok:false, error:"Choose an image first." };
+    if(["image/png","image/jpeg","image/webp"].indexOf(file.type)<0)
+      return { ok:false, error:"That file type is not supported. Use a PNG, JPEG or WebP image." };
+    if(file.size>5*1024*1024)
+      return { ok:false, error:"That image is over 5 MB. Choose a smaller photo." };
+    return { ok:true, error:"" };
+  }
   function cleanSubject(raw){
     if(!raw || typeof raw !== "object") return null;
     var name = String(raw.name||"").trim();
@@ -1944,6 +2174,7 @@
     });
     out.chat = cleanChat(raw.chat);
     out.settings = cleanSettings(raw.settings);
+    out.profile = cleanProfile(raw.profile);
     return out;
   }
   function dataIsEmpty(d){
@@ -2248,15 +2479,10 @@
     return (session && session.user && session.user.email) ? String(session.user.email).trim() : "";
   }
   function accountDisplayName(){
-    var name = (session && session.user && session.user.name) ? String(session.user.name).trim() : "";
-    if(name) return name;
-    var email = accountEmail();
-    if(email){
-      var local = email.split("@")[0].replace(/[._-]+/g," ").trim();
-      if(local) return local.charAt(0).toUpperCase() + local.slice(1);
-    }
-    return "";
+    /* Chosen display/full name only — never the email prefix. */
+    return greetingNameIn(state);
   }
+  function profile(){ return profileOf(state); }
   function accountLabel(){
     var email = accountEmail();
     if(email) return email;
@@ -2269,6 +2495,43 @@
     if(header) header.textContent = accountEmail();
     var more = $("moreEmail");
     if(more) more.textContent = accountLabel();
+    var menuEmail=$("menuEmail");
+    if(menuEmail) menuEmail.textContent = accountEmail() || accountLabel();
+    var pfEmail=$("pfEmail");
+    if(pfEmail && document.activeElement!==pfEmail) pfEmail.value = accountEmail();
+    renderProfileChrome();
+  }
+  var PERSON_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+  function avatarInnerHTML(pr){
+    pr=pr||profile();
+    if(pr.avatar) return '<img src="'+pr.avatar+'" alt="">';
+    var ini=initialsFor(pr.displayName||pr.fullName);
+    return ini?esc(ini):PERSON_ICON;
+  }
+  function setAvatarEl(id,pr){
+    var el=$(id); if(el) el.innerHTML=avatarInnerHTML(pr);
+  }
+  function profileMetaLine(pr){
+    var bits=[];
+    if(pr.classGrade) bits.push(pr.classGrade);
+    if(pr.board) bits.push(pr.board);
+    if(pr.stream) bits.push(pr.stream);
+    if(pr.school) bits.push(pr.school);
+    return bits.join(" · ");
+  }
+  function renderProfileChrome(){
+    var pr=profile();
+    ["headerAvatar","menuAvatar","moreAvatar","profileHeroAvatar"].forEach(function(id){ setAvatarEl(id,pr); });
+    var name=pr.displayName||pr.fullName||"Your profile";
+    var menuName=$("menuName"); if(menuName) menuName.textContent=name;
+    var heroName=$("profileHeroName"); if(heroName) heroName.textContent=name;
+    var heroMeta=$("profileHeroMeta");
+    if(heroMeta) heroMeta.textContent=profileMetaLine(pr)||pr.bio||"Add your name and academic details to personalise Studify.";
+    var moreName=$("moreProfileName"); if(moreName) moreName.textContent=name;
+    var moreMeta=$("moreProfileMeta");
+    if(moreMeta) moreMeta.textContent=profileMetaLine(pr)||"Name, photo and academic details.";
+    var btn=$("avatarBtn");
+    if(btn) btn.setAttribute("aria-label","Open profile menu for "+name);
   }
   var APPEARANCE_KEY="studify-appearance";
   function appearancePref(){
@@ -2313,22 +2576,10 @@
         }
       }catch(e){}
     }
-    /* First login on a device that had the older on-device version:
-       adopt those entries locally; they will push to the account. */
-    for(var i=0;i<LEGACY_KEYS.length;i++){
-      try{
-        var legacyRaw = storageGet(LEGACY_KEYS[i]);
-        if(!legacyRaw) continue;
-        var legacy = cleanData(JSON.parse(legacyRaw));
-        if(!dataIsEmpty(legacy)){
-          state = legacy;
-          cacheMeta = { dirty:true, localUpdatedAt:new Date().toISOString(), cloudUpdatedAt:"" };
-          writeCache();
-          LEGACY_KEYS.forEach(storageRemove);
-          return;
-        }
-      }catch(e){}
-    }
+    /* Legacy on-device keys have no account owner recorded, so they are
+       deliberately NOT adopted into whichever account signs in next —
+       that could reveal one person's entries to another on a shared
+       device. Per-account cache above is the only local source. */
   }
   function markChanged(){
     cacheMeta.dirty = true;
@@ -2375,6 +2626,7 @@
       return session.access_token;
     });
   }
+  var syncSucceeded=false;
   function syncNow(){
     if(!unlocked || !session || !isConfigured()) return Promise.resolve();
     if(!isOnline()){ setSyncState("offline"); return Promise.resolve(); }
@@ -2392,6 +2644,7 @@
           renderAll();
           renderChat();
           setSyncState("synced");
+          syncSucceeded=true;
           return null;
         }
         if(decision === "push"){
@@ -2401,6 +2654,7 @@
             var savedAt = Array.isArray(result) && result.length && result[0].updated_at
               ? result[0].updated_at : updatedAt;
             cacheMeta.cloudUpdatedAt = savedAt;
+            syncSucceeded=true;
             if(cacheMeta.localUpdatedAt === updatedAt){
               cacheMeta.dirty = false;
               cacheMeta.localUpdatedAt = savedAt;
@@ -2417,9 +2671,11 @@
         cacheMeta.cloudUpdatedAt = row ? (row.updated_at || cacheMeta.cloudUpdatedAt) : cacheMeta.cloudUpdatedAt;
         writeCache();
         setSyncState("synced");
+        syncSucceeded=true;
         return null;
       });
     }).catch(function(err){
+      syncSucceeded=false;
       if(err && (err.status === 401 || err.status === 400)){
         /* Session no longer valid: keep the local cache, ask to log in again. */
         session = null;
@@ -2432,6 +2688,7 @@
       }
     }).then(function(){
       syncInFlight = false;
+      if(syncSucceeded) maybeShowOnboarding();
     });
   }
 
@@ -2451,7 +2708,7 @@
     if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
   }
   function closeOverlays(){
-    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay","paletteOverlay"].forEach(function(id){
+    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay","paletteOverlay","onboardingOverlay"].forEach(function(id){
       var el=$(id); if(el) el.classList.remove("open");
     });
     var btn=$("navMoreBtn");
@@ -2966,9 +3223,13 @@
       '<div class="stat"><div class="num">'+overdueCount+'</div><div class="lbl">Overdue session'+(overdueCount===1?"":"s")+'</div></div>';
 
     var welcome=$("welcome");
-    var greetName=accountDisplayName().split(" ")[0];
-    var greeting='<section class="greeting" aria-label="Greeting"><h2>'+esc(greetingForHour(new Date().getHours()))+
-      (greetName?', '+esc(greetName):'')+'</h2><p>'+esc(fmtDateLong(today))+'</p></section>';
+    var greetName=greetingNameIn(state);
+    var pr=profile();
+    var greetSub=profileMetaLine(pr)||"Your personal study space.";
+    var greeting='<section class="greeting" aria-label="Greeting">'+
+      '<span class="avatar avatar-md" aria-hidden="true">'+avatarInnerHTML(pr)+'</span>'+
+      '<div class="greet-text"><h2>'+esc(greetingForHour(new Date().getHours()))+
+      (greetName?', '+esc(greetName):'')+'</h2><p>'+esc(greetSub)+' · '+esc(fmtDateLong(today))+'</p></div></section>';
     if(state.subjects.length===0 && state.sessions.length===0){
       welcome.innerHTML=greeting+'<article class="card welcome"><h2>Welcome to Studify</h2>'+
         '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your schedule, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in More → Chat.</p>'+
@@ -3221,9 +3482,9 @@
   }
   /* Hash routing: #schedule is the public name for the timetable view. */
   var VIEW_HASH={today:"today",timetable:"schedule",subjects:"subjects",focus:"focus",
-    syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more"};
+    syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more",profile:"profile"};
   var HASH_VIEW={today:"today",schedule:"timetable",timetable:"timetable",subjects:"subjects",
-    focus:"focus",syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more"};
+    focus:"focus",syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more",profile:"profile"};
   function viewFromHash(hash){
     var key=String(hash||"").replace(/^#/,"").split(/[?&]/)[0].toLowerCase();
     return HASH_VIEW[key]||null;
@@ -3470,8 +3731,9 @@
 
   function renderAll(){
     renderAccount();
-    [renderToday,renderDashboardExtras,renderTimetable,renderSessions,renderSubjects,renderSyllabus,
-     renderRevisionPanel,renderAnalytics,renderCalendar,renderFocusSubjects,renderFocusHistory,renderGoalsForm]
+    [renderToday,renderDashboardExtras,renderPersonalDashboard,renderTimetable,renderSessions,renderSubjects,renderSyllabus,
+     renderRevisionPanel,renderAnalytics,renderCalendar,renderFocusSubjects,renderFocusHistory,renderGoalsForm,
+     function(){ renderProfileForm(false); }]
      .forEach(function(fn){ try{ fn(); }catch(e){ if(window.console) console.error(e); } });
     renderAccount();
     setSyncState(syncState);
@@ -3480,6 +3742,419 @@
     markChanged();
     renderAll();
     if(msg) toast(msg);
+  }
+
+  /* ---------- Profile, onboarding, personalised dashboard ---------- */
+  var profileAvatarDraft=null; /* null = unchanged */
+  var profileFormDirty=false;
+  var onboardingStep=0, onboardingDraft=null, onboardingChecked=false, onboardingReopen=false;
+  var notifiedReminders={};
+  function promptDismissKey(){ return session?("studify-profile-prompt-dismissed-"+session.user.id):null; }
+  function renderPersonalDashboard(){
+    var pr=profile(), set=settings(), today=todayStr();
+    var prompt=$("profilePrompt");
+    if(prompt){
+      var dismissed=false;
+      try{ dismissed=!!storageGet(promptDismissKey()||""); }catch(e){}
+      var showPrompt=unlocked&&!pr.displayName&&!pr.fullName&&!dismissed&&
+        (pr.onboarded||pr.onboardingSkipped||hasEntriesIn(state)||profileHasInfo(pr));
+      prompt.innerHTML=showPrompt
+        ? '<article class="card profile-prompt"><div><strong>Complete your profile</strong>'+
+          '<p>Add your name, photo and academic details so Studify greets you properly.</p></div>'+
+          '<div class="backup-actions"><button type="button" class="btn primary" data-action="profile-complete">Complete profile</button>'+
+          '<button type="button" class="btn" data-action="prompt-dismiss">Not now</button></div></article>'
+        : "";
+    }
+    var pw=$("personalWidgets");
+    if(pw) pw.hidden=!hasEntriesIn(state)&&!profileHasInfo(pr);
+    var acad=$("academicOverview");
+    if(acad){
+      var rows=[];
+      rows.push(countRowHTML("Subjects", state.subjects.length?state.subjects.map(function(x){return x.name;}).join(", "):"None yet"));
+      if(pr.classGrade||pr.board) rows.push(countRowHTML("Class & board",[pr.classGrade,pr.board].filter(Boolean).join(" · ")));
+      if(pr.stream) rows.push(countRowHTML("Stream",pr.stream));
+      if(pr.targetExam||pr.targetYear) rows.push(countRowHTML("Academic target",[pr.targetExam,pr.targetYear].filter(Boolean).join(" · ")));
+      rows.push(countRowHTML("Daily goal",fmtMinutes(set.dailyGoalMinutes)));
+      rows.push(countRowHTML("Weekly goal",fmtMinutes(set.weeklyGoalMinutes)));
+      var syl=syllabusStatsIn(state);
+      rows.push(countRowHTML("Syllabus",syl.total?(syl.done+" of "+syl.total+" chapters · "+syl.pct+"%"):"No chapters yet"));
+      acad.innerHTML='<h2>Academic overview</h2><p class="sub">'+
+        esc(profileMetaLine(pr)||"Your subjects, targets and goals at a glance.")+
+        '</p><div class="mini-rows">'+rows.join("")+'</div>';
+    }
+    var examEl=$("examCountdown");
+    if(examEl){
+      var cd=examCountdownIn(pr,today);
+      if(cd.state==="none"){
+        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">Add an examination date and Studify will count down the days for you.</p>'+
+          '<button type="button" class="btn" data-action="exam-setup">Set up exam countdown</button>';
+      }else if(cd.state==="future"){
+        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
+          '<div class="exam-big">'+cd.days+' <small>day'+(cd.days===1?"":"s")+' to go</small></div>'+
+          '<button type="button" class="btn small" data-action="exam-setup">Edit exam</button>';
+      }else if(cd.state==="today"){
+        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
+          '<div class="exam-big">Today</div><p class="sub">Exam day is here. Good luck — you have prepared for this.</p>';
+      }else{
+        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">'+esc(cd.name)+' was on '+esc(fmtDateLong(cd.date))+'.</p>'+
+          '<p class="sub">That date has passed — update it for your next examination.</p>'+
+          '<button type="button" class="btn" data-action="exam-setup">Update exam date</button>';
+      }
+    }
+    renderNotifications();
+  }
+  function renderProfileForm(force){
+    var form=$("profileForm"); if(!form) return;
+    if(profileFormDirty&&!force) return;
+    var pr=profile(), set=settings();
+    profileAvatarDraft=pr.avatar;
+    var vals={pfFullName:pr.fullName,pfDisplayName:pr.displayName,pfBio:pr.bio,pfClassGrade:pr.classGrade,
+      pfBoard:pr.board,pfSchool:pr.school,pfStream:pr.stream,pfAcademicYear:pr.academicYear,
+      pfTargetYear:pr.targetYear||"",pfTargetExam:pr.targetExam,pfExamName:pr.examName,pfExamDate:pr.examDate,
+      pfDailyGoal:set.dailyGoalMinutes,pfWeeklyGoal:set.weeklyGoalMinutes,
+      pfPreferredDuration:String(pr.preferredDuration),pfAcademicGoals:pr.academicGoals,pfEmail:accountEmail()};
+    Object.keys(vals).forEach(function(id){ var el=$(id); if(el) el.value=vals[id]; });
+    var prev=$("pfAvatarPreview");
+    if(prev) prev.innerHTML=avatarInnerHTML({avatar:profileAvatarDraft,displayName:pr.displayName,fullName:pr.fullName});
+    var rm=$("avatarRemoveBtn"); if(rm) rm.hidden=!profileAvatarDraft;
+    var subj=$("pfSubjects");
+    if(subj) subj.textContent=state.subjects.length
+      ? state.subjects.map(function(x){return x.name;}).join(", ")
+      : "No subjects selected yet. Add them in Subjects or during setup.";
+    profileFormDirty=false;
+  }
+  function collectProfileForm(){
+    function v(id){ var el=$(id); return el?el.value:""; }
+    return {
+      fullName:v("pfFullName"),displayName:v("pfDisplayName"),bio:v("pfBio"),
+      classGrade:v("pfClassGrade"),board:v("pfBoard"),school:v("pfSchool"),stream:v("pfStream"),
+      academicYear:v("pfAcademicYear"),targetYear:v("pfTargetYear"),targetExam:v("pfTargetExam"),
+      examName:v("pfExamName"),examDate:v("pfExamDate"),preferredDuration:v("pfPreferredDuration"),
+      academicGoals:v("pfAcademicGoals"),
+      dailyGoal:v("pfDailyGoal"),weeklyGoal:v("pfWeeklyGoal")
+    };
+  }
+  function validateProfileValues(vals){
+    if(vals.fullName&&!vals.fullName.trim()) return "Full name cannot be only spaces.";
+    if(vals.displayName&&!vals.displayName.trim()) return "Display name cannot be only spaces.";
+    if(vals.examDate&&!parseDate(vals.examDate)) return "Please choose a valid exam date.";
+    if(vals.targetYear!==""&&!(Number(vals.targetYear)>=2020&&Number(vals.targetYear)<=2100))
+      return "Target examination year must be between 2020 and 2100.";
+    var dg=Math.round(Number(vals.dailyGoal)), wg=Math.round(Number(vals.weeklyGoal));
+    if(!(dg>=5&&dg<=1440)) return "Daily goal must be between 5 and 1440 minutes.";
+    if(!(wg>=5&&wg<=10080)) return "Weekly goal must be between 5 and 10080 minutes.";
+    return "";
+  }
+  function applyPreferredDuration(){
+    var dur=profile().preferredDuration;
+    if(!timer.started&&!timer.running&&timer.minutes!==dur){
+      timer.minutes=dur; timer.totalSec=dur*60; timer.remainingSec=timer.totalSec;
+      try{ renderTimer(); }catch(e){}
+    }
+  }
+  function handleProfileSubmit(e){
+    e.preventDefault();
+    var vals=collectProfileForm();
+    var err=validateProfileValues(vals);
+    if(err){ showError("profileError",err); toast(err); return; }
+    showError("profileError","");
+    var old=profile();
+    state.profile=cleanProfile({
+      fullName:vals.fullName,displayName:vals.displayName,bio:vals.bio,classGrade:vals.classGrade,
+      board:vals.board,school:vals.school,stream:vals.stream,academicYear:vals.academicYear,
+      targetExam:vals.targetExam,targetYear:vals.targetYear,examName:vals.examName,examDate:vals.examDate,
+      preferredDuration:vals.preferredDuration,academicGoals:vals.academicGoals,
+      onboarded:true,onboardingSkipped:false,
+      avatar:profileAvatarDraft===null?old.avatar:profileAvatarDraft,
+      notifications:old.notifications
+    });
+    state.settings={dailyGoalMinutes:Math.round(Number(vals.dailyGoal)),
+      weeklyGoalMinutes:Math.round(Number(vals.weeklyGoal))};
+    profileFormDirty=false;
+    applyPreferredDuration();
+    mutate("Profile saved"+(isOnline()?" and syncing to your account.":". It will sync when you reconnect."));
+    renderProfileForm(true);
+  }
+  function processAvatarFile(file,statusEl,previewEl,onDone){
+    var check=validateAvatarFile(file);
+    if(!check.ok){ if(statusEl) statusEl.textContent=check.error; toast(check.error); return; }
+    if(statusEl) statusEl.textContent="Reading photo…";
+    var reader=new FileReader();
+    reader.onerror=function(){ if(statusEl) statusEl.textContent="Could not read that photo. Try another image."; };
+    reader.onload=function(){
+      if(statusEl) statusEl.textContent="Processing photo…";
+      var img=new Image();
+      img.onerror=function(){ if(statusEl) statusEl.textContent="That image could not be opened. Try a PNG, JPEG or WebP photo."; };
+      img.onload=function(){
+        try{
+          function encode(size,quality,type){
+            var canvas=document.createElement("canvas"); canvas.width=size; canvas.height=size;
+            var ctx=canvas.getContext("2d");
+            var side=Math.min(img.naturalWidth,img.naturalHeight);
+            var sx=(img.naturalWidth-side)/2, sy=(img.naturalHeight-side)/2;
+            ctx.drawImage(img,sx,sy,side,side,0,0,size,size);
+            return canvas.toDataURL(type,quality);
+          }
+          var url=encode(256,0.82,"image/webp");
+          if(url.indexOf("data:image/webp")!==0) url=encode(256,0.82,"image/jpeg");
+          if(url.length>110000) url=encode(192,0.75,"image/jpeg");
+          if(url.length>160000) url=encode(160,0.7,"image/jpeg");
+          if(url.length>160000) throw new Error("too large after resizing");
+          if(previewEl) previewEl.innerHTML='<img src="'+url+'" alt="">';
+          if(statusEl) statusEl.textContent="Photo ready — save to keep it. Stored privately in your account.";
+          onDone(url);
+        }catch(err){
+          if(statusEl) statusEl.textContent="That photo could not be processed. Try a smaller image.";
+          toast("Profile photo could not be processed.");
+        }
+      };
+      img.src=String(reader.result||"");
+    };
+    reader.readAsDataURL(file);
+  }
+  /* Notifications: in-app reminders only, while Studify is open. */
+  function notificationPermission(){
+    try{ return ("Notification" in window)?Notification.permission:"unsupported"; }
+    catch(e){ return "unsupported"; }
+  }
+  function renderNotifications(){
+    var btn=$("notifToggle"), status=$("notifStatus");
+    if(!btn||!status) return;
+    var on=profile().notifications.reminders, perm=notificationPermission();
+    btn.textContent=on?"Turn off":"Turn on";
+    btn.setAttribute("aria-pressed",String(on));
+    status.textContent=perm==="unsupported"
+      ? "This browser does not support notifications."
+      : on?(perm==="granted"?"Reminders are on for sessions starting while Studify is open."
+          :"Reminders are on in Studify, but this browser has not allowed notifications yet.")
+        :"Reminders are off.";
+  }
+  function toggleNotifications(){
+    var pr=profile();
+    if(pr.notifications.reminders){
+      pr.notifications.reminders=false; state.profile=pr;
+      mutate("Study reminders turned off."); return;
+    }
+    function enable(){
+      var p=profile(); p.notifications.reminders=true; state.profile=p;
+      mutate("Study reminders on — while Studify is open, you will be notified when a planned session starts.");
+    }
+    if(notificationPermission()==="unsupported"){ toast("This browser does not support notifications."); return; }
+    if(notificationPermission()==="granted"){ enable(); return; }
+    try{
+      Notification.requestPermission().then(function(result){
+        if(result==="granted") enable();
+        else { toast("Notifications were not allowed in this browser. You can allow them in browser settings."); renderNotifications(); }
+      }).catch(function(){ toast("Could not request notification permission."); });
+    }catch(e){ toast("Could not request notification permission."); }
+  }
+  function checkReminders(){
+    if(!unlocked||!profile().notifications.reminders) return;
+    if(notificationPermission()!=="granted") return;
+    var now=new Date(), today=todayStr();
+    var hh=String(now.getHours()); if(hh.length<2) hh="0"+hh;
+    var mm=String(now.getMinutes()); if(mm.length<2) mm="0"+mm;
+    var current=hh+":"+mm;
+    state.sessions.forEach(function(s){
+      if(s.date!==today||s.status!=="planned"||s.startTime!==current) return;
+      var key=s.id+"|"+s.date+"|"+s.startTime;
+      if(notifiedReminders[key]) return;
+      notifiedReminders[key]=true;
+      try{
+        new Notification("Studify study session",{
+          body:sessionSubjectName(s)+" · "+fmtMinutes(s.duration)+" planned now.",
+          tag:"studify-"+key
+        });
+      }catch(e){}
+    });
+  }
+  setInterval(checkReminders,30000);
+  /* Profile menu */
+  function closeProfileMenu(){
+    var menu=$("profileMenu"), btn=$("avatarBtn");
+    if(menu) menu.hidden=true;
+    if(btn) btn.setAttribute("aria-expanded","false");
+  }
+  function toggleProfileMenu(){
+    var menu=$("profileMenu"), btn=$("avatarBtn");
+    if(!menu) return;
+    var opening=menu.hidden;
+    menu.hidden=!opening;
+    if(btn) btn.setAttribute("aria-expanded",String(opening));
+    if(opening){
+      renderAccount();
+      var first=menu.querySelector("button");
+      if(first) setTimeout(function(){ try{first.focus();}catch(e){} },40);
+    }
+  }
+  function gotoMoreSection(id){
+    closeProfileMenu(); switchView("more");
+    setTimeout(function(){ var t=$(id); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  }
+  /* Onboarding */
+  function newOnboardingDraft(){
+    var pr=profile(), set=settings();
+    return {
+      fullName:pr.fullName,displayName:pr.displayName,avatar:pr.avatar,
+      classGrade:pr.classGrade,board:pr.board,school:pr.school,stream:pr.stream,
+      subjects:state.subjects.map(function(x){return x.name;}),customSubject:"",
+      targetExam:pr.targetExam,targetYear:pr.targetYear||"",examName:pr.examName,examDate:pr.examDate,
+      dailyGoal:set.dailyGoalMinutes,weeklyGoal:set.weeklyGoalMinutes
+    };
+  }
+  function openOnboarding(step,reopen){
+    if(!unlocked) return;
+    onboardingReopen=!!reopen;
+    onboardingDraft=newOnboardingDraft();
+    onboardingStep=step||0;
+    closeProfileMenu();
+    openOverlay("onboardingOverlay");
+    renderOnboarding();
+  }
+  function maybeShowOnboarding(){
+    if(!unlocked||onboardingChecked) return;
+    onboardingChecked=true;
+    if(onboardingEligibleIn(state)) openOnboarding(0,false);
+  }
+  function obValue(id){ var el=$(id); return el?el.value:""; }
+  function collectOnboardingStep(){
+    if(!onboardingDraft) onboardingDraft=newOnboardingDraft();
+    var d=onboardingDraft;
+    if(onboardingStep===1){ d.fullName=obValue("obFullName"); d.displayName=obValue("obDisplayName"); }
+    else if(onboardingStep===2){
+      d.classGrade=obValue("obClassGrade"); d.board=obValue("obBoard");
+      d.school=obValue("obSchool"); d.stream=obValue("obStream");
+    }else if(onboardingStep===3){ d.customSubject=obValue("obCustomSubject"); }
+    else if(onboardingStep===4){
+      d.targetExam=obValue("obTargetExam"); d.targetYear=obValue("obTargetYear");
+      d.examName=obValue("obExamName"); d.examDate=obValue("obExamDate");
+      d.dailyGoal=obValue("obDailyGoal"); d.weeklyGoal=obValue("obWeeklyGoal");
+    }
+    return d;
+  }
+  function validateOnboardingStep(){
+    var d=collectOnboardingStep();
+    if(onboardingStep===1){
+      if(d.fullName&&!d.fullName.trim()) return "Full name cannot be only spaces.";
+      if(d.displayName&&!d.displayName.trim()) return "Display name cannot be only spaces.";
+    }
+    if(onboardingStep===4){
+      if(d.examDate&&!parseDate(d.examDate)) return "Please choose a valid exam date.";
+      if(d.targetYear!==""&&!(Number(d.targetYear)>=2020&&Number(d.targetYear)<=2100))
+        return "Target year must be between 2020 and 2100.";
+      var dg=Math.round(Number(d.dailyGoal)), wg=Math.round(Number(d.weeklyGoal));
+      if(!(dg>=5&&dg<=1440)) return "Daily goal must be between 5 and 1440 minutes.";
+      if(!(wg>=5&&wg<=10080)) return "Weekly goal must be between 5 and 10080 minutes.";
+    }
+    return "";
+  }
+  function applyOnboardingDraft(createSubjects){
+    var d=collectOnboardingStep(), old=profile();
+    state.profile=cleanProfile({
+      fullName:d.fullName,displayName:d.displayName,bio:old.bio,classGrade:d.classGrade,
+      board:d.board,school:d.school,stream:d.stream,academicYear:old.academicYear,
+      targetExam:d.targetExam,targetYear:d.targetYear,examName:d.examName,examDate:d.examDate,
+      preferredDuration:old.preferredDuration,academicGoals:old.academicGoals,
+      onboarded:old.onboarded,onboardingSkipped:old.onboardingSkipped,
+      avatar:d.avatar,notifications:old.notifications
+    });
+    var dg=Math.round(Number(d.dailyGoal)), wg=Math.round(Number(d.weeklyGoal));
+    if(dg>=5&&dg<=1440&&wg>=5&&wg<=10080)
+      state.settings={dailyGoalMinutes:dg,weeklyGoalMinutes:wg};
+    if(createSubjects){
+      var names=d.subjects.slice();
+      if(d.customSubject&&d.customSubject.trim()) names.push(d.customSubject.trim());
+      names.forEach(function(name){
+        name=String(name).trim().slice(0,60);
+        if(!name) return;
+        if(state.subjects.some(function(x){return x.name.toLowerCase()===name.toLowerCase();})) return;
+        state.subjects.push({id:uid(),name:name,
+          colour:COLOURS[state.subjects.length%COLOURS.length].value,weeklyGoal:null,examDate:null});
+      });
+      d.customSubject="";
+      d.subjects=state.subjects.map(function(x){return x.name;});
+    }
+    markChanged(); renderAll();
+  }
+  function finishOnboarding(skipped){
+    applyOnboardingDraft(true);
+    var pr=profile();
+    if(skipped&&!pr.onboarded){ pr.onboardingSkipped=true; }
+    else { pr.onboarded=true; pr.onboardingSkipped=false; }
+    state.profile=pr;
+    markChanged(); renderAll();
+    closeOverlays();
+    switchView("today");
+    var name=greetingNameIn(state);
+    toast(skipped?"Setup skipped. You can complete your profile any time from your avatar menu."
+      :("Welcome to Studify"+(name?", "+name:"")+". Your study space is ready."));
+  }
+  function renderOnboarding(){
+    var box=$("onboardingContent"); if(!box) return;
+    if(!onboardingDraft) onboardingDraft=newOnboardingDraft();
+    var d=onboardingDraft, step=onboardingStep;
+    var progress='<div class="onboarding-progress" aria-hidden="true">'+
+      [0,1,2,3,4,5].map(function(i){return '<i class="'+(i<=step?"on":"")+'"></i>';}).join("")+'</div>'+
+      '<p class="sub" style="margin:-14px 0 0">Step '+(step+1)+' of 6</p>';
+    var body="", actions="";
+    if(step===0){
+      body='<div class="ob-centre"><span class="avatar avatar-xl" id="obAvatarPreview">'+avatarInnerHTML({avatar:d.avatar,displayName:d.displayName,fullName:d.fullName})+'</span>'+
+        '<h2 id="onboardingTitle">Welcome to Studify</h2>'+
+        '<p class="lead">Personalise your study space with your name, subjects and goals. Everything is private to your account, and you can skip optional steps or change anything later.</p></div>';
+      actions='<button type="button" class="btn primary" data-action="ob-next">Get started</button>';
+    }else if(step===1){
+      body='<h2 id="onboardingTitle">About you</h2><p class="lead">What should Studify call you?</p>'+
+        '<div class="avatar-editor"><span class="avatar avatar-lg" id="obAvatarPreview">'+avatarInnerHTML({avatar:d.avatar,displayName:d.displayName,fullName:d.fullName})+'</span>'+
+        '<div><div class="avatar-actions"><button type="button" class="btn" data-action="ob-avatar-upload">Upload photo</button>'+
+        (d.avatar?'<button type="button" class="btn" data-action="ob-avatar-remove">Remove</button>':"")+'</div>'+
+        '<p class="avatar-status" id="obAvatarStatus" role="status">Optional. PNG, JPEG or WebP up to 5 MB, stored privately.</p>'+
+        '<input type="file" id="obAvatarFile" accept="image/png,image/jpeg,image/webp" class="visually-hidden" aria-label="Choose a profile photo"></div></div>'+
+        '<div class="field"><label for="obFullName">Full name</label><input type="text" id="obFullName" autocomplete="name" maxlength="80" value="'+esc(d.fullName)+'"></div>'+
+        '<div class="field"><label for="obDisplayName">Display name</label><input type="text" id="obDisplayName" autocomplete="nickname" maxlength="40" value="'+esc(d.displayName)+'" placeholder="Used in your greeting"></div>';
+      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Continue</button>';
+    }else if(step===2){
+      body='<h2 id="onboardingTitle">Academic details</h2><p class="lead">This helps Studify show the right context on your dashboard.</p>'+
+        '<div class="form-grid two">'+
+        '<div class="field"><label for="obClassGrade">Class or grade</label><input type="text" id="obClassGrade" maxlength="40" value="'+esc(d.classGrade)+'" placeholder="e.g. Class 10"></div>'+
+        '<div class="field"><label for="obBoard">Education board</label><input type="text" id="obBoard" maxlength="60" value="'+esc(d.board)+'" placeholder="e.g. CBSE"></div>'+
+        '<div class="field"><label for="obSchool">School name <span class="hint">(optional)</span></label><input type="text" id="obSchool" maxlength="100" value="'+esc(d.school)+'"></div>'+
+        '<div class="field"><label for="obStream">Stream <span class="hint">(if applicable)</span></label><input type="text" id="obStream" maxlength="60" value="'+esc(d.stream)+'" placeholder="Science, Commerce…"></div></div>';
+      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Continue</button>';
+    }else if(step===3){
+      var all=SUGGESTIONS.slice();
+      d.subjects.forEach(function(n){ if(all.indexOf(n)<0) all.push(n); });
+      body='<h2 id="onboardingTitle">Your subjects</h2><p class="lead">Tap the subjects you study. You can edit them any time.</p>'+
+        '<div class="ob-subjects">'+all.map(function(n){
+          var on=d.subjects.some(function(x){return x.toLowerCase()===n.toLowerCase();});
+          return '<button type="button" class="chip" data-action="ob-subject" data-name="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+'</button>';
+        }).join("")+'</div>'+
+        '<div class="field"><label for="obCustomSubject">Add a custom subject</label><input type="text" id="obCustomSubject" maxlength="60" value="'+esc(d.customSubject)+'" placeholder="e.g. Sanskrit"></div>';
+      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Continue</button>';
+    }else if(step===4){
+      body='<h2 id="onboardingTitle">Goals &amp; exam</h2><p class="lead">Set targets that feel achievable. You can adjust them whenever you like.</p>'+
+        '<div class="form-grid two">'+
+        '<div class="field"><label for="obTargetExam">Target examination</label><input type="text" id="obTargetExam" maxlength="80" value="'+esc(d.targetExam)+'" placeholder="e.g. Board exams"></div>'+
+        '<div class="field"><label for="obTargetYear">Target year</label><input type="number" id="obTargetYear" min="2020" max="2100" inputmode="numeric" value="'+esc(d.targetYear)+'"></div>'+
+        '<div class="field"><label for="obExamName">Exam countdown name <span class="hint">(optional)</span></label><input type="text" id="obExamName" maxlength="80" value="'+esc(d.examName)+'"></div>'+
+        '<div class="field"><label for="obExamDate">Exam date <span class="hint">(optional)</span></label><input type="date" id="obExamDate" value="'+esc(d.examDate)+'"></div>'+
+        '<div class="field"><label for="obDailyGoal">Daily goal <span class="hint">(minutes)</span></label><input type="number" id="obDailyGoal" min="5" max="1440" step="5" inputmode="numeric" value="'+esc(d.dailyGoal)+'"></div>'+
+        '<div class="field"><label for="obWeeklyGoal">Weekly goal <span class="hint">(minutes)</span></label><input type="number" id="obWeeklyGoal" min="5" max="10080" step="10" inputmode="numeric" value="'+esc(d.weeklyGoal)+'"></div></div>';
+      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Finish setup</button>';
+    }else{
+      var name=d.displayName||(d.fullName?d.fullName.split(/\s+/)[0]:"");
+      body='<div class="ob-centre"><span class="avatar avatar-xl" id="obAvatarPreview">'+avatarInnerHTML({avatar:d.avatar,displayName:d.displayName,fullName:d.fullName})+'</span>'+
+        '<h2 id="onboardingTitle">You are all set'+(name?", "+esc(name):"")+'</h2>'+
+        '<p class="lead">Your personal study space is ready'+(d.subjects.length?" with "+d.subjects.length+" subject"+(d.subjects.length===1?"":"s"):"")+
+        '. Plan your first session, start a focus timer, or explore your dashboard.</p></div>';
+      actions='<button type="button" class="btn primary" data-action="ob-finish">Go to my dashboard</button>';
+    }
+    box.innerHTML=progress+body+
+      '<div class="form-error" id="obError" role="alert"></div>'+
+      '<div class="onboarding-actions">'+actions+'</div>'+
+      (step<5?'<button type="button" class="btn onboarding-skip" data-action="ob-skip-step">Skip this step</button>'+
+        '<button type="button" class="link-btn onboarding-skip" data-action="ob-skip-all">Skip setup for now</button>':"");
+    var first=box.querySelector("input:not([type=hidden])");
+    if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
   }
 
   /* ---------- Auth screens & flows ---------- */
@@ -3600,12 +4275,21 @@
   }
   function lockToLogin(message){
     stopTimerInterval();
-    renderAccount();
+    closeProfileMenu();
+    closeOverlays();
     state = emptyData();
+    cacheMeta = { dirty:false, localUpdatedAt:"", cloudUpdatedAt:"" };
+    onboardingChecked=false; onboardingDraft=null; profileAvatarDraft=null;
+    profileFormDirty=false; notifiedReminders={}; syncSucceeded=false;
+    renderAccount();
+    renderProfileForm(true);
+    renderPersonalDashboard();
+    var welcomeEl=$("welcome"); if(welcomeEl) welcomeEl.innerHTML="";
     showAuth();
     renderAuth("login", message || "");
   }
   function unlock(){
+    onboardingChecked=false; syncSucceeded=false; notifiedReminders={};
     loadCache();
     unlocked = true;
     $("authScreen").hidden = true;
@@ -3613,6 +4297,7 @@
     authNotice = "";
     renderAll();
     renderChat();
+    applyPreferredDuration();
     restoreTimer();
     switchView(viewFromHash(window.location.hash)||"today",{replace:true});
     setSyncState(isOnline() ? "saving" : "offline");
@@ -4014,7 +4699,7 @@
       exportedAt:new Date().toISOString(),
       accountEmail: session && session.user ? session.user.email : "",
       subjects:state.subjects, sessions:state.sessions,
-      syllabus:state.syllabus, chat:state.chat, settings:state.settings
+      syllabus:state.syllabus, chat:state.chat, settings:state.settings, profile:state.profile
     };
     downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),
       "studify-backup-"+todayStr()+".json");
@@ -4071,11 +4756,15 @@
      "revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList",
      "todaySub","todayBig","todayProgressText","weekSub","ttTitle","ttSummary","syllabusOverallText",
      "syllabusOverallBig","calTitle","calDayTitle","doneSub","confirmTitle","confirmMessage",
-     "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours","todayRings"].forEach(function(id){
+     "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours","todayRings",
+     "profilePrompt","academicOverview","examCountdown","menuName","menuEmail","moreProfileName",
+     "moreProfileMeta","onboardingContent","pfSubjects","notifStatus"].forEach(function(id){
       var el=clone.querySelector("#"+id);
       if(el) el.innerHTML="";
     });
     clone.querySelectorAll("input,textarea,select").forEach(function(el){ el.value=""; el.removeAttribute("value"); });
+    clone.querySelectorAll(".avatar").forEach(function(el){ el.innerHTML=""; });
+    var cloneMenu=clone.querySelector("#profileMenu"); if(cloneMenu) cloneMenu.hidden=true;
     clone.removeAttribute("data-theme");
     var toastEl=clone.querySelector("#toast");
     if(toastEl){ toastEl.classList.remove("show"); toastEl.textContent=""; }
@@ -4131,7 +4820,7 @@
 
   /* ---------- Navigation & actions ---------- */
   var currentView="today";
-  var SECONDARY_VIEWS=["syllabus","chat","analytics","calendar","more"];
+  var SECONDARY_VIEWS=["syllabus","chat","analytics","calendar","more","profile"];
   function isMobileNav(){
     try{
       return window.matchMedia("(max-width:1023px)").matches;
@@ -4159,6 +4848,7 @@
     });
     updateNavActive(view);
     if(view==="chat") renderChat();
+    if(view==="profile") renderProfileForm(false);
     if(!(opts&&opts.fromHash) && unlocked){
       var target=hashForView(view);
       if(window.location.hash!==target){
@@ -4194,6 +4884,8 @@
     return found;
   }
   document.addEventListener("click",function(e){
+    var menuEl=$("profileMenu");
+    if(menuEl&&!menuEl.hidden&&!(e.target.closest&&e.target.closest(".profile-menu-wrap"))) closeProfileMenu();
     var el=e.target.closest?e.target.closest("[data-action]"):null;
     if(!el) return;
     var action=el.getAttribute("data-action");
@@ -4215,7 +4907,7 @@
         },60);
       }
     }
-    else if(action==="logout") doLogout();
+    else if(action==="logout"){ closeProfileMenu(); doLogout(); }
     else if(action==="appearance"){
       var pref=applyAppearance(el.getAttribute("data-theme-pref"));
       toast("Appearance: "+(pref==="auto"?"Auto (follows your device)":pref.charAt(0).toUpperCase()+pref.slice(1))+".");
@@ -4341,7 +5033,8 @@
         "Every subject, session, syllabus topic and chat message in your account will be removed, and the empty planner will sync to your other devices. Export a backup first if you might want them back.",
         "Delete everything",
         function(){
-          state=emptyData();
+          var keepProfile=state.profile, keepSettings=state.settings;
+          state=emptyData(); state.profile=keepProfile; state.settings=keepSettings;
           LEGACY_KEYS.forEach(storageRemove);
           mutate("All entries deleted.");
           renderChat();
@@ -4349,7 +5042,7 @@
     }
     else if(action==="delete-cloud-data") deleteCloudData();
     else if(action==="nav-focus") switchView("focus");
-    else if(action==="open-palette") openPalette();
+    else if(action==="open-palette"){ closeProfileMenu(); openPalette(); }
     else if(action==="cal-prev"){ calCursor=shiftMonth(calCursor,-1); renderCalendar(); }
     else if(action==="cal-next"){ calCursor=shiftMonth(calCursor,1); renderCalendar(); }
     else if(action==="cal-today"){ calSelected=todayStr(); calCursor=calSelected.slice(0,8)+"01"; renderCalendar(); }
@@ -4376,6 +5069,66 @@
         else toast("Full screen is not available in this browser — the timer still works here.");
       }catch(err){ toast("Full screen could not start in this browser — the timer still works here."); }
     }
+    else if(action==="profile-menu") toggleProfileMenu();
+    else if(action==="profile-nav"){ closeProfileMenu(); switchView(el.getAttribute("data-view")||"profile"); }
+    else if(action==="profile-edit"||action==="profile-complete"){
+      closeProfileMenu(); switchView("profile");
+      setTimeout(function(){ var i=$("pfDisplayName"); if(i) i.focus(); },80);
+    }
+    else if(action==="profile-settings") gotoMoreSection("moreSettings");
+    else if(action==="profile-backup") gotoMoreSection("moreBackup");
+    else if(action==="exam-setup"){
+      switchView("profile");
+      setTimeout(function(){ var i=$("pfExamDate"); if(i){ i.scrollIntoView({behavior:"smooth",block:"center"}); i.focus(); } },80);
+    }
+    else if(action==="prompt-dismiss"){
+      var dk=promptDismissKey(); if(dk) storageSet(dk,"1");
+      renderPersonalDashboard();
+    }
+    else if(action==="avatar-upload"){ var af=$("pfAvatarFile"); if(af) af.click(); }
+    else if(action==="avatar-remove"){
+      profileAvatarDraft=""; profileFormDirty=true;
+      var prev=$("pfAvatarPreview");
+      if(prev) prev.innerHTML=avatarInnerHTML({avatar:"",displayName:obValue("pfDisplayName"),fullName:obValue("pfFullName")});
+      var st=$("avatarStatus"); if(st) st.textContent="Photo will be removed when you save your profile.";
+      var rmBtn=$("avatarRemoveBtn"); if(rmBtn) rmBtn.hidden=true;
+    }
+    else if(action==="notifications-toggle") toggleNotifications();
+    else if(action==="reopen-onboarding") openOnboarding(0,true);
+    else if(action==="ob-next"){
+      var obErr=validateOnboardingStep();
+      if(obErr){ showError("obError",obErr); return; }
+      applyOnboardingDraft(onboardingStep===3);
+      onboardingStep=Math.min(5,onboardingStep+1);
+      renderOnboarding();
+    }
+    else if(action==="ob-back"){
+      collectOnboardingStep();
+      onboardingStep=Math.max(0,onboardingStep-1);
+      renderOnboarding();
+    }
+    else if(action==="ob-skip-step"){
+      collectOnboardingStep();
+      applyOnboardingDraft(false);
+      onboardingStep=Math.min(5,onboardingStep+1);
+      renderOnboarding();
+    }
+    else if(action==="ob-skip-all") finishOnboarding(true);
+    else if(action==="ob-finish") finishOnboarding(false);
+    else if(action==="ob-subject"){
+      collectOnboardingStep();
+      var sName=el.getAttribute("data-name");
+      var idx=-1;
+      onboardingDraft.subjects.forEach(function(n,i){ if(n.toLowerCase()===sName.toLowerCase()) idx=i; });
+      if(idx>=0) onboardingDraft.subjects.splice(idx,1);
+      else onboardingDraft.subjects.push(sName);
+      renderOnboarding();
+    }
+    else if(action==="ob-avatar-upload"){ var of=$("obAvatarFile"); if(of) of.click(); }
+    else if(action==="ob-avatar-remove"){
+      if(onboardingDraft) onboardingDraft.avatar="";
+      renderOnboarding();
+    }
     else if(action==="close-modal") closeOverlays();
   });
   $("confirmYes").addEventListener("click",function(){
@@ -4386,7 +5139,7 @@
     overlay.addEventListener("click",function(e){ if(e.target===overlay) closeOverlays(); });
   });
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape") closeOverlays();
+    if(e.key==="Escape"){ closeProfileMenu(); closeOverlays(); }
     if(e.key==="Tab"){
       var open=document.querySelector(".overlay.open");
       if(!open) return;
@@ -4403,6 +5156,7 @@
     else if(form.id==="sessionForm") handleSessionSubmit(e);
     else if(form.id==="doneForm") handleDoneSubmit(e);
     else if(form.id==="changePasswordForm") handleChangePassword(e);
+    else if(form.id==="profileForm") handleProfileSubmit(e);
     else if(form.id==="goalsForm"){
       e.preventDefault();
       var dg=Math.round(Number($("dailyGoalInput").value));
@@ -4455,10 +5209,28 @@
       timer.subjectId=el.value||null;
       if(timer.started) persistTimer();
     }
+    if(el.id==="pfAvatarFile"&&el.files&&el.files[0]){
+      var pfFile=el.files[0]; el.value="";
+      processAvatarFile(pfFile,$("avatarStatus"),$("pfAvatarPreview"),function(url){
+        profileAvatarDraft=url; profileFormDirty=true;
+        var rm2=$("avatarRemoveBtn"); if(rm2) rm2.hidden=false;
+      });
+    }
+    if(el.id==="obAvatarFile"&&el.files&&el.files[0]){
+      var obFile=el.files[0]; el.value="";
+      processAvatarFile(obFile,$("obAvatarStatus"),$("obAvatarPreview"),function(url){
+        if(onboardingDraft) onboardingDraft.avatar=url;
+        applyOnboardingDraft(false);
+        renderOnboarding();
+      });
+    }
     if(el.id==="ttDate" && parseDate(el.value)){
       timetableDate=el.value;
       renderTimetable();
     }
+  });
+  document.addEventListener("input",function(e){
+    if(e.target&&e.target.closest&&e.target.closest("#profileForm")) profileFormDirty=true;
   });
   $("importFile").addEventListener("change",function(e){
     var file=e.target.files&&e.target.files[0];
@@ -4486,6 +5258,9 @@
       {label:"Go to Calendar",hint:"Page",run:function(){switchView("calendar");}},
       {label:"Go to Study assistant chat",hint:"Page",run:function(){switchView("chat");}},
       {label:"Go to More (goals, account, backup)",hint:"Page",run:function(){switchView("more");}},
+      {label:"My Profile",hint:"Page",run:function(){switchView("profile");}},
+      {label:"Edit profile",hint:"Action",run:function(){switchView("profile"); setTimeout(function(){var i=$("pfDisplayName"); if(i)i.focus();},80);}},
+      {label:"Complete profile setup",hint:"Action",run:function(){openOnboarding(0,true);}},
       {label:"Start focus timer",hint:"Action",run:function(){switchView("focus"); if(!timer.running) toggleTimer();}},
       {label:"Add a study session",hint:"Action",run:function(){openSessionForm(null);}},
       {label:"Add a subject",hint:"Action",run:function(){openSubjectForm(null);}},
@@ -4668,6 +5443,14 @@
     dottedRingsSVG: dottedRingsSVG,
     accountLabel: accountLabel,
     accountDisplayName: accountDisplayName,
+    cleanProfile: cleanProfile,
+    profileOf: profileOf,
+    greetingNameIn: greetingNameIn,
+    initialsFor: initialsFor,
+    onboardingEligibleIn: onboardingEligibleIn,
+    examCountdownIn: examCountdownIn,
+    validateAvatarFile: validateAvatarFile,
+    validateProfileValues: validateProfileValues,
     applyAppearance: applyAppearance,
     appearancePref: appearancePref
   };
