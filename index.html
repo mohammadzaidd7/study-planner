@@ -1260,6 +1260,70 @@
   .founder-signature p{margin:0;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
   .founder-signature strong{font-weight:600;color:inherit}
   @media(max-width:380px){.founder-signature{margin-top:44px;padding:28px 8px 34px}.founder-signature p{font-size:12.5px;letter-spacing:.12em}}
+
+  /* ---------- Today widgets (reference redesign) ---------- */
+  .tw-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+  .tw-row-main{height:clamp(198px,48vw,318px)}
+  .tw-row-actions{height:clamp(148px,34vw,218px)}
+  .tw-widget{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.045);min-width:0;color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+  button.tw-widget{font:inherit;text-align:left;cursor:pointer;width:100%;height:100%;transition:transform .15s ease,border-color .15s ease}
+  button.tw-widget:hover{transform:translateY(-1px)}
+  button.tw-widget:active{transform:scale(.985)}
+  .tw-date-head{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tw-date-num{margin-top:auto;font-size:clamp(68px,17vw,118px);line-height:.95;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+  .tw-day-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .tw-day-label{font-size:17px;font-weight:650;letter-spacing:-.01em}
+  .tw-day-pct{font-size:clamp(30px,7vw,44px);line-height:1;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .tw-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1.2vw,7px);width:min(100%,300px);margin-top:auto}
+  .tw-dot{aspect-ratio:1;border-radius:50%;background:var(--dot-off)}
+  .tw-dot.on{background:var(--ink)}
+  .tw-day-meta{margin-top:12px;font-size:13px;font-weight:550;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tw-action-icon{color:var(--ink)}
+  .tw-action-icon svg{width:31px;height:31px;display:block}
+  .tw-action-label{margin-top:auto;font-size:clamp(18px,4.6vw,22px);font-weight:650;letter-spacing:-.02em;line-height:1.15}
+  .tw-action-meta{margin-top:5px;font-size:13.5px;font-weight:550;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .tw-favorites{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px 20px 84px;box-shadow:0 10px 30px rgba(0,0,0,.045);margin:0 0 20px}
+  .tw-favorites h2{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+  .fav-list{display:flex;flex-direction:column}
+  .fav-item{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16.5px;font-weight:550;text-align:left;cursor:pointer}
+  .fav-item:last-child{border-bottom:0}
+  .fav-item svg{width:23px;height:23px;flex:0 0 auto}
+  .fav-item .fav-chev{margin-left:auto;color:var(--muted);font-size:20px;line-height:1}
+  .fav-empty{margin:10px 64px 6px 0;color:var(--muted);font-size:15px;line-height:1.5}
+  .fav-add{position:absolute;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;border:0;background:var(--ink);color:var(--card);font-size:30px;font-weight:400;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .15s ease}
+  .fav-add:hover{transform:scale(1.04)}
+  .fav-add:active{transform:scale(.96)}
+  @media(min-width:760px){.fav-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.fav-item:nth-last-child(2){border-bottom:0}}
+  @media(max-width:380px){.tw-row{gap:11px}.tw-widget{padding:17px;border-radius:24px}.tw-favorites{border-radius:24px;padding:18px 18px 80px}.tw-date-head{font-size:13.5px}}
+  @media(prefers-reduced-motion:reduce){button.tw-widget,.fav-add{transition:none}}
+  /* Notes / tasks / favorites sheets */
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:6px}
+  .sheet-head h2{margin:0}
+  .sheet-close{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:var(--card-2);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .sheet-close svg{width:19px;height:19px}
+  .sheet-list{margin-top:18px;display:flex;flex-direction:column}
+  .sheet-empty{color:var(--muted);text-align:center;padding:26px 12px;line-height:1.55}
+  .note-row{padding:14px 0;border-bottom:1px solid var(--line)}
+  .note-row:last-child{border-bottom:0}
+  .note-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+  .note-meta{color:var(--muted);font-size:13px;margin-top:6px}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .task-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);min-height:52px}
+  .task-row:last-child{border-bottom:0}
+  .task-check{width:24px;height:24px;flex:0 0 auto;accent-color:var(--ink);cursor:pointer}
+  .task-main{flex:1;min-width:0}
+  .task-text{overflow-wrap:anywhere;line-height:1.45}
+  .task-row.done .task-text{color:var(--muted);text-decoration:line-through}
+  .task-meta{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .task-delete{width:44px;height:44px;flex:0 0 auto;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .task-delete svg{width:19px;height:19px}
+  .fav-manage-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:550;text-align:left;cursor:pointer}
+  .fav-manage-row:last-child{border-bottom:0}
+  .fav-manage-row svg{width:23px;height:23px;flex:0 0 auto}
+  .fav-toggle-dot{margin-left:auto;width:28px;height:28px;flex:0 0 auto;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;color:var(--card);font-size:15px;font-weight:700}
+  .fav-manage-row[aria-pressed="true"] .fav-toggle-dot{background:var(--ink);border-color:var(--ink)}
+  .inline-add{display:flex;gap:10px;align-items:stretch}
+  .inline-add input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -1357,16 +1421,33 @@
       <div id="welcome"></div>
       <div id="profilePrompt"></div>
 
-      <article class="card home-card" id="todayProgressCard">
-        <h2>Today&rsquo;s progress</h2>
-        <p class="sub" id="todaySub"></p>
-        <div class="ring-wrap" id="todayRings" role="img" aria-label="Daily and weekly goal progress rings"></div>
-        <div class="progress-big" id="todayBig">0 min</div>
-        <div class="bar" role="progressbar" aria-label="Today's daily goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
-          <div id="todayBar" style="width:0%"></div>
-        </div>
-        <p class="sub" id="todayProgressText" style="margin:0"></p>
-        <p class="goal-line" id="todayGoalText"></p>
+      <div class="tw-row tw-row-main">
+        <article class="tw-widget" aria-label="Today's date">
+          <div class="tw-date-head" id="twDateHead"></div>
+          <div class="tw-date-num" id="twDateNum" aria-hidden="true"></div>
+        </article>
+        <article class="tw-widget" aria-label="Daily study progress">
+          <div class="tw-day-top"><span class="tw-day-label">Day</span><span class="tw-day-pct" id="twDayPct">0%</span></div>
+          <div class="tw-dots" id="twDayDots" role="img" aria-label="0 percent of daily study goal complete"></div>
+          <div class="tw-day-meta" id="twDayMeta"></div>
+        </article>
+      </div>
+      <div class="tw-row tw-row-actions">
+        <button type="button" class="tw-widget" data-action="open-notes" aria-label="Open Quick Notes">
+          <span class="tw-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span>
+          <span class="tw-action-label">Quick Notes</span>
+          <span class="tw-action-meta" id="twNotesMeta">No notes yet</span>
+        </button>
+        <button type="button" class="tw-widget" data-action="open-tasks" aria-label="Open Daily Tasks">
+          <span class="tw-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+          <span class="tw-action-label">Daily Tasks</span>
+          <span class="tw-action-meta" id="twTasksMeta">No tasks yet</span>
+        </button>
+      </div>
+      <article class="tw-favorites" aria-label="Favorites">
+        <h2>Favorites</h2>
+        <div class="fav-list" id="favoritesList"></div>
+        <button type="button" class="fav-add" data-action="open-favorites" aria-label="Add or manage favorite shortcuts">+</button>
       </article>
 
       <article class="card home-card" id="homeScheduleCard">
@@ -1923,6 +2004,61 @@
   </form>
 </div>
 
+<!-- Quick Notes -->
+<div class="overlay" id="notesOverlay" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="notesTitle">Quick Notes</h2>
+      <button type="button" class="sheet-close" data-action="close-modal" aria-label="Close Quick Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="sub">Notes are private to your account and sync across your devices.</p>
+    <form id="noteForm" novalidate>
+      <div class="form-error" id="noteError" role="alert"></div>
+      <input type="hidden" id="noteId">
+      <div class="field">
+        <label for="noteText">Note</label>
+        <textarea id="noteText" maxlength="2000" rows="3" placeholder="Write a quick note…"></textarea>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn" data-action="note-cancel-edit" id="noteCancelEdit" hidden>Cancel edit</button>
+        <button type="submit" class="btn primary" id="noteSaveBtn">Save note</button>
+      </div>
+    </form>
+    <div class="sheet-list" id="notesList"></div>
+  </div>
+</div>
+
+<!-- Daily Tasks -->
+<div class="overlay" id="tasksOverlay" role="dialog" aria-modal="true" aria-labelledby="tasksTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="tasksTitle">Daily Tasks</h2>
+      <button type="button" class="sheet-close" data-action="close-modal" aria-label="Close Daily Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="sub" id="tasksSummary">Tasks for today, plus anything unfinished from earlier days.</p>
+    <form id="taskForm" novalidate>
+      <div class="form-error" id="taskError" role="alert"></div>
+      <div class="field">
+        <label for="taskText">New task for today</label>
+        <div class="inline-add">
+          <input type="text" id="taskText" maxlength="160" autocomplete="off" placeholder="e.g. Revise chapter 4">
+          <button type="submit" class="btn primary">Add</button>
+        </div>
+      </div>
+    </form>
+    <div class="sheet-list" id="tasksList"></div>
+  </div>
+</div>
+
+<!-- Manage Favorites -->
+<div class="overlay" id="favoritesOverlay" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="favoritesTitle">Favorites</h2>
+      <button type="button" class="sheet-close" data-action="close-modal" aria-label="Close Favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="sub">Choose the shortcuts shown on your Today dashboard. Changes save straight away.</p>
+    <div class="sheet-list" id="favoritesManageList"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn primary" data-action="close-modal">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- Confirm -->
 <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="sheet">
@@ -2109,13 +2245,42 @@
       avatar:avatar, notifications:{ reminders:notif.reminders===true }
     };
   }
-  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[], settings:cleanSettings(null), profile:cleanProfile(null) }; }
+  var FAVORITE_KEYS=["focus","schedule","subjects","syllabus","chat","analytics","calendar","profile","plan-session","add-subject"];
+  var DEFAULT_FAVORITES=["focus","schedule","syllabus","subjects"];
+  function cleanFavorites(raw){
+    if(!Array.isArray(raw)) return DEFAULT_FAVORITES.slice(); /* missing field: sensible defaults */
+    var out=[];
+    raw.forEach(function(k){
+      if(FAVORITE_KEYS.indexOf(k)>=0 && out.indexOf(k)<0) out.push(k);
+    });
+    return out.slice(0,10); /* an explicit empty array is respected */
+  }
+  function cleanTimestamp(v){
+    var n=Math.round(Number(v));
+    return (n>0&&n<=4102444800000)?n:0;
+  }
+  function cleanNote(raw){
+    if(!raw||typeof raw!=="object") return null;
+    var text=String(raw.text||"").trim();
+    if(!text) return null;
+    return { id:safeId(raw.id)?raw.id:uid(), text:text.slice(0,2000),
+      createdAt:cleanTimestamp(raw.createdAt), updatedAt:cleanTimestamp(raw.updatedAt) };
+  }
+  function cleanTask(raw){
+    if(!raw||typeof raw!=="object") return null;
+    var text=String(raw.text||"").trim();
+    if(!text||!parseDate(raw.date)) return null;
+    return { id:safeId(raw.id)?raw.id:uid(), text:text.slice(0,160), date:raw.date,
+      done:raw.done===true, createdAt:cleanTimestamp(raw.createdAt) };
+  }
+  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[], notes:[], tasks:[], favorites:DEFAULT_FAVORITES.slice(), settings:cleanSettings(null), profile:cleanProfile(null) }; }
   function profileOf(data){ return cleanProfile(data&&data.profile); }
   function profileHasInfo(pr){
     return !!(pr.fullName||pr.displayName||pr.classGrade||pr.board||pr.school||pr.stream||
       pr.targetExam||pr.examDate||pr.avatar);
   }
-  function hasEntriesIn(d){ return !!(d&&(d.subjects.length||d.sessions.length||d.syllabus.length)); }
+  function hasEntriesIn(d){ return !!(d&&(d.subjects.length||d.sessions.length||d.syllabus.length||
+    (Array.isArray(d.notes)&&d.notes.length)||(Array.isArray(d.tasks)&&d.tasks.length))); }
   function onboardingEligibleIn(d){
     if(!d) return false;
     var pr=profileOf(d);
@@ -2298,6 +2463,19 @@
       if(c && !seenT[c.id]){ seenT[c.id]=true; out.syllabus.push(c); }
     });
     out.chat = cleanChat(raw.chat);
+    var seenN={};
+    (Array.isArray(raw.notes)?raw.notes.slice(0,500):[]).forEach(function(n){
+      var c=cleanNote(n);
+      if(c&&!seenN[c.id]){ seenN[c.id]=true; out.notes.push(c); }
+    });
+    out.notes=out.notes.slice(0,200);
+    var seenK={};
+    (Array.isArray(raw.tasks)?raw.tasks.slice(0,1000):[]).forEach(function(t){
+      var c=cleanTask(t);
+      if(c&&!seenK[c.id]){ seenK[c.id]=true; out.tasks.push(c); }
+    });
+    out.tasks=out.tasks.slice(0,500);
+    out.favorites = cleanFavorites(raw.favorites);
     out.settings = cleanSettings(raw.settings);
     out.profile = cleanProfile(raw.profile);
     return out;
@@ -2445,6 +2623,24 @@
     return out;
   }
   function goalPct(done, goal){ return goal>0 ? Math.min(100,Math.round(done/goal*100)) : 0; }
+  function dayProgress(done, goal, totalDots){
+    var total=(Math.round(Number(totalDots))>0)?Math.round(Number(totalDots)):60;
+    var pct=goalPct(Math.max(0,Number(done)||0), Number(goal)||0);
+    return { pct:pct, filled:Math.round(pct/100*total), total:total };
+  }
+  function tasksForTodayIn(tasks, today){
+    return (Array.isArray(tasks)?tasks:[]).filter(function(t){
+      return t.date===today || (t.date<today && !t.done);
+    }).slice().sort(function(a,b){
+      if(a.done!==b.done) return a.done?1:-1;
+      if(a.date!==b.date) return a.date<b.date?-1:1;
+      return (a.createdAt||0)-(b.createdAt||0);
+    });
+  }
+  function taskStatsIn(tasks, today){
+    var visible=tasksForTodayIn(tasks,today);
+    return { total:visible.length, done:visible.filter(function(t){return t.done;}).length };
+  }
   function revisionStatsIn(st){
     var pending=st.syllabus.filter(function(t){return t.revision;});
     var revised=st.syllabus.filter(function(t){return t.revisionCount>0;});
@@ -2833,7 +3029,7 @@
     if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
   }
   function closeOverlays(){
-    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay","paletteOverlay","onboardingOverlay"].forEach(function(id){
+    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay","paletteOverlay","onboardingOverlay","notesOverlay","tasksOverlay","favoritesOverlay"].forEach(function(id){
       var el=$(id); if(el) el.classList.remove("open");
     });
     var btn=$("navMoreBtn");
@@ -3311,19 +3507,8 @@
   function renderToday(){
     var today=todayStr();
     $("headerDate").textContent=fmtDateLong(today);
-    $("todaySub").textContent=fmtDateLong(today);
     var todays=state.sessions.filter(function(s){return s.date===today;});
-    var planned=todays.reduce(function(a,s){return a+s.duration;},0);
-    var done=todays.reduce(function(a,s){return a+doneMinutes(s);},0);
-    var dailyGoal=settings().dailyGoalMinutes;
-    var pct=goalPct(done,dailyGoal);
-    $("todayBig").innerHTML=esc(fmtMinutes(done))+' <span class="of">of '+esc(fmtMinutes(dailyGoal))+' daily goal</span>';
-    $("todayBar").style.width=pct+"%";
-    $("todayBarWrap").setAttribute("aria-valuenow",String(pct));
-    $("todayProgressText").textContent =
-      done>=dailyGoal ? pct+"% of your daily goal complete. Great work." :
-      pct+"% of your daily goal complete — "+fmtMinutes(Math.max(0,dailyGoal-done))+" to go."+
-      (planned>0?" "+fmtMinutes(planned)+" planned for today.":"");
+    renderTodayWidgets(today);
 
     var week=weekDoneByDayIn(state, today);
     var weekTotal=week.reduce(function(a,d){return a+d.minutes;},0);
@@ -3351,8 +3536,7 @@
     var welcome=$("welcome");
     var greetName=greetingNameIn(state);
     var greeting='<section class="greeting" aria-label="Greeting">'+
-      '<h2>'+esc(greetingText(new Date().getHours(),greetName))+'</h2>'+
-      '<p>'+esc(fmtDateLong(today))+'</p></section>';
+      '<h2>'+esc(greetingText(new Date().getHours(),greetName))+'</h2></section>';
     if(state.subjects.length===0 && state.sessions.length===0){
       welcome.innerHTML=greeting+'<article class="card welcome"><h2>Welcome to Studify</h2>'+
         '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your schedule, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in More → Chat.</p>'+
@@ -3641,19 +3825,6 @@
     var todayDone=minutesBetweenIn(state,today,today);
     var weekDone=minutesBetweenIn(state,mon,sun);
     var allDone=minutesBetweenIn(state,"0000-01-01","9999-12-31");
-    var goalEl=$("todayGoalText");
-    if(goalEl) goalEl.innerHTML="Daily goal: <strong>"+esc(fmtMinutes(todayDone))+" of "+esc(fmtMinutes(set.dailyGoalMinutes))+
-      " ("+goalPct(todayDone,set.dailyGoalMinutes)+"%)</strong> · Weekly goal: <strong>"+esc(fmtMinutes(weekDone))+" of "+
-      esc(fmtMinutes(set.weeklyGoalMinutes))+" ("+goalPct(weekDone,set.weeklyGoalMinutes)+"%)</strong> · All time: <strong>"+esc(fmtMinutes(allDone))+"</strong>";
-    var ringsEl=$("todayRings");
-    if(ringsEl){
-      var dailyPct=goalPct(todayDone,set.dailyGoalMinutes);
-      var weeklyPct=goalPct(weekDone,set.weeklyGoalMinutes);
-      ringsEl.setAttribute("aria-label","Daily goal "+dailyPct+" percent complete. Weekly goal "+weeklyPct+" percent complete.");
-      ringsEl.innerHTML=dottedRingsSVG(dailyPct,weeklyPct)+
-        '<div class="ring-legend"><span><i class="dot-key daily"></i>Today <strong>'+dailyPct+'%</strong> of daily goal</span>'+
-        '<span><i class="dot-key weekly"></i>This week <strong>'+weeklyPct+'%</strong> of weekly goal</span></div>';
-    }
     var syl=syllabusStatsIn(state);
     var subjEl=$("dashSubjects");
     if(subjEl){
@@ -3860,6 +4031,165 @@
             return barRowHTML(sessionSubjectName(x),fmtMinutes(doneMinutes(x))+" · "+(x.date===today?"Today":fmtDate(x.date)),100);
           }).join("")+'</div>'
         : '<p class="sub" style="margin:0">No completed sessions yet — finish a focus timer and it will appear here.</p>');
+  }
+
+
+  /* ---------- Today widgets: date, day dots, notes, tasks, favorites ---------- */
+  var FAVORITE_DEFS={
+    "focus":{label:"Focus Timer",view:"focus",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
+    "schedule":{label:"Schedule",view:"timetable",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 13v3l2 1.5"/></svg>'},
+    "subjects":{label:"Subjects",view:"subjects",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'},
+    "syllabus":{label:"Syllabus",view:"syllabus",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>'},
+    "chat":{label:"Study Assistant",view:"chat",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'},
+    "analytics":{label:"Analytics",view:"analytics",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'},
+    "calendar":{label:"Calendar",view:"calendar",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'},
+    "profile":{label:"My Profile",view:"profile",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'},
+    "plan-session":{label:"Plan a Session",action:"plan-session",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'},
+    "add-subject":{label:"Add Subject",action:"add-subject",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6M9 10h6"/></svg>'}
+  };
+  function favorites(){ return cleanFavorites(state.favorites); }
+  function renderTodayWidgets(today){
+    today=today||todayStr();
+    var now=parseDate(today)||new Date();
+    var head=$("twDateHead"), num=$("twDateNum");
+    if(head) head.textContent=now.toLocaleDateString("en-GB",{weekday:"long"})+" · "+
+      now.toLocaleDateString("en-GB",{month:"long"});
+    if(num) num.textContent=String(now.getDate());
+    var done=minutesBetweenIn(state,today,today);
+    var goal=settings().dailyGoalMinutes;
+    var prog=dayProgress(done,goal,60);
+    var pctEl=$("twDayPct"); if(pctEl) pctEl.textContent=prog.pct+"%";
+    var dots=$("twDayDots");
+    if(dots){
+      var html="";
+      for(var i=0;i<prog.total;i++) html+='<span class="tw-dot'+(i<prog.filled?" on":"")+'" aria-hidden="true"></span>';
+      dots.innerHTML=html;
+      dots.setAttribute("aria-label",prog.pct+" percent of daily study goal complete, "+
+        fmtMinutes(done)+" of "+fmtMinutes(goal));
+    }
+    var meta=$("twDayMeta");
+    if(meta) meta.textContent=goal>0
+      ? fmtMinutes(done)+" of "+fmtMinutes(goal)+" goal"
+      : "Set a daily goal in Settings";
+    var notesMeta=$("twNotesMeta");
+    if(notesMeta){
+      if(state.notes.length){
+        var latest=state.notes.slice().sort(function(a,b){
+          return (b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0);
+        })[0];
+        notesMeta.textContent=state.notes.length+" note"+(state.notes.length===1?"":"s")+" · "+latest.text.split(/\s+/).join(" ");
+      }else notesMeta.textContent="No notes yet — tap to add one";
+    }
+    var tasksMeta=$("twTasksMeta");
+    if(tasksMeta){
+      var ts=taskStatsIn(state.tasks,today);
+      tasksMeta.textContent=ts.total
+        ? ts.done+" of "+ts.total+" done"
+        : "No tasks yet — tap to add one";
+    }
+    var favEl=$("favoritesList");
+    if(favEl){
+      var favs=favorites();
+      favEl.innerHTML=favs.length?favs.map(function(key){
+        var def=FAVORITE_DEFS[key];
+        return '<button type="button" class="fav-item" data-action="favorite-open" data-key="'+esc(key)+
+          '" aria-label="Open '+esc(def.label)+'">'+def.icon+'<span>'+esc(def.label)+
+          '</span><span class="fav-chev" aria-hidden="true">›</span></button>';
+      }).join(""):'<p class="fav-empty">No favorites yet — tap + to add shortcuts.</p>';
+    }
+  }
+  function noteDateLabel(ts){
+    if(!ts) return "";
+    var d=new Date(ts);
+    return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+
+      d.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"});
+  }
+  function renderNotesSheet(){
+    var el=$("notesList"); if(!el) return;
+    if(!state.notes.length){
+      el.innerHTML='<p class="sheet-empty">No notes yet.<br>Write your first quick note above.</p>';
+      return;
+    }
+    var sorted=state.notes.slice().sort(function(a,b){
+      return (b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0);
+    });
+    el.innerHTML=sorted.map(function(n){
+      var when=noteDateLabel(n.updatedAt||n.createdAt);
+      return '<div class="note-row"><div class="note-text">'+esc(n.text)+'</div>'+
+        (when?'<div class="note-meta">'+esc(when)+'</div>':'')+
+        '<div class="row-actions">'+
+        '<button type="button" class="btn small" data-action="note-edit" data-id="'+esc(n.id)+'" aria-label="Edit note">Edit</button>'+
+        '<button type="button" class="btn small danger" data-action="note-delete" data-id="'+esc(n.id)+'" aria-label="Delete note">Delete</button>'+
+        '</div></div>';
+    }).join("");
+  }
+  function resetNoteForm(){
+    var idEl=$("noteId"), textEl=$("noteText");
+    if(idEl) idEl.value="";
+    if(textEl) textEl.value="";
+    showError("noteError","");
+    var cancel=$("noteCancelEdit"); if(cancel) cancel.hidden=true;
+    var save=$("noteSaveBtn"); if(save) save.textContent="Save note";
+  }
+  function openNotes(){
+    resetNoteForm();
+    renderNotesSheet();
+    openOverlay("notesOverlay");
+    setTimeout(function(){ var t=$("noteText"); if(t) t.focus(); },80);
+  }
+  function renderTasksSheet(){
+    var today=todayStr();
+    var visible=tasksForTodayIn(state.tasks,today);
+    var summary=$("tasksSummary");
+    if(summary){
+      var ts=taskStatsIn(state.tasks,today);
+      summary.textContent=ts.total
+        ? ts.done+" of "+ts.total+" done · unfinished tasks from earlier days carry over."
+        : "Tasks for today, plus anything unfinished from earlier days.";
+    }
+    var el=$("tasksList"); if(!el) return;
+    if(!visible.length){
+      el.innerHTML='<p class="sheet-empty">Nothing on your list.<br>Add your first task for today above.</p>';
+      return;
+    }
+    el.innerHTML=visible.map(function(t){
+      var overdue=t.date<today&&!t.done;
+      return '<div class="task-row'+(t.done?" done":"")+'">'+
+        '<input type="checkbox" class="task-check" data-id="'+esc(t.id)+'" '+(t.done?"checked":"")+
+        ' aria-label="Mark '+esc(t.text)+' as '+(t.done?"not done":"done")+'">'+
+        '<div class="task-main"><div class="task-text">'+esc(t.text)+'</div>'+
+        (overdue?'<div class="task-meta">From '+esc(fmtDate(t.date))+' · still to do</div>':'')+'</div>'+
+        '<button type="button" class="task-delete" data-action="task-delete" data-id="'+esc(t.id)+
+        '" aria-label="Delete task '+esc(t.text)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>'+
+        '</div>';
+    }).join("");
+  }
+  function openTasks(){
+    showError("taskError","");
+    renderTasksSheet();
+    openOverlay("tasksOverlay");
+    setTimeout(function(){ var t=$("taskText"); if(t) t.focus(); },80);
+  }
+  function renderFavoritesManage(){
+    var el=$("favoritesManageList"); if(!el) return;
+    var favs=favorites();
+    el.innerHTML=FAVORITE_KEYS.map(function(key){
+      var def=FAVORITE_DEFS[key], on=favs.indexOf(key)>=0;
+      return '<button type="button" class="fav-manage-row" data-action="favorite-toggle" data-key="'+esc(key)+
+        '" aria-pressed="'+on+'" aria-label="'+(on?"Remove ":"Add ")+esc(def.label)+(on?" from":" to")+' favorites">'+
+        def.icon+'<span>'+esc(def.label)+'</span>'+
+        '<span class="fav-toggle-dot" aria-hidden="true">'+(on?"✓":"")+'</span></button>';
+    }).join("");
+  }
+  function openFavorites(){
+    renderFavoritesManage();
+    openOverlay("favoritesOverlay");
+  }
+  function openFavorite(key){
+    var def=FAVORITE_DEFS[key]; if(!def) return;
+    if(def.view) switchView(def.view);
+    else if(def.action==="plan-session") openSessionForm(null);
+    else if(def.action==="add-subject") openSubjectForm(null);
   }
 
   function renderAll(){
@@ -4173,6 +4503,14 @@
     });
   }
   setInterval(checkReminders,30000);
+  var lastRenderedDay=todayStr();
+  setInterval(function(){
+    var now=todayStr();
+    if(now!==lastRenderedDay){
+      lastRenderedDay=now;
+      if(unlocked) renderAll();
+    }
+  },30000);
   /* Profile menu */
   function closeProfileMenu(){
     var menu=$("profileMenu"), btn=$("avatarBtn");
@@ -4533,6 +4871,11 @@
     renderProfileForm(true);
     renderPersonalDashboard();
     var welcomeEl=$("welcome"); if(welcomeEl) welcomeEl.innerHTML="";
+    ["notesList","tasksList","favoritesList","favoritesManageList","twNotesMeta","twTasksMeta","twDayMeta"].forEach(function(id){
+      var el=$(id); if(el) el.innerHTML="";
+    });
+    resetNoteForm();
+    var taskInput=$("taskText"); if(taskInput) taskInput.value="";
     showAuth();
     renderAuth("login", message || "");
   }
@@ -4947,7 +5290,8 @@
       exportedAt:new Date().toISOString(),
       accountEmail: session && session.user ? session.user.email : "",
       subjects:state.subjects, sessions:state.sessions,
-      syllabus:state.syllabus, chat:state.chat, settings:state.settings, profile:state.profile
+      syllabus:state.syllabus, chat:state.chat, notes:state.notes, tasks:state.tasks,
+      favorites:state.favorites, settings:state.settings, profile:state.profile
     };
     downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),
       "studify-backup-"+todayStr()+".json");
@@ -4971,7 +5315,9 @@
       confirmDialog("Import backup?",
         "This replaces everything in your account with "+incoming.subjects.length+" subject"+(incoming.subjects.length===1?"":"s")+
         ", "+incoming.sessions.length+" session"+(incoming.sessions.length===1?"":"s")+
-        " and "+incoming.syllabus.length+" syllabus topic"+(incoming.syllabus.length===1?"":"s")+
+        ", "+incoming.syllabus.length+" syllabus topic"+(incoming.syllabus.length===1?"":"s")+
+        ", "+incoming.notes.length+" note"+(incoming.notes.length===1?"":"s")+
+        " and "+incoming.tasks.length+" task"+(incoming.tasks.length===1?"":"s")+
         " from the backup, and syncs that replacement to your other devices."+emailNote+" This cannot be undone.",
         "Replace my entries",
         function(){
@@ -5000,11 +5346,12 @@
     clone.querySelectorAll(".overlay").forEach(function(el){ el.classList.remove("open"); });
     ["welcome","todayList","upcomingList","goalsCard","statsRow","weekChart","ttList","sessionList",
      "subjectSuggestions","subjectGrid","syllabusList","chatMessages","chatChips","focusSubject",
-     "headerEmail","moreEmail","syncDetail","dashSubjects","dashPending","todayGoalText",
+     "headerEmail","moreEmail","syncDetail","dashSubjects","dashPending",
      "revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList",
-     "todaySub","todayBig","todayProgressText","weekSub","ttTitle","ttSummary","syllabusOverallText",
+     "weekSub","ttTitle","ttSummary","syllabusOverallText","twDateHead","twDateNum","twDayPct","twDayDots","twDayMeta",
+     "twNotesMeta","twTasksMeta","favoritesList","notesList","tasksList","favoritesManageList","tasksSummary",
      "syllabusOverallBig","calTitle","calDayTitle","doneSub","confirmTitle","confirmMessage",
-     "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours","todayRings",
+     "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours",
      "profilePrompt","profileOverview","examCountdown","weekSummary","pfSubjectChips","menuName","menuEmail","moreProfileName",
      "moreProfileMeta","onboardingContent","pfSubjects","notifStatus"].forEach(function(id){
       var el=clone.querySelector("#"+id);
@@ -5278,11 +5625,11 @@
     else if(action==="download-app") downloadApp();
     else if(action==="clear-all"){
       confirmDialog("Delete all entries?",
-        "Every subject, session, syllabus topic and chat message in your account will be removed, and the empty planner will sync to your other devices. Export a backup first if you might want them back.",
+        "Every subject, session, syllabus topic, chat message, note and task in your account will be removed, and the empty planner will sync to your other devices. Your profile, goals and favorites stay. Export a backup first if you might want them back.",
         "Delete everything",
         function(){
-          var keepProfile=state.profile, keepSettings=state.settings;
-          state=emptyData(); state.profile=keepProfile; state.settings=keepSettings;
+          var keepProfile=state.profile, keepSettings=state.settings, keepFavorites=state.favorites;
+          state=emptyData(); state.profile=keepProfile; state.settings=keepSettings; state.favorites=keepFavorites;
           LEGACY_KEYS.forEach(storageRemove);
           mutate("All entries deleted.");
           renderChat();
@@ -5416,6 +5763,47 @@
       if(onboardingDraft) onboardingDraft.avatar="";
       renderOnboarding();
     }
+    else if(action==="open-notes") openNotes();
+    else if(action==="open-tasks") openTasks();
+    else if(action==="open-favorites") openFavorites();
+    else if(action==="favorite-open") openFavorite(el.getAttribute("data-key"));
+    else if(action==="favorite-toggle"){
+      var favKey=el.getAttribute("data-key");
+      var favs=favorites(), favIdx=favs.indexOf(favKey);
+      if(favIdx>=0) favs.splice(favIdx,1); else favs.push(favKey);
+      state.favorites=cleanFavorites(favs);
+      mutate(favIdx>=0?FAVORITE_DEFS[favKey].label+" removed from Favorites."
+                      :FAVORITE_DEFS[favKey].label+" added to Favorites.");
+      renderFavoritesManage();
+    }
+    else if(action==="note-edit"){
+      var note=null;
+      state.notes.forEach(function(n){ if(n.id===id) note=n; });
+      if(note){
+        $("noteId").value=note.id;
+        $("noteText").value=note.text;
+        showError("noteError","");
+        var cancelBtn=$("noteCancelEdit"); if(cancelBtn) cancelBtn.hidden=false;
+        var saveBtn=$("noteSaveBtn"); if(saveBtn) saveBtn.textContent="Save changes";
+        $("noteText").focus();
+      }
+    }
+    else if(action==="note-cancel-edit") resetNoteForm();
+    else if(action==="note-delete"){
+      confirmDialog("Delete this note?","This note will be removed from your account and synced devices. This cannot be undone.",
+        "Delete note",
+        function(){
+          state.notes=state.notes.filter(function(n){return n.id!==id;});
+          resetNoteForm();
+          mutate("Note deleted.");
+          openNotes();
+        },true);
+    }
+    else if(action==="task-delete"){
+      state.tasks=state.tasks.filter(function(t){return t.id!==id;});
+      mutate("Task deleted.");
+      renderTasksSheet();
+    }
     else if(action==="close-modal") closeOverlays();
   });
   $("confirmYes").addEventListener("click",function(){
@@ -5458,6 +5846,38 @@
     else if(form.id==="signupForm"){ e.preventDefault(); handleSignup(form); }
     else if(form.id==="forgotForm"){ e.preventDefault(); handleForgot(form); }
     else if(form.id==="recoveryForm"){ e.preventDefault(); handleRecovery(form); }
+    else if(form.id==="noteForm"){
+      e.preventDefault();
+      var noteText=$("noteText").value.trim();
+      if(!noteText){ showError("noteError","Write something first — the note is empty."); $("noteText").focus(); return; }
+      if(noteText.length>2000){ showError("noteError","Notes can be up to 2000 characters."); return; }
+      var editId=$("noteId").value, nowTs=Date.now(), edited=false;
+      if(editId){
+        state.notes.forEach(function(n){
+          if(n.id===editId){ n.text=noteText; n.updatedAt=nowTs; edited=true; }
+        });
+      }
+      if(!edited){
+        if(state.notes.length>=200){ showError("noteError","You have reached 200 notes. Delete one before adding another."); return; }
+        state.notes.push({id:uid(),text:noteText,createdAt:nowTs,updatedAt:nowTs});
+      }
+      resetNoteForm();
+      mutate(edited?"Note updated.":"Note saved.");
+      renderNotesSheet();
+    }
+    else if(form.id==="taskForm"){
+      e.preventDefault();
+      var taskText=$("taskText").value.trim();
+      if(!taskText){ showError("taskError","Type a task first."); $("taskText").focus(); return; }
+      if(taskText.length>160){ showError("taskError","Tasks can be up to 160 characters."); return; }
+      if(state.tasks.length>=500){ showError("taskError","You have reached 500 tasks. Delete some before adding more."); return; }
+      showError("taskError","");
+      state.tasks.push({id:uid(),text:taskText.slice(0,160),date:todayStr(),done:false,createdAt:Date.now()});
+      $("taskText").value="";
+      mutate("Task added for today.");
+      renderTasksSheet();
+      $("taskText").focus();
+    }
     else if(form.id==="chatForm"){
       e.preventDefault();
       var input=$("chatInput");
@@ -5491,6 +5911,12 @@
       var topic=null;
       state.syllabus.forEach(function(t){ if(t.id===id) topic=t; });
       mutate(topic ? (topic.done ? "Ticked off “"+topic.title+"”." : "“"+topic.title+"” marked not done.") : "");
+    }
+    if(el.classList && el.classList.contains("task-check")){
+      var taskId=el.getAttribute("data-id"), foundTask=null;
+      state.tasks.forEach(function(t){ if(t.id===taskId){ t.done=el.checked; foundTask=t; } });
+      mutate(foundTask?(foundTask.done?"Done — “"+foundTask.text+"”.":"“"+foundTask.text+"” marked not done."):"");
+      renderTasksSheet();
     }
     if(el.id==="focusSubject"){
       timer.subjectId=el.value||null;
@@ -5581,6 +6007,9 @@
         if(first){ var inp=$("topic-input-"+first.id); if(inp) setTimeout(function(){inp.focus();},80); }
         else toast("Add a subject first, then its syllabus topics.");
       }},
+      {label:"Quick Notes",hint:"Action",run:function(){switchView("today"); openNotes();}},
+      {label:"Daily Tasks",hint:"Action",run:function(){switchView("today"); openTasks();}},
+      {label:"Manage Favorites",hint:"Action",run:function(){switchView("today"); openFavorites();}},
       {label:"Sync now",hint:"Action",run:function(){syncNow(); toast(isOnline()?"Syncing…":"You are offline. Changes will sync when you reconnect.");}}
     ];
     state.subjects.forEach(function(sub){
@@ -5767,6 +6196,13 @@
     streamRelevant: streamRelevant,
     greetingText: greetingText,
     academicYearOptions: academicYearOptions,
+    dayProgress: dayProgress,
+    cleanFavorites: cleanFavorites,
+    cleanNote: cleanNote,
+    cleanTask: cleanTask,
+    tasksForTodayIn: tasksForTodayIn,
+    taskStatsIn: taskStatsIn,
+    DEFAULT_FAVORITES: DEFAULT_FAVORITES,
     applyAppearance: applyAppearance,
     appearancePref: appearancePref
   };
