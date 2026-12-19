@@ -1,0 +1,2920 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Study Planner — subjects, sessions, syllabus checklist, daily timetable, focus timer and an offline study assistant. Sign in to sync your entries across devices.">
+<link rel="icon" href="data:,">
+<title>Study Planner</title>
+<style>
+  :root{
+    --bg:#e9efec; --bg-2:#dde7e1; --card:#ffffff; --card-2:#f4f7f5;
+    --ink:#16211d; --muted:#5c6d66; --line:#d3ddd7;
+    --brand:#0c6b57; --brand-ink:#ffffff; --brand-soft:#dff0e9;
+    --accent:#e8a13a; --danger:#c0392b; --danger-soft:#fbeae7;
+    --shadow:0 10px 30px rgba(18,45,38,.08);
+    --radius:18px;
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1513; --bg-2:#101c19; --card:#17221e; --card-2:#1c2a25;
+      --ink:#edf4f0; --muted:#a3b5ac; --line:#2a3b34;
+      --brand:#2ea583; --brand-ink:#06231b; --brand-soft:#173a30;
+      --accent:#e8a13a; --danger:#ff8a7a; --danger-soft:#3a211d;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:linear-gradient(180deg,var(--bg-2),var(--bg) 340px);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .app{max-width:1120px;margin:0 auto;padding:18px 16px 112px}
+  @media(min-width:760px){.app{padding:26px 28px 56px}}
+
+  /* Auth */
+  .auth-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .auth-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px 24px;width:100%;max-width:480px}
+  .auth-brand{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+  .auth-card h1{font-size:26px;margin:0;letter-spacing:-.02em}
+  .auth-card h2{font-size:21px;margin:16px 0 4px;letter-spacing:-.01em}
+  .auth-card .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .auth-note{background:var(--brand-soft);border-radius:14px;padding:13px 15px;font-size:14px;margin-top:16px}
+  .auth-note p{margin:0 0 7px}.auth-note p:last-child{margin:0}
+  .auth-note strong{color:var(--brand)}
+  .auth-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .auth-actions .btn{width:100%}
+  .setup-sql{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;text-align:left}
+  .link-btn{background:none;border:0;color:var(--brand);font-weight:700;padding:10px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+
+  /* Header */
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .brand-mark{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center}
+  .brand-mark svg{width:26px;height:26px}
+  .topbar h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.02em}
+  .topbar .dateline{color:var(--muted);font-size:14px;margin-top:2px}
+  .account-chip{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+  .account-email{color:var(--muted);font-size:13.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+  @media(max-width:560px){.account-email{display:none}}
+
+  /* Nav: bottom bar on phones, pill bar on tablet/desktop */
+  .main-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    display:flex;gap:2px;padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--card);border-top:1px solid var(--line);
+  }
+  .main-nav button{
+    flex:1;min-width:0;min-height:56px;border:0;background:transparent;border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:11px;font-weight:650;color:var(--muted);padding:6px 1px;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .main-nav button svg{width:21px;height:21px;flex:0 0 auto}
+  .main-nav button[aria-selected="true"]{background:var(--brand-soft);color:var(--brand)}
+  @media(min-width:760px){
+    .main-nav{position:sticky;top:14px;bottom:auto;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow);margin-bottom:20px}
+    .main-nav button{flex-direction:row;gap:7px;min-height:48px;font-size:14.5px}
+  }
+
+  .view{display:none}
+  .view.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+  .card .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .grid-2{display:grid;gap:16px;margin-top:16px}
+  @media(min-width:860px){.grid-2{grid-template-columns:1fr 1fr}.grid-2.wide-left{grid-template-columns:1.25fr 1fr}}
+  .section-head{display:flex;align-items:center;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
+  .section-head h2{font-size:24px;margin:0;letter-spacing:-.02em}
+  .section-head p{color:var(--muted);margin:2px 0 0;font-size:14px}
+  .section-head .spacer{flex:1}
+
+  /* Buttons & chips */
+  .btn{
+    min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card-2);font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    text-decoration:none;
+  }
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .btn.danger{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+  .btn.small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:12px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .chip{
+    min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px;text-align:left;
+  }
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* Today hero */
+  .progress-big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+  .progress-big .of{font-size:19px;font-weight:650;color:var(--muted);letter-spacing:0}
+  .bar{height:14px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);overflow:hidden;margin:14px 0 8px}
+  .bar > div{height:100%;background:var(--brand);border-radius:999px;transition:width .4s ease;min-width:0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  @media(min-width:760px){.stats-row{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .stat .num{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:7px}
+  .stat .num svg{width:22px;height:22px;color:var(--accent)}
+  .stat .lbl{color:var(--muted);font-size:13px;font-weight:600;margin-top:3px}
+
+  /* Weekly chart */
+  .week-chart{display:flex;align-items:flex-end;gap:8px;height:168px;margin-top:8px}
+  .week-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+  .week-val{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .week-track{width:100%;max-width:44px;height:104px;background:var(--card-2);border:1px solid var(--line);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+  .week-fill{width:100%;background:var(--brand);border-radius:9px 9px 0 0;min-height:0;transition:height .4s ease}
+  .week-col.today .week-fill{background:var(--accent)}
+  .week-day{font-size:12px;font-weight:700;color:var(--muted)}
+  .week-col.today .week-day{color:var(--ink)}
+
+  /* Session & subject lists */
+  .list{display:flex;flex-direction:column;gap:10px}
+  .session{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card-2)}
+  .session .dot{width:14px;height:14px;border-radius:50%;flex:0 0 14px;margin-top:5px}
+  .session .main{flex:1;min-width:0}
+  .session .title{font-weight:750;display:flex;flex-wrap:wrap;gap:8px;align-items:center;overflow-wrap:anywhere}
+  .session.done .title{text-decoration:line-through;text-decoration-thickness:2px}
+  .session .meta{color:var(--muted);font-size:14px;margin-top:2px}
+  .session .notes{font-size:14px;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .session .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{font-size:12px;font-weight:750;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+  .pill.high{background:var(--danger-soft);color:var(--danger)}
+  .pill.low{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+  .pill.overdue{background:var(--danger-soft);color:var(--danger)}
+  .pill.done-pill{background:var(--brand);color:var(--brand-ink)}
+  .list-heading{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+  .list-heading:first-child{margin-top:0}
+  .list-heading.overdue-h{color:var(--danger)}
+
+  .subject-grid{display:grid;gap:14px}
+  @media(min-width:700px){.subject-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.subject-grid{grid-template-columns:1fr 1fr 1fr}}
+  .subject-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:18px}
+  .subject-card .head{display:flex;align-items:center;gap:11px}
+  .subject-card .swatch{width:38px;height:38px;border-radius:12px;flex:0 0 38px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+  .subject-card h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+  .subject-card .meta{color:var(--muted);font-size:14px;margin-top:10px;display:flex;flex-direction:column;gap:3px}
+  .goal-bar{height:9px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);overflow:hidden;margin-top:7px}
+  .goal-bar > div{height:100%;border-radius:999px}
+  .subject-card .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+  .empty{text-align:center;padding:30px 18px;color:var(--muted)}
+  .empty .empty-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+  .empty .empty-icon svg{width:27px;height:27px}
+  .empty h3{color:var(--ink);margin:0 0 5px;font-size:17px}
+  .empty p{margin:0 auto 16px;max-width:420px;font-size:14px}
+  .welcome{margin-bottom:16px}
+  .welcome h2{font-size:22px}
+  .suggest-label{font-weight:700;font-size:14px;margin:16px 0 9px}
+
+  /* Timetable */
+  .day-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .day-controls .btn{min-height:48px}
+  .day-controls input[type="date"]{width:auto;flex:1;min-width:150px}
+  .tt-block{display:flex;gap:14px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+  .tt-time{flex:0 0 86px;text-align:center;border-radius:13px;padding:10px 6px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25;align-self:flex-start}
+  .tt-time .end{display:block;font-size:12.5px;font-weight:650;opacity:.88}
+  .tt-time.anytime{background:var(--card-2);color:var(--muted);border:1px dashed var(--line);font-size:13.5px}
+  .tt-main{flex:1;min-width:0}
+  .tt-title{font-weight:750;display:flex;flex-wrap:wrap;gap:8px;align-items:center;overflow-wrap:anywhere}
+  .tt-block.done .tt-title{text-decoration:line-through;text-decoration-thickness:2px}
+  .tt-meta{color:var(--muted);font-size:14px;margin-top:2px}
+  .tt-notes{font-size:14px;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .tt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  @media(max-width:430px){.tt-time{flex-basis:72px}}
+
+  /* Syllabus */
+  .syllabus-subject{margin-top:16px}
+  .syllabus-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+  .syllabus-head .swatch{width:36px;height:36px;border-radius:11px;flex:0 0 36px;display:grid;place-items:center;color:#fff;font-weight:800}
+  .syllabus-head h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+  .syllabus-pct{margin-left:auto;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+  .topic-list{display:flex;flex-direction:column;margin-top:8px}
+  .topic{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .topic:last-child{border-bottom:0}
+  .topic input[type="checkbox"]{width:26px;height:26px;flex:0 0 26px;accent-color:var(--brand);cursor:pointer}
+  .topic .topic-title{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+  .topic.done .topic-title{text-decoration:line-through;color:var(--muted)}
+  .topic .btn.small{min-height:44px;padding:6px 12px}
+  .topic-form{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+  .topic-form input{flex:1;min-width:180px}
+  .topic-form .btn{flex:0 0 auto}
+
+  /* Chat */
+  .chat-card{max-width:780px;margin:0 auto;padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .chat-head{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+  .chat-head h2{margin:0 0 3px}
+  .chat-head p{color:var(--muted);font-size:14px;margin:0}
+  .chat-messages{padding:18px;display:flex;flex-direction:column;gap:11px;min-height:300px;max-height:56dvh;overflow-y:auto;background:var(--card-2)}
+  .msg{max-width:86%;padding:12px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.5}
+  .msg.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+  .msg.user{background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:6px;align-self:flex-end}
+  .chat-chips{padding:13px 16px 4px;display:flex;flex-wrap:wrap;gap:8px}
+  .chat-form{display:flex;gap:9px;padding:13px 16px 16px}
+  .chat-form input{flex:1;min-width:0}
+  .chat-form .btn{flex:0 0 auto}
+  .chat-foot{padding:0 16px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .chat-foot span{color:var(--muted);font-size:13px}
+
+  /* Focus timer */
+  .focus-card{max-width:560px;margin:0 auto;text-align:center}
+  .focus-card .chip-row{justify-content:center}
+  .timer-wrap{position:relative;width:min(272px,78vw);aspect-ratio:1;margin:22px auto 6px}
+  .timer-wrap svg.ring{width:100%;height:100%;transform:rotate(-90deg)}
+  .timer-wrap .track{fill:none;stroke:var(--card-2);stroke-width:11}
+  .timer-wrap .prog{fill:none;stroke:var(--brand);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+  .timer-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .timer-time .t{font-size:56px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+  .timer-time .s{color:var(--muted);font-weight:650;font-size:14px;margin-top:6px}
+  .timer-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .timer-controls .btn{min-width:128px}
+  .field{text-align:left;margin-bottom:14px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field .hint{color:var(--muted);font-size:13px;font-weight:500}
+  input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="date"],input[type="time"],select,textarea{
+    width:100%;min-height:50px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;
+    background:var(--card);font-size:16px;
+  }
+  textarea{min-height:84px;resize:vertical}
+  .form-grid{display:grid;gap:0 14px}
+  @media(min-width:620px){.form-grid.two{grid-template-columns:1fr 1fr}}
+
+  /* Help / backup */
+  .help-steps{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:7px}
+  .help-steps li{padding-left:2px}
+  .note-box{background:var(--brand-soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+  .note-box strong{color:var(--brand)}
+  .note-box p{margin:0 0 8px}.note-box p:last-child{margin:0}
+  .backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .device-grid{display:grid;gap:16px;margin-top:16px}
+  @media(min-width:860px){.device-grid{grid-template-columns:1fr 1fr}}
+
+  /* Modals & toast */
+  .overlay{
+    position:fixed;inset:0;z-index:60;background:rgba(8,20,16,.55);
+    display:none;align-items:flex-end;justify-content:center;padding:0;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--card);width:100%;max-width:560px;max-height:92dvh;overflow:auto;
+    border-radius:22px 22px 0 0;padding:22px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media(min-width:620px){.overlay{align-items:center;padding:20px}.sheet{border-radius:22px;padding-bottom:22px}}
+  .sheet h2{margin:0 0 4px;font-size:21px}
+  .sheet .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .sheet-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .sheet-actions .btn{flex:1;min-width:130px}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .swatch-btn{width:48px;height:48px;border-radius:50%;border:3px solid transparent;padding:0;display:grid;place-items:center;color:#fff}
+  .swatch-btn svg{width:20px;height:20px;opacity:0}
+  .swatch-btn[aria-pressed="true"]{border-color:var(--ink)}
+  .swatch-btn[aria-pressed="true"] svg{opacity:1}
+  .form-error{display:none;background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:650;margin-bottom:14px}
+  .form-error.show{display:block}
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:80;background:var(--ink);color:var(--bg);padding:13px 19px;border-radius:14px;font-weight:650;font-size:15px;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:min(92vw,480px);text-align:center;box-shadow:var(--shadow);
+  }
+  @media(min-width:760px){.toast{bottom:28px}}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN / CREATE ACCOUNT (one account on this device) -->
+<section class="auth-screen" id="authScreen" aria-label="Log in">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <h1>Study Planner</h1>
+    </div>
+    <div id="authContent"></div>
+  </div>
+</section>
+
+<div class="app" id="appShell" hidden>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+    <div>
+      <h1>Study Planner</h1>
+      <div class="dateline" id="headerDate"></div>
+    </div>
+    <div class="account-chip">
+      <span class="pill" id="syncStatus" role="status">Synced</span>
+      <span class="account-email" id="headerEmail"></span>
+      <button type="button" class="btn small" data-action="logout">Log out</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" role="tablist" aria-label="Study Planner sections">
+    <button type="button" role="tab" data-action="nav" data-view="today" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      Today
+    </button>
+    <button type="button" role="tab" data-action="nav" data-view="timetable" aria-selected="false" aria-label="Daily timetable">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v3l2 1.5"/></svg>
+      Timetable
+    </button>
+    <button type="button" role="tab" data-action="nav" data-view="subjects" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Subjects
+    </button>
+    <button type="button" role="tab" data-action="nav" data-view="syllabus" aria-selected="false" aria-label="Syllabus checklist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>
+      Syllabus
+    </button>
+    <button type="button" role="tab" data-action="nav" data-view="focus" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+      Focus
+    </button>
+    <button type="button" role="tab" data-action="nav" data-view="chat" aria-selected="false" aria-label="Study assistant chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Chat
+    </button>
+    <button type="button" role="tab" data-action="nav" data-view="more" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      More
+    </button>
+  </nav>
+
+  <main>
+    <!-- TODAY -->
+    <section class="view active" id="view-today" aria-label="Today">
+      <div id="welcome"></div>
+      <div class="grid-2 wide-left" style="margin-top:0">
+        <article class="card">
+          <h2>Today&rsquo;s progress</h2>
+          <p class="sub" id="todaySub"></p>
+          <div class="progress-big" id="todayBig">0 min</div>
+          <div class="bar" role="progressbar" aria-label="Today's study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
+            <div id="todayBar" style="width:0%"></div>
+          </div>
+          <p class="sub" id="todayProgressText" style="margin:0"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-action="add-session">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Plan a session
+            </button>
+            <button type="button" class="btn" data-action="nav" data-view="timetable">See today&rsquo;s timetable</button>
+            <button type="button" class="btn" data-action="nav" data-view="focus">Start focus timer</button>
+          </div>
+        </article>
+        <article class="card">
+          <h2>This week</h2>
+          <p class="sub" id="weekSub"></p>
+          <div class="week-chart" id="weekChart" role="img" aria-label="Study minutes completed each day this week, Monday to Sunday"></div>
+        </article>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>Today &amp; overdue</h2>
+          <p class="sub">Tick sessions off as you finish them.</p>
+          <div id="todayList"></div>
+        </article>
+        <article class="card">
+          <h2>Coming up</h2>
+          <p class="sub">Your next planned sessions.</p>
+          <div id="upcomingList"></div>
+        </article>
+      </div>
+      <div id="goalsCard" style="margin-top:16px"></div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section class="view" id="view-timetable" aria-label="Daily timetable">
+      <div class="section-head">
+        <div>
+          <h2>Daily timetable</h2>
+          <p>Your sessions for one day, in time order.</p>
+        </div>
+        <div class="spacer"></div>
+        <button type="button" class="btn primary" data-action="add-session-timetable">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add session
+        </button>
+      </div>
+      <div class="day-controls">
+        <button type="button" class="btn" data-action="tt-prev" aria-label="Previous day">&larr; Prev</button>
+        <input type="date" id="ttDate" aria-label="Choose a day">
+        <button type="button" class="btn" data-action="tt-next" aria-label="Next day">Next &rarr;</button>
+        <button type="button" class="btn" data-action="tt-today">Today</button>
+      </div>
+      <article class="card">
+        <h2 id="ttTitle">Today</h2>
+        <p class="sub" id="ttSummary"></p>
+        <div id="ttList"></div>
+      </article>
+
+      <div class="section-head" style="margin-top:26px">
+        <div>
+          <h2 style="font-size:20px">All sessions</h2>
+          <p>Every planned and completed session.</p>
+        </div>
+      </div>
+      <div class="chip-row" id="sessionFilters" role="group" aria-label="Filter sessions" style="margin-bottom:16px">
+        <button type="button" class="chip" data-action="filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-action="filter" data-filter="planned" aria-pressed="false">Planned</button>
+        <button type="button" class="chip" data-action="filter" data-filter="overdue" aria-pressed="false">Overdue</button>
+        <button type="button" class="chip" data-action="filter" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+      <div id="sessionList"></div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="view" id="view-subjects" aria-label="Subjects">
+      <div class="section-head">
+        <div>
+          <h2>Subjects</h2>
+          <p>Set a weekly goal and exam date for each subject.</p>
+        </div>
+        <div class="spacer"></div>
+        <button type="button" class="btn primary" data-action="add-subject">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add subject
+        </button>
+      </div>
+      <div id="subjectSuggestions"></div>
+      <div id="subjectGrid"></div>
+    </section>
+
+    <!-- SYLLABUS -->
+    <section class="view" id="view-syllabus" aria-label="Syllabus checklist">
+      <div class="section-head">
+        <div>
+          <h2>Syllabus checklist</h2>
+          <p>Add chapters and topics for each subject, then tick them off.</p>
+        </div>
+      </div>
+      <article class="card">
+        <h2>Overall syllabus</h2>
+        <p class="sub" id="syllabusOverallText"></p>
+        <div class="progress-big" id="syllabusOverallBig">0%</div>
+        <div class="bar" role="progressbar" aria-label="Overall syllabus completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="syllabusBarWrap">
+          <div id="syllabusBar" style="width:0%"></div>
+        </div>
+      </article>
+      <div id="syllabusList"></div>
+    </section>
+
+    <!-- FOCUS -->
+    <section class="view" id="view-focus" aria-label="Focus timer">
+      <article class="card focus-card">
+        <h2>Focus timer</h2>
+        <p class="sub">Pick a length, press start, and study. When the timer finishes, a completed session is added to today automatically.</p>
+        <div class="field">
+          <label for="focusSubject">Subject <span class="hint">(optional)</span></label>
+          <select id="focusSubject"></select>
+        </div>
+        <div class="chip-row" id="focusDurations" role="group" aria-label="Timer length">
+          <button type="button" class="chip" data-action="timer-duration" data-minutes="15" aria-pressed="false">15 min</button>
+          <button type="button" class="chip" data-action="timer-duration" data-minutes="25" aria-pressed="true">25 min</button>
+          <button type="button" class="chip" data-action="timer-duration" data-minutes="45" aria-pressed="false">45 min</button>
+          <button type="button" class="chip" data-action="timer-duration" data-minutes="60" aria-pressed="false">60 min</button>
+        </div>
+        <div class="timer-wrap">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="track" cx="100" cy="100" r="88"></circle>
+            <circle class="prog" id="timerRing" cx="100" cy="100" r="88"></circle>
+          </svg>
+          <div class="timer-time">
+            <div class="t" id="timerDisplay">25:00</div>
+            <div class="s" id="timerStatus" aria-live="polite">Ready when you are</div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="btn primary" id="timerStartBtn" data-action="timer-start-pause">Start</button>
+          <button type="button" class="btn" data-action="timer-reset">Reset</button>
+          <button type="button" class="btn" id="timerEndBtn" data-action="timer-end-log" hidden>Finish &amp; log</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" id="view-chat" aria-label="Study assistant chat">
+      <article class="card chat-card">
+        <div class="chat-head">
+          <h2>Study assistant</h2>
+          <p>Free and built into the app — it works offline, with no internet and no account. It can summarise your planner, give study tips, and add subjects and sessions for you.</p>
+        </div>
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+        <div class="chat-chips" id="chatChips" aria-label="Quick questions"></div>
+        <form class="chat-form" id="chatForm">
+          <label class="visually-hidden" for="chatInput">Message the study assistant</label>
+          <input type="text" id="chatInput" autocomplete="off" maxlength="500" placeholder="Ask, or type: add session Maths tomorrow 45 minutes">
+          <button type="submit" class="btn primary">Send</button>
+        </form>
+        <div class="chat-foot">
+          <span>Chat history saves in your account and syncs with your entries.</span>
+          <button type="button" class="link-btn" data-action="clear-chat">Clear chat</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- MORE -->
+    <section class="view" id="view-more" aria-label="Account, backup and help">
+      <div class="section-head">
+        <div>
+          <h2>Account, backup &amp; help</h2>
+          <p>Your account, your backup file, and putting the app on your home screen.</p>
+        </div>
+      </div>
+
+      <article class="card">
+        <h2>Your account</h2>
+        <p class="sub">Signed in as <strong id="moreEmail"></strong>. Your entries sync to your cloud account, so you can log in on another phone or tablet and pick up where you left off. Sync needs an internet connection; changes made offline save on this device and sync when you are back online.</p>
+        <p class="sub" id="syncDetail" role="status"></p>
+        <div class="backup-actions">
+          <button type="button" class="btn" data-action="sync-now">Sync now</button>
+          <button type="button" class="btn" data-action="logout">Log out</button>
+        </div>
+        <form id="changePasswordForm" novalidate style="margin-top:20px">
+          <h2 style="font-size:17px">Change password</h2>
+          <p class="sub">Enter your current password, then choose a new one (at least 6 characters).</p>
+          <div class="form-error" id="changePasswordError" role="alert"></div>
+          <div class="field">
+            <label for="currentPassword">Current password</label>
+            <input type="password" id="currentPassword" autocomplete="current-password">
+          </div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="newPassword">New password</label>
+              <input type="password" id="newPassword" autocomplete="new-password">
+            </div>
+            <div class="field">
+              <label for="confirmNewPassword">Confirm new password</label>
+              <input type="password" id="confirmNewPassword" autocomplete="new-password">
+            </div>
+          </div>
+          <button type="submit" class="btn primary">Change password</button>
+        </form>
+      </article>
+
+      <article class="card" style="margin-top:16px">
+        <h2>Backup</h2>
+        <p class="sub">Your subjects, sessions, syllabus checklist and chat save automatically and sync to your cloud account. A backup file is an extra safety copy you can restore from, or use to move entries if you ever change accounts.</p>
+        <div class="backup-actions">
+          <button type="button" class="btn primary" data-action="export">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+            Export backup
+          </button>
+          <button type="button" class="btn" data-action="import-trigger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg>
+            Import backup
+          </button>
+          <button type="button" class="btn" data-action="download-app">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            Download app file
+          </button>
+        </div>
+        <p class="sub" style="margin:14px 0 0">To use the app on another phone or tablet: download the app file here, send it to that device (for example by email or messages), open it in the browser there, and log in with the same email and password — your entries will sync down. Importing a backup replaces the entries in the account you are signed in to (and syncs that replacement); it does not change your email or password.</p>
+        <input type="file" id="importFile" accept=".json,application/json" class="visually-hidden" aria-label="Choose a backup file to import">
+      </article>
+
+      <div class="device-grid">
+        <article class="card">
+          <h2>Android phone or tablet (Chrome)</h2>
+          <ol class="help-steps">
+            <li>Open the Study Planner file in <strong>Chrome</strong>.</li>
+            <li>Tap the <strong>three-dot menu</strong> at the top right.</li>
+            <li>Tap <strong>Add to Home screen</strong> (or <strong>Install app</strong> if shown).</li>
+            <li>Tap <strong>Add</strong>. The planner now opens from your home screen like an app.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <h2>iPhone or iPad (Safari)</h2>
+          <ol class="help-steps">
+            <li>Open the Study Planner file in <strong>Safari</strong>.</li>
+            <li>Tap the <strong>Share</strong> button (square with an arrow pointing up).</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>. The planner now opens from your home screen like an app.</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="note-box">
+        <p><strong>Sync needs the internet.</strong> When you are online, changes sync to your cloud account automatically. Offline, changes save on this device and sync when you reconnect — look for the Synced / Saving / Offline label at the top.</p>
+        <p><strong>One device at a time is safest.</strong> If you edit on two devices at once, the most recent save wins and can overwrite the other device&rsquo;s changes. Let one device finish syncing before editing on another.</p>
+        <p><strong>New device or deleted app?</strong> Just open the app file there and log in with your email and password — your entries come back from your account. Forgotten your password? Use &ldquo;Forgot password&rdquo; on the login screen to get a recovery email.</p>
+      </div>
+
+      <article class="card" style="margin-top:16px">
+        <h2>Start again</h2>
+        <p class="sub">Remove every subject, session, syllabus topic and chat message in your account. The empty planner then syncs to your other devices too. Your account and password stay. Export a backup first if you might want them back.</p>
+        <button type="button" class="btn danger" data-action="clear-all">Delete all entries</button>
+      </article>
+
+      <article class="card" style="margin-top:16px">
+        <h2>Delete cloud data</h2>
+        <p class="sub">Delete all of your planner data from your cloud account and this device, then log out. Your login itself stays, so you can sign in again to an empty planner. This cannot be undone — export a backup first if you might want your entries back.</p>
+        <button type="button" class="btn danger" data-action="delete-cloud-data">Delete cloud data and log out</button>
+      </article>
+    </section>
+  </main>
+</div>
+
+<!-- Subject form -->
+<div class="overlay" id="subjectOverlay" role="dialog" aria-modal="true" aria-labelledby="subjectFormTitle">
+  <form class="sheet" id="subjectForm" novalidate>
+    <h2 id="subjectFormTitle">Add subject</h2>
+    <p class="sub">A weekly goal and exam date are optional — you can add them later.</p>
+    <div class="form-error" id="subjectError" role="alert"></div>
+    <input type="hidden" id="subjectId">
+    <div class="field">
+      <label for="subjectName">Subject name</label>
+      <input type="text" id="subjectName" autocomplete="off" maxlength="60" placeholder="e.g. Maths">
+    </div>
+    <div class="field">
+      <label id="colourLabel">Colour</label>
+      <div class="swatches" id="subjectColours" role="group" aria-labelledby="colourLabel"></div>
+    </div>
+    <div class="form-grid two">
+      <div class="field">
+        <label for="subjectGoal">Weekly goal <span class="hint">(minutes, optional)</span></label>
+        <input type="number" id="subjectGoal" min="1" max="10080" step="5" inputmode="numeric" placeholder="e.g. 180">
+      </div>
+      <div class="field">
+        <label for="subjectExam">Exam date <span class="hint">(optional)</span></label>
+        <input type="date" id="subjectExam">
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-action="close-modal">Cancel</button>
+      <button type="submit" class="btn primary">Save subject</button>
+    </div>
+  </form>
+</div>
+
+<!-- Session form -->
+<div class="overlay" id="sessionOverlay" role="dialog" aria-modal="true" aria-labelledby="sessionFormTitle">
+  <form class="sheet" id="sessionForm" novalidate>
+    <h2 id="sessionFormTitle">Plan a session</h2>
+    <p class="sub">Choose a subject, a day and how long you will study. Add a start time to place it in your daily timetable.</p>
+    <div class="form-error" id="sessionError" role="alert"></div>
+    <input type="hidden" id="sessionId">
+    <div class="field">
+      <label for="sessionSubject">Subject</label>
+      <select id="sessionSubject"></select>
+    </div>
+    <div class="form-grid two">
+      <div class="field">
+        <label for="sessionDate">Date</label>
+        <input type="date" id="sessionDate">
+      </div>
+      <div class="field">
+        <label for="sessionTime">Start time <span class="hint">(optional)</span></label>
+        <input type="time" id="sessionTime">
+      </div>
+      <div class="field">
+        <label for="sessionDuration">Duration <span class="hint">(minutes)</span></label>
+        <input type="number" id="sessionDuration" min="1" max="1440" step="5" inputmode="numeric" value="45">
+      </div>
+      <div class="field">
+        <label for="sessionPriority">Priority</label>
+        <select id="sessionPriority">
+          <option value="low">Low</option>
+          <option value="normal" selected>Normal</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="field" id="actualRow" hidden>
+        <label for="sessionActual">Actual minutes studied</label>
+        <input type="number" id="sessionActual" min="1" max="1440" step="1" inputmode="numeric">
+      </div>
+    </div>
+    <div class="field">
+      <label for="sessionNotes">Notes <span class="hint">(optional)</span></label>
+      <textarea id="sessionNotes" maxlength="500" placeholder="e.g. Chapter 4 practice questions"></textarea>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-action="close-modal">Cancel</button>
+      <button type="submit" class="btn primary">Save session</button>
+    </div>
+  </form>
+</div>
+
+<!-- Mark done -->
+<div class="overlay" id="doneOverlay" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <form class="sheet" id="doneForm" novalidate>
+    <h2 id="doneTitle">Well done</h2>
+    <p class="sub" id="doneSub">How many minutes did you actually study?</p>
+    <div class="form-error" id="doneError" role="alert"></div>
+    <input type="hidden" id="doneSessionId">
+    <div class="field">
+      <label for="doneActual">Actual minutes</label>
+      <input type="number" id="doneActual" min="1" max="1440" step="1" inputmode="numeric">
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-action="close-modal">Cancel</button>
+      <button type="submit" class="btn primary">Mark done</button>
+    </div>
+  </form>
+</div>
+
+<!-- Confirm -->
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="sheet">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p class="sub" id="confirmMessage"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-action="close-modal">Cancel</button>
+      <button type="button" class="btn primary" id="confirmYes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     CONFIG — cloud account (Supabase)
+     The owner fills in these two values from their own Supabase
+     project (Project Settings -> API): the Project URL and the
+     anon / publishable key. NEVER put a service_role key here.
+     While they are empty the app shows a setup screen and login
+     does not work. Filling them in enables sign-up, login,
+     password recovery and sync across devices.
+     ============================================================ */
+  const SUPABASE_URL = "https://wjtpcbketocdanbuyavu.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_J4GSmaguxusFIcUa4mfMLg_FfHzL_xf";
+  var CONFIG = { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY };
+
+  var SESSION_KEY = "study-planner-session-v3";
+  var CACHE_PREFIX = "study-planner-cache-v3-";
+  var LEGACY_KEYS = ["study-planner-data-v2", "study-planner-tablet-v1"];
+  var CHAT_CAP = 100;
+  var COLOURS = [
+    {name:"Teal", value:"#0c7a5f"}, {name:"Blue", value:"#2563eb"},
+    {name:"Violet", value:"#7c3aed"}, {name:"Pink", value:"#d6336c"},
+    {name:"Amber", value:"#c47a12"}, {name:"Green", value:"#4d7c0f"},
+    {name:"Cyan", value:"#0e7c9c"}, {name:"Slate", value:"#52616e"}
+  ];
+  var SUGGESTIONS = ["Maths","English","Science","Biology","Chemistry","Physics","History","Geography","Computer Science","Languages"];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function uid(){ return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,9); }
+  function isConfigured(cfg){
+    cfg = cfg || CONFIG;
+    return !!(cfg && /^https?:\/\/\S+$/.test(String(cfg.url||"").trim()) && String(cfg.anonKey||"").trim().length >= 20);
+  }
+  function normalizeEmail(email){ return String(email||"").trim().toLowerCase(); }
+  function validEmail(email){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizeEmail(email)); }
+
+  /* ---------- Dates (local time) ---------- */
+  function dateStr(d){
+    var m = String(d.getMonth()+1), day = String(d.getDate());
+    if(m.length<2) m="0"+m; if(day.length<2) day="0"+day;
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  function todayStr(){ return dateStr(new Date()); }
+  function parseDate(s){
+    var p = String(s||"").split("-");
+    if(p.length!==3) return null;
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDaysStr(s, n){
+    var d = parseDate(s); if(!d) return s;
+    d.setDate(d.getDate()+n); return dateStr(d);
+  }
+  function mondayStr(s){
+    var d = parseDate(s); if(!d) return s;
+    var dow = (d.getDay()+6)%7;
+    d.setDate(d.getDate()-dow); return dateStr(d);
+  }
+  function fmtDate(s){
+    var d = parseDate(s); if(!d) return s||"";
+    return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  }
+  function fmtDateLong(s){
+    var d = parseDate(s); if(!d) return s||"";
+    return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  }
+  function fmtMinutes(min){
+    min = Math.round(Number(min)||0);
+    if(min < 60) return min + " min";
+    var h = Math.floor(min/60), m = min%60;
+    return m ? (h+" h "+m+" min") : (h+" h");
+  }
+  function daysBetween(a,b){
+    var da=parseDate(a), db=parseDate(b);
+    if(!da||!db) return 0;
+    return Math.round((db-da)/86400000);
+  }
+  function endTime(startTime, duration){
+    var p = String(startTime||"").split(":");
+    if(p.length!==2) return "";
+    var total = Number(p[0])*60 + Number(p[1]) + (Number(duration)||0);
+    total = ((total % 1440) + 1440) % 1440;
+    var h = String(Math.floor(total/60)), m = String(total%60);
+    if(h.length<2) h="0"+h; if(m.length<2) m="0"+m;
+    return h+":"+m;
+  }
+
+  /* ---------- Data cleaning ---------- */
+  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[] }; }
+  function cleanSubject(raw){
+    if(!raw || typeof raw !== "object") return null;
+    var name = String(raw.name||"").trim();
+    if(!name) return null;
+    var colour = COLOURS.some(function(c){return c.value===raw.colour;}) ? raw.colour : COLOURS[0].value;
+    var goal = Number(raw.weeklyGoal);
+    return {
+      id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
+      name: name.slice(0,60),
+      colour: colour,
+      weeklyGoal: goal>0 ? Math.min(10080,Math.round(goal)) : null,
+      examDate: parseDate(raw.examDate) ? raw.examDate : null
+    };
+  }
+  function cleanSession(raw, subjectIds){
+    if(!raw || typeof raw !== "object") return null;
+    if(!parseDate(raw.date)) return null;
+    var duration = Math.round(Number(raw.duration));
+    if(!(duration>0)) return null;
+    var actual = Math.round(Number(raw.actualMinutes));
+    var status = raw.status==="done" ? "done" : "planned";
+    return {
+      id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
+      subjectId: subjectIds && subjectIds[raw.subjectId] ? raw.subjectId : null,
+      date: raw.date,
+      startTime: /^\d{2}:\d{2}$/.test(raw.startTime||"") ? raw.startTime : "",
+      duration: Math.min(1440,duration),
+      priority: ["low","normal","high"].indexOf(raw.priority)>=0 ? raw.priority : "normal",
+      notes: String(raw.notes||"").slice(0,500),
+      status: status,
+      actualMinutes: status==="done" ? (actual>0 ? Math.min(1440,actual) : Math.min(1440,duration)) : null
+    };
+  }
+  function cleanTopic(raw, subjectIds){
+    if(!raw || typeof raw !== "object") return null;
+    var title = String(raw.title||"").trim();
+    if(!title || !subjectIds || !subjectIds[raw.subjectId]) return null;
+    return {
+      id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
+      subjectId: raw.subjectId,
+      title: title.slice(0,140),
+      done: raw.done === true
+    };
+  }
+  function cleanChat(raw){
+    if(!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function(m){
+      if(!m || typeof m !== "object") return;
+      var text = String(m.text||"").slice(0,2000);
+      if(!text) return;
+      out.push({ role: m.role==="user" ? "user" : "bot", text: text });
+    });
+    return out.slice(-CHAT_CAP);
+  }
+  function cleanData(raw){
+    var out = emptyData();
+    if(!raw || typeof raw !== "object") return out;
+    var seen = {};
+    (Array.isArray(raw.subjects)?raw.subjects:[]).forEach(function(s){
+      var c = cleanSubject(s);
+      if(c && !seen[c.id]){ seen[c.id]=true; out.subjects.push(c); }
+    });
+    var ids = {}; out.subjects.forEach(function(s){ ids[s.id]=true; });
+    var seenS = {};
+    (Array.isArray(raw.sessions)?raw.sessions:[]).forEach(function(s){
+      var c = cleanSession(s, ids);
+      if(c && !seenS[c.id]){ seenS[c.id]=true; out.sessions.push(c); }
+    });
+    var seenT = {};
+    (Array.isArray(raw.syllabus)?raw.syllabus:[]).forEach(function(t){
+      var c = cleanTopic(t, ids);
+      if(c && !seenT[c.id]){ seenT[c.id]=true; out.syllabus.push(c); }
+    });
+    out.chat = cleanChat(raw.chat);
+    return out;
+  }
+  function dataIsEmpty(d){
+    return !d.subjects.length && !d.sessions.length && !d.syllabus.length;
+  }
+
+  /* ---------- Shared helpers over a data object ---------- */
+  function subjectByIdIn(st, id){
+    for(var i=0;i<st.subjects.length;i++) if(st.subjects[i].id===id) return st.subjects[i];
+    return null;
+  }
+  function subjectById(id){ return subjectByIdIn(state, id); }
+  function sessionSubjectNameIn(st, s){
+    var sub = subjectByIdIn(st, s.subjectId);
+    return sub ? sub.name : "General study";
+  }
+  function sessionSubjectName(s){ return sessionSubjectNameIn(state, s); }
+  function sessionColour(s){
+    var sub = subjectById(s.subjectId);
+    return sub ? sub.colour : "#52616e";
+  }
+  function doneMinutes(s){ return s.status==="done" ? (s.actualMinutes||s.duration) : 0; }
+  function isOverdueOn(s, today){ return s.status==="planned" && s.date < today; }
+  function isOverdue(s){ return isOverdueOn(s, todayStr()); }
+  function sortPlanned(a,b){
+    if(a.date!==b.date) return a.date<b.date?-1:1;
+    var ta=a.startTime||"99:99", tb=b.startTime||"99:99";
+    return ta<tb?-1:(ta>tb?1:0);
+  }
+  function calcStreakIn(st, today){
+    var days = {};
+    st.sessions.forEach(function(s){ if(s.status==="done" && doneMinutes(s)>0) days[s.date]=true; });
+    var anchor = today;
+    if(!days[anchor]) anchor = addDaysStr(anchor,-1);
+    if(!days[anchor]) return 0;
+    var streak=0, cur=anchor;
+    while(days[cur]){ streak++; cur=addDaysStr(cur,-1); }
+    return streak;
+  }
+  function calcStreak(){ return calcStreakIn(state, todayStr()); }
+  function weekDoneByDayIn(st, today){
+    var mon = mondayStr(today), out=[];
+    for(var i=0;i<7;i++){
+      var d = addDaysStr(mon,i), total=0;
+      st.sessions.forEach(function(s){ if(s.date===d) total += doneMinutes(s); });
+      out.push({date:d, minutes:total});
+    }
+    return out;
+  }
+  function syllabusStatsIn(st){
+    var perSubject = {};
+    st.subjects.forEach(function(sub){ perSubject[sub.id] = { total:0, done:0, pct:0 }; });
+    var total=0, done=0;
+    st.syllabus.forEach(function(t){
+      if(!perSubject[t.subjectId]) return;
+      perSubject[t.subjectId].total++; total++;
+      if(t.done){ perSubject[t.subjectId].done++; done++; }
+    });
+    Object.keys(perSubject).forEach(function(id){
+      var p = perSubject[id];
+      p.pct = p.total ? Math.round(p.done/p.total*100) : 0;
+    });
+    return {
+      perSubject: perSubject, total: total, done: done,
+      pct: total ? Math.round(done/total*100) : 0
+    };
+  }
+  function timetableForDay(sessions, date){
+    var timed=[], anytime=[];
+    sessions.forEach(function(s){
+      if(s.date!==date) return;
+      if(s.startTime) timed.push(s); else anytime.push(s);
+    });
+    timed.sort(sortPlanned);
+    var rank={high:0,normal:1,low:2};
+    anytime.sort(function(a,b){
+      if(a.status!==b.status) return a.status==="planned"?-1:1;
+      return (rank[a.priority]||1)-(rank[b.priority]||1);
+    });
+    return { timed:timed, anytime:anytime };
+  }
+
+  /* ---------- Supabase REST layer (fetch only, no SDK) ---------- */
+  function apiRequest(cfg, path, options, accessToken, fetchImpl){
+    options = options || {};
+    var doFetch = fetchImpl || window.fetch;
+    var base = String(cfg.url||"").replace(/\/+$/,"");
+    var headers = {
+      "apikey": cfg.anonKey,
+      "Authorization": "Bearer " + (accessToken || cfg.anonKey),
+      "Content-Type": "application/json"
+    };
+    if(options.prefer) headers["Prefer"] = options.prefer;
+    return doFetch(base + path, {
+      method: options.method || "GET",
+      headers: headers,
+      body: options.body == null ? undefined : JSON.stringify(options.body)
+    }).then(function(res){
+      return res.text().then(function(text){
+        var json = null;
+        try{ json = text ? JSON.parse(text) : null; }catch(e){ json = null; }
+        if(!res.ok){
+          var msg = (json && (json.msg || json.message || json.error_description || json.error)) ||
+            ("Request failed (" + res.status + ")");
+          var err = new Error(msg);
+          err.status = res.status;
+          err.body = json;
+          throw err;
+        }
+        return json;
+      });
+    });
+  }
+  function authSignUp(cfg, email, password, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/signup", { method:"POST", body:{ email:normalizeEmail(email), password:password } }, null, fetchImpl);
+  }
+  function authSignIn(cfg, email, password, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/token?grant_type=password", { method:"POST", body:{ email:normalizeEmail(email), password:password } }, null, fetchImpl);
+  }
+  function authRefresh(cfg, refreshToken, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/token?grant_type=refresh_token", { method:"POST", body:{ refresh_token:refreshToken } }, null, fetchImpl);
+  }
+  function authRecover(cfg, email, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/recover", { method:"POST", body:{ email:normalizeEmail(email) } }, null, fetchImpl);
+  }
+  function authUpdatePassword(cfg, accessToken, newPassword, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/user", { method:"PUT", body:{ password:newPassword } }, accessToken, fetchImpl);
+  }
+  function authGetUser(cfg, accessToken, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/user", { method:"GET" }, accessToken, fetchImpl);
+  }
+  function authSignOut(cfg, accessToken, fetchImpl){
+    return apiRequest(cfg, "/auth/v1/logout", { method:"POST", body:{} }, accessToken, fetchImpl);
+  }
+  function cloudPull(cfg, accessToken, fetchImpl){
+    return apiRequest(cfg, "/rest/v1/study_planner_data?select=data,updated_at", { method:"GET" }, accessToken, fetchImpl);
+  }
+  function cloudPush(cfg, accessToken, userId, data, updatedAt, fetchImpl){
+    return apiRequest(cfg, "/rest/v1/study_planner_data", {
+      method:"POST",
+      prefer:"resolution=merge-duplicates,return=representation",
+      body:{ user_id:userId, data:data, updated_at:updatedAt }
+    }, accessToken, fetchImpl);
+  }
+  function cloudDelete(cfg, accessToken, userId, fetchImpl){
+    return apiRequest(cfg, "/rest/v1/study_planner_data?user_id=eq." + encodeURIComponent(userId), {
+      method:"DELETE", prefer:"return=minimal"
+    }, accessToken, fetchImpl);
+  }
+  /* Decide sync direction. local: {dirty, localUpdatedAt}; cloudRow: {data, updated_at} | null.
+     Last-write-wins by timestamp. */
+  function decideSync(local, cloudRow){
+    if(!cloudRow) return "push";
+    var cloudTime = Date.parse(cloudRow.updated_at || "") || 0;
+    var localTime = Date.parse((local && local.localUpdatedAt) || "") || 0;
+    if(local && local.dirty && localTime > cloudTime) return "push";
+    if(cloudTime > localTime) return "pull";
+    if(local && local.dirty) return "push";
+    return "none";
+  }
+  function parseAuthHash(hash){
+    var out = {};
+    String(hash||"").replace(/^#/,"").split("&").forEach(function(pair){
+      if(!pair) return;
+      var i = pair.indexOf("=");
+      if(i<0) return;
+      try{ out[decodeURIComponent(pair.slice(0,i))] = decodeURIComponent(pair.slice(i+1)); }catch(e){}
+    });
+    return out;
+  }
+  function sessionFromAuthResponse(json, fallbackEmail){
+    if(!json || !json.access_token) return null;
+    var user = json.user || {};
+    return {
+      access_token: json.access_token,
+      refresh_token: json.refresh_token || "",
+      expires_at: json.expires_at || (Math.floor(Date.now()/1000) + (json.expires_in || 3600)),
+      user: { id: user.id || "", email: user.email || fallbackEmail || "" }
+    };
+  }
+
+  /* ---------- App state, session & local cache ---------- */
+  var state = emptyData();
+  var session = null;
+  var unlocked = false;
+  var cacheMeta = { dirty:false, localUpdatedAt:"", cloudUpdatedAt:"" };
+  var syncState = "synced"; /* synced | saving | offline | error */
+  var syncTimer = null;
+  var syncInFlight = false;
+  var storageWarned = false;
+
+  function storageGet(key){ try{ return window.localStorage.getItem(key); }catch(e){ return null; } }
+  function storageSet(key, value){
+    try{ window.localStorage.setItem(key, value); return true; }
+    catch(e){
+      if(!storageWarned){
+        storageWarned = true;
+        toast("This browser could not save locally. Your entries still sync when you are online; export a backup from More to be safe.");
+      }
+      return false;
+    }
+  }
+  function storageRemove(key){ try{ window.localStorage.removeItem(key); }catch(e){} }
+  function loadSession(){
+    try{
+      var raw = JSON.parse(storageGet(SESSION_KEY) || "null");
+      if(raw && raw.access_token && raw.user && raw.user.id) session = raw;
+      else session = null;
+    }catch(e){ session = null; }
+    return session;
+  }
+  function saveSession(){
+    if(session) storageSet(SESSION_KEY, JSON.stringify(session));
+    else storageRemove(SESSION_KEY);
+  }
+  function cacheKey(){ return session ? CACHE_PREFIX + session.user.id : null; }
+  function writeCache(){
+    var key = cacheKey();
+    if(!key) return;
+    storageSet(key, JSON.stringify({ data: state, meta: cacheMeta }));
+  }
+  function loadCache(){
+    state = emptyData();
+    cacheMeta = { dirty:false, localUpdatedAt:"", cloudUpdatedAt:"" };
+    var key = cacheKey();
+    if(key){
+      try{
+        var raw = JSON.parse(storageGet(key) || "null");
+        if(raw && raw.data){
+          state = cleanData(raw.data);
+          if(raw.meta) cacheMeta = {
+            dirty: raw.meta.dirty === true,
+            localUpdatedAt: raw.meta.localUpdatedAt || "",
+            cloudUpdatedAt: raw.meta.cloudUpdatedAt || ""
+          };
+          return;
+        }
+      }catch(e){}
+    }
+    /* First login on a device that had the older on-device version:
+       adopt those entries locally; they will push to the account. */
+    for(var i=0;i<LEGACY_KEYS.length;i++){
+      try{
+        var legacyRaw = storageGet(LEGACY_KEYS[i]);
+        if(!legacyRaw) continue;
+        var legacy = cleanData(JSON.parse(legacyRaw));
+        if(!dataIsEmpty(legacy)){
+          state = legacy;
+          cacheMeta = { dirty:true, localUpdatedAt:new Date().toISOString(), cloudUpdatedAt:"" };
+          writeCache();
+          return;
+        }
+      }catch(e){}
+    }
+  }
+  function markChanged(){
+    cacheMeta.dirty = true;
+    cacheMeta.localUpdatedAt = new Date().toISOString();
+    writeCache();
+    setSyncState(isOnline() ? "saving" : "offline");
+    schedulePush();
+  }
+  function isOnline(){
+    try{ return navigator.onLine !== false; }catch(e){ return true; }
+  }
+  function setSyncState(next){
+    syncState = next;
+    var label = { synced:"Synced", saving:"Saving…", offline:"Offline — will sync", error:"Sync problem" }[next] || next;
+    var chip = $("syncStatus");
+    if(chip) chip.textContent = label;
+    var detail = $("syncDetail");
+    if(detail){
+      var when = cacheMeta.cloudUpdatedAt
+        ? " Last synced " + new Date(cacheMeta.cloudUpdatedAt).toLocaleString("en-GB") + "."
+        : "";
+      detail.textContent = "Sync status: " + label + "." + when +
+        (next==="offline" ? " Changes are saved on this device and will sync when you reconnect." : "");
+    }
+  }
+  function schedulePush(){
+    if(syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function(){ syncNow(); }, 1200);
+  }
+  function ensureFreshToken(){
+    if(!session) return Promise.reject(new Error("Not signed in"));
+    var now = Math.floor(Date.now()/1000);
+    if(session.expires_at && session.expires_at - now > 60){
+      return Promise.resolve(session.access_token);
+    }
+    if(!session.refresh_token) return Promise.resolve(session.access_token);
+    return authRefresh(CONFIG, session.refresh_token).then(function(json){
+      var next = sessionFromAuthResponse(json, session.user.email);
+      if(next){
+        if(!next.user.id) next.user = session.user;
+        session = next;
+        saveSession();
+      }
+      return session.access_token;
+    });
+  }
+  function syncNow(){
+    if(!unlocked || !session || !isConfigured()) return Promise.resolve();
+    if(!isOnline()){ setSyncState("offline"); return Promise.resolve(); }
+    if(syncInFlight){ schedulePush(); return Promise.resolve(); }
+    syncInFlight = true;
+    setSyncState("saving");
+    return ensureFreshToken().then(function(token){
+      return cloudPull(CONFIG, token).then(function(rows){
+        var row = Array.isArray(rows) && rows.length ? rows[0] : null;
+        var decision = decideSync(cacheMeta, row);
+        if(decision === "pull"){
+          state = cleanData(row.data);
+          cacheMeta = { dirty:false, localUpdatedAt: row.updated_at || "", cloudUpdatedAt: row.updated_at || "" };
+          writeCache();
+          renderAll();
+          renderChat();
+          setSyncState("synced");
+          return null;
+        }
+        if(decision === "push"){
+          var updatedAt = cacheMeta.localUpdatedAt || new Date().toISOString();
+          return cloudPush(CONFIG, token, session.user.id, state, updatedAt).then(function(result){
+            var savedAt = Array.isArray(result) && result.length && result[0].updated_at
+              ? result[0].updated_at : updatedAt;
+            cacheMeta.dirty = false;
+            cacheMeta.localUpdatedAt = savedAt;
+            cacheMeta.cloudUpdatedAt = savedAt;
+            writeCache();
+            setSyncState("synced");
+          });
+        }
+        cacheMeta.cloudUpdatedAt = row ? (row.updated_at || cacheMeta.cloudUpdatedAt) : cacheMeta.cloudUpdatedAt;
+        writeCache();
+        setSyncState("synced");
+        return null;
+      });
+    }).catch(function(err){
+      if(err && err.status === 401){
+        /* Session no longer valid: keep the local cache, ask to log in again. */
+        session = null;
+        saveSession();
+        lockToLogin("Your session has expired. Log in again — your entries are safe in your account and on this device.");
+      }else if(!isOnline()){
+        setSyncState("offline");
+      }else{
+        setSyncState("error");
+      }
+    }).then(function(){
+      syncInFlight = false;
+    });
+  }
+
+  /* ---------- Toast & modals ---------- */
+  var toastTimer=null;
+  function toast(msg){
+    var el=$("toast"); if(!el) return;
+    el.textContent=msg; el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ el.classList.remove("show"); }, 3600);
+  }
+  function openOverlay(id){
+    $(id).classList.add("open");
+    var first=$(id).querySelector("input:not([type=hidden]),select,textarea,button.btn.primary,button");
+    if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
+  }
+  function closeOverlays(){
+    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay"].forEach(function(id){
+      $(id).classList.remove("open");
+    });
+  }
+  var confirmCallback=null;
+  function confirmDialog(title,message,confirmLabel,cb,danger){
+    $("confirmTitle").textContent=title;
+    $("confirmMessage").textContent=message;
+    var yes=$("confirmYes");
+    yes.textContent=confirmLabel;
+    yes.className="btn "+(danger?"danger":"primary");
+    confirmCallback=cb;
+    openOverlay("confirmOverlay");
+  }
+  function showError(id,msg){
+    var el=$(id); if(!el) return;
+    el.textContent=msg||""; el.classList.toggle("show",!!msg);
+  }
+
+  /* ---------- Offline study assistant (rule-based, no internet) ---------- */
+  var CHAT_CHIPS = [
+    "What should I study today?",
+    "How much have I studied this week?",
+    "What's my streak?",
+    "Which subject is behind?",
+    "How is my syllabus going?",
+    "Give me a revision tip",
+    "Help"
+  ];
+  var CHAT_WELCOME = "Hello! I am your built-in study assistant. I work offline inside the app — no internet needed.\n\n" +
+    "Ask me things like “What should I study today?”, “How much have I studied this week?” or “Which subject is behind?”\n\n" +
+    "I can also act for you. Try:\n• add subject Maths\n• add session Maths tomorrow 45 minutes\n• mark syllabus topic Algebra done";
+  var TIPS = {
+    focus: "To focus better:\n• Use the Focus timer for one short block (25 minutes is a good start) and keep your phone face down until it ends.\n• Before you start, write down the one thing this session must achieve.\n• If a distracting thought pops up, note it on paper and return to the task.\n• Take a real break between blocks — stand up, get water, look away from the screen.",
+    revision: "Revision that sticks:\n• Test yourself instead of re-reading — close the book and write or say what you remember, then check.\n• Spread revision out: revisit a topic after a day, then a few days, then a week.\n• Mix topics in one session rather than doing only one subject for hours.\n• Tick topics off in the Syllabus tab so you can see what still needs work.",
+    exam: "Preparing for an exam:\n• Work backwards from the exam date and plan sessions for the topics you are least sure of first.\n• Do past-paper questions under timed conditions, then mark them honestly.\n• In the last few days, switch to light revision and early nights — sleep helps memory.\n• Set the exam date on each subject and I can tell you what is coming up.",
+    motivation: "When motivation is low:\n• Shrink the task: promise yourself just 10 minutes. Starting is the hard part; you can stop after that if you must.\n• Look at your streak and weekly chart — protecting a streak is a strong motivator.\n• Study at the same time and place each day so it becomes automatic.\n• Reward yourself after a finished session, not before.",
+    timetable: "Building a timetable that works:\n• Plan sessions in the Timetable tab with real start times, and leave gaps between them.\n• Put hard subjects when your energy is highest, and easier review later.\n• Plan less than you think you can do — a finished plan beats an abandoned perfect one.\n• Review the week every Sunday and move anything you missed instead of letting it pile up.",
+    procrastination: "Beating procrastination:\n• Make the first step tiny and specific, like “open the book to chapter 4”.\n• Start a 15-minute focus timer — a deadline you can see helps.\n• Remove friction: lay out your books and close other apps before you sit down.\n• If a session keeps slipping, move it to a better time instead of feeling guilty about it.",
+    memory: "Remembering more:\n• Recall actively: after studying, write down everything you remember without looking.\n• Teach the topic out loud as if explaining to a friend — gaps show up fast.\n• Connect new ideas to things you already know, with examples.\n• Revisit topics over several days instead of cramming them into one.",
+    sleep: "Sleep and study:\n• Memory consolidates while you sleep, so a full night before an exam beats late cramming.\n• Keep a regular wake-up time, even on weekends.\n• Wind down screens and bright light in the last hour before bed.\n• Short daytime naps (20 minutes) can help; long late naps usually hurt night sleep.",
+    breaks: "Breaks that actually refresh:\n• After 25–45 minutes of study, take 5–10 minutes away from the desk.\n• Move, stretch and get daylight if you can.\n• Avoid starting a video or game you cannot stop — it eats the next session.\n• After three or four blocks, take a longer break of 20–30 minutes."
+  };
+  function matchSubject(st, name){
+    if(!name) return null;
+    var n = name.trim().toLowerCase();
+    var exact = null, partial = null;
+    st.subjects.forEach(function(sub){
+      var sn = sub.name.toLowerCase();
+      if(sn === n) exact = sub;
+      else if(sn.indexOf(n) >= 0 || n.indexOf(sn) >= 0) partial = partial || sub;
+    });
+    return exact || partial;
+  }
+  function parseAddSession(rest, subjects, today){
+    var original = String(rest||"").trim();
+    var lower = original.toLowerCase();
+    var duration = 45;
+    var durMatch = lower.match(/(\d+)\s*(hours?|hrs?|h|minutes?|mins?|m)\b/);
+    if(durMatch){
+      var amount = Number(durMatch[1]);
+      duration = /^(h|hr|hrs|hour|hours)$/.test(durMatch[2]) ? amount*60 : amount;
+      duration = Math.max(1, Math.min(1440, duration));
+    }
+    var date = today;
+    var isoMatch = lower.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+    var inDays = lower.match(/\bin\s+(\d+)\s+days?\b/);
+    if(isoMatch && parseDate(isoMatch[1])) date = isoMatch[1];
+    else if(/\bday after tomorrow\b/.test(lower)) date = addDaysStr(today, 2);
+    else if(/\btomorrow\b/.test(lower)) date = addDaysStr(today, 1);
+    else if(inDays) date = addDaysStr(today, Number(inDays[1]));
+    else {
+      var weekdays = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+      for(var i=0;i<weekdays.length;i++){
+        if(new RegExp("\\b"+weekdays[i]+"\\b").test(lower)){
+          var todayDow = parseDate(today).getDay();
+          var diff = (i - todayDow + 7) % 7;
+          date = addDaysStr(today, diff);
+          break;
+        }
+      }
+    }
+    var startTime = "";
+    var timeMatch = lower.match(/\bat\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/) ||
+      lower.match(/\b(\d{1,2}):(\d{2})\s*(am|pm)?\b/);
+    if(timeMatch){
+      var hour = Number(timeMatch[1]);
+      var minute = timeMatch[2] ? Number(timeMatch[2]) : 0;
+      var meridiem = timeMatch[3] || "";
+      if(meridiem === "pm" && hour < 12) hour += 12;
+      if(meridiem === "am" && hour === 12) hour = 0;
+      if(hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59){
+        startTime = (hour<10?"0":"") + hour + ":" + (minute<10?"0":"") + minute;
+      }
+    }
+    var name = original
+      .replace(/\b\d+\s*(hours?|hrs?|h|minutes?|mins?|m)\b/gi, " ")
+      .replace(/\b(day after tomorrow|tomorrow|today)\b/gi, " ")
+      .replace(/\bin\s+\d+\s+days?\b/gi, " ")
+      .replace(/\b\d{4}-\d{2}-\d{2}\b/g, " ")
+      .replace(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/gi, " ")
+      .replace(/\bat\s+\d{1,2}(:\d{2})?\s*(am|pm)?\b/gi, " ")
+      .replace(/\b\d{1,2}:\d{2}\s*(am|pm)?\b/gi, " ")
+      .replace(/\b(for|on|at|a|an|the|session|please)\b/gi, " ")
+      .replace(/[.,!?]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    var matched = null;
+    if(name){
+      var fakeState = { subjects: subjects || [] };
+      matched = matchSubject(fakeState, name);
+    }
+    return {
+      type: "add-session",
+      subjectName: matched ? matched.name : name,
+      subjectId: matched ? matched.id : null,
+      date: date,
+      duration: duration,
+      startTime: startTime
+    };
+  }
+  function parseChatCommand(text, subjects, today){
+    var raw = String(text||"").trim();
+    var lower = raw.toLowerCase();
+    var m;
+    m = raw.match(/^add\s+subject\s+(.+)$/i);
+    if(m) return { type:"add-subject", name: m[1].replace(/[.!?]+$/,"").trim() };
+    m = raw.match(/^add\s+session\b(.*)$/i);
+    if(m) return parseAddSession(m[1], subjects, today);
+    m = raw.match(/^add\s+topic\s+(.+?)\s+to\s+(.+)$/i);
+    if(m) return { type:"add-topic", title:m[1].trim(), subjectName:m[2].replace(/[.!?]+$/,"").trim() };
+    m = raw.match(/^(?:mark|tick|complete|finish)\s+(?:syllabus\s+)?(?:topic\s+)?(.+?)\s+(?:as\s+)?done[.!?]?$/i);
+    if(m) return { type:"mark-topic-done", query:m[1].trim() };
+    if(/\bstreak\b/.test(lower)) return { type:"streak" };
+    if(/which subject is behind|subject.*behind|falling behind|weakest subject/.test(lower)) return { type:"behind" };
+    if(/how (much|many).*(this week|week)/.test(lower) || /studied this week/.test(lower)) return { type:"week" };
+    if(/how (much|many).*(today)/.test(lower) || /studied today/.test(lower)) return { type:"today-total" };
+    if(/syllabus/.test(lower) && /(how|progress|complete|done|left|percent|%)/.test(lower)) return { type:"syllabus" };
+    if(/\boverdue\b/.test(lower)) return { type:"overdue" };
+    if(/when.*exam|exam.*(when|date|soon|coming)|days until.*exam/.test(lower)) return { type:"exams" };
+    if(/what should i study|study today|suggest|next session|what.*study next|recommend/.test(lower)) return { type:"suggest" };
+    if(/^(help|what can you do|commands?)\b/.test(lower)) return { type:"help" };
+    if(/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(lower)) return { type:"greeting" };
+    if(/thank/.test(lower)) return { type:"thanks" };
+    if(/who are you|are you (an? )?(ai|robot|chatgpt)|your name/.test(lower)) return { type:"who" };
+    return { type:"unknown" };
+  }
+  function behindSubject(st, today){
+    if(!st.subjects.length) return null;
+    var mon = mondayStr(today), sun = addDaysStr(mon,6);
+    var stats = syllabusStatsIn(st);
+    var best = null;
+    st.subjects.forEach(function(sub){
+      var weekMins = 0, overdue = 0;
+      st.sessions.forEach(function(s){
+        if(s.subjectId !== sub.id) return;
+        if(s.date >= mon && s.date <= sun) weekMins += doneMinutes(s);
+        if(isOverdueOn(s, today)) overdue++;
+      });
+      var goalRatio = sub.weeklyGoal ? weekMins / sub.weeklyGoal : null;
+      var syl = stats.perSubject[sub.id];
+      var sylRatio = syl && syl.total ? syl.done / syl.total : null;
+      var examDays = sub.examDate ? daysBetween(today, sub.examDate) : null;
+      var score = 0;
+      if(goalRatio !== null) score += (1 - Math.min(1, goalRatio)) * 3;
+      if(sylRatio !== null) score += (1 - sylRatio) * 2;
+      score += overdue * 1.5;
+      if(examDays !== null && examDays >= 0 && examDays <= 21) score += (21 - examDays) / 7;
+      var info = { subject:sub, weekMins:weekMins, overdue:overdue, goalRatio:goalRatio,
+        syl:syl, sylRatio:sylRatio, examDays:examDays, score:score };
+      if(!best || score > best.score) best = info;
+    });
+    return best;
+  }
+  function suggestNext(st, today){
+    var overdue = st.sessions.filter(function(s){ return isOverdueOn(s, today); }).sort(sortPlanned);
+    if(overdue.length){
+      var o = overdue[0];
+      return "Start with your overdue " + sessionSubjectNameIn(st,o) + " session from " + fmtDate(o.date) +
+        " (" + fmtMinutes(o.duration) + " planned)" + (overdue.length>1 ? ". You have " + overdue.length + " overdue sessions in total." : ".") +
+        "\n\nIf it no longer matters, edit or delete it in the Timetable tab so it stops hanging over you.";
+    }
+    var todayPlanned = st.sessions.filter(function(s){
+      return s.date === today && s.status === "planned";
+    }).sort(sortPlanned);
+    if(todayPlanned.length){
+      var t = todayPlanned[0];
+      return "You have " + todayPlanned.length + " session" + (todayPlanned.length===1?"":"s") + " planned today. Next up: " +
+        sessionSubjectNameIn(st,t) + (t.startTime ? " at " + t.startTime : "") + " for " + fmtMinutes(t.duration) +
+        (t.notes ? " — " + t.notes : "") + ".\n\nOpen the Timetable tab to see your whole day, or start the Focus timer when you are ready.";
+    }
+    var upcoming = st.sessions.filter(function(s){
+      return s.status === "planned" && s.date > today;
+    }).sort(sortPlanned);
+    var examSoon = st.subjects.filter(function(sub){
+      return sub.examDate && daysBetween(today, sub.examDate) >= 0 && daysBetween(today, sub.examDate) <= 21;
+    }).sort(function(a,b){ return a.examDate < b.examDate ? -1 : 1; });
+    var stats = syllabusStatsIn(st);
+    if(examSoon.length){
+      var sub = examSoon[0];
+      var syl = stats.perSubject[sub.id];
+      var sylText = syl && syl.total
+        ? " Your " + sub.name + " syllabus is " + syl.pct + "% complete (" + syl.done + " of " + syl.total + " topics)."
+        : "";
+      return "Your " + sub.name + " exam is in " + daysBetween(today, sub.examDate) + " day" +
+        (daysBetween(today, sub.examDate)===1?"":"s") + " (" + fmtDate(sub.examDate) + ")." + sylText +
+        "\n\nI suggest a 45-minute " + sub.name + " session today. Say “add session " + sub.name + " today 45 minutes” and I will plan it.";
+    }
+    if(upcoming.length){
+      var u = upcoming[0];
+      return "Nothing is planned for today. Your next session is " + sessionSubjectNameIn(st,u) + " on " +
+        fmtDate(u.date) + " (" + fmtMinutes(u.duration) + ").\n\nWant a head start? Say “add session " +
+        sessionSubjectNameIn(st,u) + " today 25 minutes” and I will add a short one for today.";
+    }
+    var behind = behindSubject(st, today);
+    if(behind && behind.score > 0){
+      return "Nothing is planned right now. Based on your goals and syllabus, " + behind.subject.name +
+        " needs the most attention.\n\nSay “add session " + behind.subject.name + " today 25 minutes” and I will plan a starter session.";
+    }
+    if(!st.subjects.length){
+      return "You have no subjects yet, so there is nothing to suggest. Add one first — say “add subject Maths” (or your real subject) and then plan a session.";
+    }
+    return "You are all caught up — nothing overdue, nothing planned today, and no exams in the next three weeks. " +
+      "A short review session keeps your streak alive: say “add session " + st.subjects[0].name + " today 25 minutes”.";
+  }
+  function botReplyFor(st, text, today){
+    var raw = String(text||"").trim();
+    var lower = raw.toLowerCase();
+    var cmd = parseChatCommand(raw, st.subjects, today);
+
+    if(cmd.type === "add-subject"){
+      if(!cmd.name) return "Tell me the subject name, like “add subject Maths”.";
+      var existing = matchSubject(st, cmd.name);
+      if(existing && existing.name.toLowerCase() === cmd.name.toLowerCase()){
+        return "You already have a subject called " + existing.name + ".";
+      }
+      var sub = { id:uid(), name:cmd.name.slice(0,60),
+        colour:COLOURS[st.subjects.length % COLOURS.length].value, weeklyGoal:null, examDate:null };
+      st.subjects.push(sub);
+      return "Added subject “" + sub.name + "”. You can set its weekly goal and exam date in the Subjects tab, " +
+        "and add its chapters in the Syllabus tab.\n\nWant a session? Say “add session " + sub.name + " tomorrow 45 minutes”.";
+    }
+    if(cmd.type === "add-session"){
+      var subjectId = cmd.subjectId;
+      var createdNote = "";
+      if(!subjectId && cmd.subjectName){
+        var created = { id:uid(), name:cmd.subjectName.slice(0,60),
+          colour:COLOURS[st.subjects.length % COLOURS.length].value, weeklyGoal:null, examDate:null };
+        st.subjects.push(created);
+        subjectId = created.id;
+        createdNote = " I also added “" + created.name + "” as a new subject.";
+      }
+      st.sessions.push({
+        id:uid(), subjectId:subjectId, date:cmd.date, startTime:cmd.startTime,
+        duration:cmd.duration, priority:"normal", notes:"", status:"planned", actualMinutes:null
+      });
+      var when = cmd.date === today ? "today" : cmd.date === addDaysStr(today,1) ? "tomorrow" : "on " + fmtDate(cmd.date);
+      return "Planned: " + (cmd.subjectName || "General study") + " " + when +
+        (cmd.startTime ? " at " + cmd.startTime : "") + " for " + fmtMinutes(cmd.duration) + "." + createdNote +
+        "\n\nYou can see it in the Timetable tab and mark it done there when you finish.";
+    }
+    if(cmd.type === "add-topic"){
+      var topicSubject = matchSubject(st, cmd.subjectName);
+      if(!topicSubject){
+        return "I could not find a subject called “" + cmd.subjectName + "”. Add it first with “add subject " +
+          cmd.subjectName + "”, then try again.";
+      }
+      st.syllabus.push({ id:uid(), subjectId:topicSubject.id, title:cmd.title.slice(0,140), done:false });
+      var tStats = syllabusStatsIn(st).perSubject[topicSubject.id];
+      return "Added “" + cmd.title + "” to your " + topicSubject.name + " syllabus. That subject is now " +
+        tStats.done + " of " + tStats.total + " topics done (" + tStats.pct + "%).";
+    }
+    if(cmd.type === "mark-topic-done"){
+      var q = cmd.query.toLowerCase();
+      var matches = st.syllabus.filter(function(t){
+        return t.title.toLowerCase().indexOf(q) >= 0 || q.indexOf(t.title.toLowerCase()) >= 0;
+      });
+      var open = matches.filter(function(t){ return !t.done; });
+      if(open.length === 1){
+        open[0].done = true;
+        var owner = subjectByIdIn(st, open[0].subjectId);
+        var oStats = syllabusStatsIn(st).perSubject[open[0].subjectId];
+        return "Ticked off “" + open[0].title + "”" + (owner ? " in " + owner.name : "") +
+          ". That syllabus is now " + oStats.pct + "% complete. Well done!";
+      }
+      if(open.length > 1){
+        return "I found a few topics matching “" + cmd.query + "”: " +
+          open.slice(0,5).map(function(t){ return "“" + t.title + "”"; }).join(", ") +
+          ". Say the full topic name and I will tick it off.";
+      }
+      if(matches.length) return "“" + matches[0].title + "” is already ticked off.";
+      var remaining = st.syllabus.filter(function(t){ return !t.done; }).slice(0,5);
+      return "I could not find a syllabus topic matching “" + cmd.query + "”." +
+        (remaining.length
+          ? " Topics still to do include: " + remaining.map(function(t){ return "“" + t.title + "”"; }).join(", ") + "."
+          : " Add topics in the Syllabus tab first.");
+    }
+    if(cmd.type === "streak"){
+      var streak = calcStreakIn(st, today);
+      if(streak === 0) return "Your streak is 0 days right now. Finish one session today — even 15 minutes on the Focus timer — and day 1 is yours.";
+      return "Your streak is " + streak + " day" + (streak===1?"":"s") + ". " +
+        (streak >= 7 ? "A full week or more — excellent consistency!" :
+         streak >= 3 ? "Great momentum. One session today keeps it going." :
+         "Good start. One session today keeps it alive.");
+    }
+    if(cmd.type === "week"){
+      var week = weekDoneByDayIn(st, today);
+      var total = week.reduce(function(a,d){ return a + d.minutes; }, 0);
+      var doneCount = st.sessions.filter(function(s){
+        return s.status==="done" && s.date >= week[0].date && s.date <= week[6].date;
+      }).length;
+      var goalTotal = st.subjects.reduce(function(a,s){ return a + (s.weeklyGoal||0); }, 0);
+      var goalText = goalTotal
+        ? " Your combined weekly goal is " + fmtMinutes(goalTotal) + ", so you are at " +
+          Math.min(100, Math.round(total/goalTotal*100)) + "% of it."
+        : " Set weekly goals on your subjects and I can track you against them.";
+      return "This week (Monday to Sunday) you have studied " + fmtMinutes(total) + " across " +
+        doneCount + " completed session" + (doneCount===1?"":"s") + "." + goalText;
+    }
+    if(cmd.type === "today-total"){
+      var todayMins = 0, plannedMins = 0;
+      st.sessions.forEach(function(s){
+        if(s.date !== today) return;
+        todayMins += doneMinutes(s);
+        plannedMins += s.duration;
+      });
+      if(!plannedMins) return "Nothing is planned or logged for today yet. Say “add session Maths today 25 minutes” (with your subject) to plan one.";
+      return "Today you have studied " + fmtMinutes(todayMins) + " of " + fmtMinutes(plannedMins) + " planned.";
+    }
+    if(cmd.type === "behind"){
+      var behind = behindSubject(st, today);
+      if(!behind) return "You have no subjects yet, so nothing can be behind. Say “add subject Maths” to add your first one.";
+      if(behind.score <= 0) return "No subject is behind — your goals, syllabus and sessions all look on track. Keep it up!";
+      var reasons = [];
+      if(behind.goalRatio !== null && behind.goalRatio < 1){
+        reasons.push("you have done " + fmtMinutes(behind.weekMins) + " of its " +
+          fmtMinutes(behind.subject.weeklyGoal) + " weekly goal");
+      }
+      if(behind.syl && behind.syl.total && behind.sylRatio < 1){
+        reasons.push("its syllabus is " + behind.syl.pct + "% complete (" + behind.syl.done + " of " + behind.syl.total + " topics)");
+      }
+      if(behind.overdue) reasons.push("it has " + behind.overdue + " overdue session" + (behind.overdue===1?"":"s"));
+      if(behind.examDays !== null && behind.examDays >= 0 && behind.examDays <= 21){
+        reasons.push("its exam is in " + behind.examDays + " day" + (behind.examDays===1?"":"s"));
+      }
+      return behind.subject.name + " needs the most attention: " + reasons.join(", ") +
+        ".\n\nSay “add session " + behind.subject.name + " today 45 minutes” and I will plan a catch-up session.";
+    }
+    if(cmd.type === "syllabus"){
+      var stats = syllabusStatsIn(st);
+      if(!stats.total) return "Your syllabus checklist is empty. Open the Syllabus tab, pick a subject, and add its chapters or topics — then I can track your progress.";
+      var lines = st.subjects.map(function(sub){
+        var p = stats.perSubject[sub.id];
+        return p && p.total ? "• " + sub.name + ": " + p.done + "/" + p.total + " (" + p.pct + "%)" : null;
+      }).filter(Boolean);
+      return "Overall your syllabus is " + stats.pct + "% complete (" + stats.done + " of " + stats.total + " topics).\n" + lines.join("\n");
+    }
+    if(cmd.type === "overdue"){
+      var overdueList = st.sessions.filter(function(s){ return isOverdueOn(s, today); }).sort(sortPlanned);
+      if(!overdueList.length) return "Nothing is overdue. You are all caught up!";
+      return "You have " + overdueList.length + " overdue session" + (overdueList.length===1?"":"s") + ":\n" +
+        overdueList.slice(0,6).map(function(s){
+          return "• " + sessionSubjectNameIn(st,s) + " — " + fmtDate(s.date) + ", " + fmtMinutes(s.duration);
+        }).join("\n") +
+        "\n\nTackle the oldest first, or reschedule them in the Timetable tab.";
+    }
+    if(cmd.type === "exams"){
+      var exams = st.subjects.filter(function(s){ return s.examDate; })
+        .sort(function(a,b){ return a.examDate < b.examDate ? -1 : 1; });
+      if(!exams.length) return "No exam dates are set. Add one by editing a subject in the Subjects tab, and I will keep an eye on it.";
+      return "Your exam dates:\n" + exams.map(function(s){
+        var d = daysBetween(today, s.examDate);
+        var when = d === 0 ? "today" : d === 1 ? "tomorrow" : d > 1 ? "in " + d + " days" : Math.abs(d) + " days ago";
+        return "• " + s.name + ": " + fmtDate(s.examDate) + " (" + when + ")";
+      }).join("\n");
+    }
+    if(cmd.type === "suggest") return suggestNext(st, today);
+    if(cmd.type === "help"){
+      return "Here is what I can do — all offline, inside the app:\n" +
+        "• “What should I study today?” — a suggestion from your plan\n" +
+        "• “How much have I studied this week?” / “What's my streak?”\n" +
+        "• “Which subject is behind?” / “How is my syllabus going?”\n" +
+        "• “add subject Maths”\n" +
+        "• “add session Maths tomorrow 45 minutes” (add “at 4pm” for a start time)\n" +
+        "• “add topic Algebra to Maths”\n" +
+        "• “mark syllabus topic Algebra done”\n" +
+        "• Study tips: ask about focus, revision, exam prep, motivation, timetables, memory or sleep.";
+    }
+    if(cmd.type === "greeting"){
+      return "Hello! Ready to study? Ask me “What should I study today?”, or tap one of the quick questions below.";
+    }
+    if(cmd.type === "thanks") return "You are welcome. Good luck with your studying — one session at a time.";
+    if(cmd.type === "who"){
+      return "I am the study assistant built into this app. I work offline with simple rules and your own planner data — " +
+        "I am not a full online AI, so I cannot browse the internet or answer general knowledge questions. " +
+        "Ask me about your plan, your progress, or study tips, and I will do my best.";
+    }
+    if(/focus|concentrat|distract/.test(lower)) return TIPS.focus;
+    if(/revis|review/.test(lower)) return TIPS.revision;
+    if(/exam|test prep|prepare/.test(lower)) return TIPS.exam;
+    if(/motivat|give up|can't be bothered|lazy/.test(lower)) return TIPS.motivation;
+    if(/timetable|schedule|plan my|routine/.test(lower)) return TIPS.timetable;
+    if(/procrastinat|putting off|delay/.test(lower)) return TIPS.procrastination;
+    if(/memor|remember|forget/.test(lower)) return TIPS.memory;
+    if(/sleep|tired/.test(lower)) return TIPS.sleep;
+    if(/break|rest/.test(lower)) return TIPS.breaks;
+    if(/tip|advice|how (do|can) i study|study better/.test(lower)){
+      return "A few things that help most students:\n• Short, regular sessions beat rare marathons.\n" +
+        "• Test yourself instead of re-reading.\n• Plan tomorrow's session today, with a start time.\n" +
+        "Ask me about focus, revision, exam prep or motivation for more detail.";
+    }
+    return "I cannot answer that one — I work offline inside the app with simple rules, so I do not have internet knowledge " +
+      "and I will not make things up.\n\nI am good at your planner though. Try:\n" +
+      "• “What should I study today?”\n• “How much have I studied this week?”\n" +
+      "• “add session Maths tomorrow 45 minutes”\n• “Give me a revision tip”\n\nSay “help” for the full list.";
+  }
+
+  /* ---------- Rendering ---------- */
+  var currentFilter = "all";
+  var timetableDate = todayStr();
+  var ICON_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ICON_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+  var ICON_FLAME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.4-3.6-7.2C14 6.6 13 4.8 13 2c-3 2-5 4.6-5 7.5 0 1 .2 1.9.6 2.7C7.7 11.4 7 10.2 6.6 8.8 5.2 10.4 5 12 5 13.7 5 18.2 7.6 22 12 22z"/></svg>';
+
+  function emptyHTML(title,text,actionLabel,action){
+    return '<div class="empty"><div class="empty-icon">'+ICON_BOOK+'</div><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p>'+
+      (actionLabel?'<button type="button" class="btn primary" data-action="'+action+'">'+esc(actionLabel)+'</button>':'')+'</div>';
+  }
+  function suggestionChipsHTML(){
+    var existing={};
+    state.subjects.forEach(function(s){ existing[s.name.toLowerCase()]=true; });
+    var avail=SUGGESTIONS.filter(function(n){ return !existing[n.toLowerCase()]; });
+    if(!avail.length) return "";
+    return '<p class="suggest-label">Quick add — tap a subject to add it:</p><div class="chip-row">'+
+      avail.map(function(n){
+        return '<button type="button" class="chip" data-action="suggest-subject" data-name="'+esc(n)+'">+ '+esc(n)+'</button>';
+      }).join("")+'</div>';
+  }
+  function sessionPills(s){
+    var pills="";
+    if(s.status==="done") pills+='<span class="pill done-pill">Done</span>';
+    else if(isOverdue(s)) pills+='<span class="pill overdue">Overdue</span>';
+    if(s.priority==="high") pills+='<span class="pill high">High priority</span>';
+    else if(s.priority==="low") pills+='<span class="pill low">Low priority</span>';
+    return pills;
+  }
+  function sessionActionsHTML(s){
+    var toggle = s.status==="done"
+      ? '<button type="button" class="btn small" data-action="mark-planned" data-id="'+s.id+'">Mark as planned</button>'
+      : '<button type="button" class="btn small primary" data-action="mark-done" data-id="'+s.id+'">'+ICON_CHECK+' Mark done</button>';
+    return toggle+
+      '<button type="button" class="btn small" data-action="edit-session" data-id="'+s.id+'">Edit</button>'+
+      '<button type="button" class="btn small danger" data-action="delete-session" data-id="'+s.id+'">Delete</button>';
+  }
+  function sessionHTML(s, showDate){
+    var meta=[];
+    if(showDate) meta.push(s.date===todayStr() ? "Today" : fmtDate(s.date));
+    if(s.startTime) meta.push(s.startTime + "–" + endTime(s.startTime, s.duration));
+    meta.push(fmtMinutes(s.duration)+" planned");
+    if(s.status==="done") meta.push(fmtMinutes(doneMinutes(s))+" studied");
+    return '<div class="session'+(s.status==="done"?" done":"")+'">'+
+      '<span class="dot" style="background:'+sessionColour(s)+'" aria-hidden="true"></span>'+
+      '<div class="main"><div class="title">'+esc(sessionSubjectName(s))+sessionPills(s)+'</div>'+
+      '<div class="meta">'+esc(meta.join(" · "))+'</div>'+
+      (s.notes?'<div class="notes">'+esc(s.notes)+'</div>':'')+
+      '<div class="actions">'+sessionActionsHTML(s)+
+      '</div></div></div>';
+  }
+
+  function renderToday(){
+    var today=todayStr();
+    $("headerDate").textContent=fmtDateLong(today);
+    $("todaySub").textContent=fmtDateLong(today);
+    var todays=state.sessions.filter(function(s){return s.date===today;});
+    var planned=todays.reduce(function(a,s){return a+s.duration;},0);
+    var done=todays.reduce(function(a,s){return a+doneMinutes(s);},0);
+    var pct=planned>0?Math.min(100,Math.round(done/planned*100)):0;
+    $("todayBig").innerHTML=esc(fmtMinutes(done))+(planned>0?' <span class="of">of '+esc(fmtMinutes(planned))+' planned</span>':'');
+    $("todayBar").style.width=pct+"%";
+    $("todayBarWrap").setAttribute("aria-valuenow",String(pct));
+    $("todayProgressText").textContent =
+      planned===0 ? "Nothing planned for today yet. Plan a session, check your timetable, or start the focus timer." :
+      done>=planned ? "All of today's planned study is done. Great work." :
+      pct+"% of today's plan done — "+fmtMinutes(Math.max(0,planned-done))+" to go.";
+
+    var week=weekDoneByDayIn(state, today);
+    var weekTotal=week.reduce(function(a,d){return a+d.minutes;},0);
+    var mon=week[0].date, sun=week[6].date;
+    $("weekSub").textContent=fmtDate(mon)+" – "+fmtDate(sun)+" · "+fmtMinutes(weekTotal)+" studied";
+    var max=Math.max.apply(null,week.map(function(d){return d.minutes;}).concat([30]));
+    var dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+    $("weekChart").innerHTML=week.map(function(d,i){
+      var h=d.minutes>0?Math.max(6,Math.round(d.minutes/max*100)):0;
+      return '<div class="week-col'+(d.date===today?" today":"")+'">'+
+        '<span class="week-val">'+(d.minutes?d.minutes+"m":"")+'</span>'+
+        '<div class="week-track"><div class="week-fill" style="height:'+h+'%"></div></div>'+
+        '<span class="week-day">'+dayNames[i]+'</span></div>';
+    }).join("");
+
+    var streak=calcStreak();
+    var overdueCount=state.sessions.filter(isOverdue).length;
+    var syl=syllabusStatsIn(state);
+    $("statsRow").innerHTML=
+      '<div class="stat"><div class="num">'+ICON_FLAME+streak+'</div><div class="lbl">Day streak</div></div>'+
+      '<div class="stat"><div class="num">'+esc(fmtMinutes(weekTotal))+'</div><div class="lbl">Studied this week</div></div>'+
+      '<div class="stat"><div class="num">'+syl.pct+'%</div><div class="lbl">Syllabus complete ('+syl.done+'/'+syl.total+')</div></div>'+
+      '<div class="stat"><div class="num">'+overdueCount+'</div><div class="lbl">Overdue session'+(overdueCount===1?"":"s")+'</div></div>';
+
+    var welcome=$("welcome");
+    if(state.subjects.length===0 && state.sessions.length===0){
+      welcome.innerHTML='<article class="card welcome"><h2>Welcome to your Study Planner</h2>'+
+        '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your daily timetable, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in the Chat tab.</p>'+
+        suggestionChipsHTML()+
+        '<div class="hero-actions"><button type="button" class="btn primary" data-action="add-subject">Add your first subject</button>'+
+        '<button type="button" class="btn" data-action="nav" data-view="chat">Ask the assistant</button></div></article>';
+    } else {
+      welcome.innerHTML="";
+    }
+
+    var overdue=state.sessions.filter(isOverdue).sort(sortPlanned);
+    var todaySorted=todays.slice().sort(sortPlanned);
+    var html="";
+    if(overdue.length){
+      html+='<p class="list-heading overdue-h">Overdue</p><div class="list">'+
+        overdue.map(function(s){return sessionHTML(s,true);}).join("")+'</div>';
+    }
+    if(todaySorted.length){
+      html+='<p class="list-heading">Today</p><div class="list">'+
+        todaySorted.map(function(s){return sessionHTML(s,false);}).join("")+'</div>';
+    }
+    if(!html){
+      html=emptyHTML("Nothing due today","Plan a session for today, or use the focus timer and it will be logged here when you finish.","Plan a session","add-session");
+    }
+    $("todayList").innerHTML=html;
+
+    var upcoming=state.sessions.filter(function(s){return s.status==="planned"&&s.date>today;}).sort(sortPlanned).slice(0,8);
+    $("upcomingList").innerHTML=upcoming.length
+      ? '<div class="list">'+upcoming.map(function(s){return sessionHTML(s,true);}).join("")+'</div>'
+      : emptyHTML("Nothing coming up","Plan your next session so future-you knows what to study.","Plan a session","add-session");
+
+    var goalSubjects=state.subjects.filter(function(s){return s.weeklyGoal;});
+    if(goalSubjects.length){
+      $("goalsCard").innerHTML='<article class="card"><h2>Weekly goals</h2><p class="sub">Progress from Monday to Sunday this week.</p>'+
+        goalSubjects.map(function(sub){
+          var mins=0;
+          state.sessions.forEach(function(s){
+            if(s.subjectId===sub.id && s.date>=mon && s.date<=sun) mins+=doneMinutes(s);
+          });
+          var p=Math.min(100,Math.round(mins/sub.weeklyGoal*100));
+          return '<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">'+
+            '<strong>'+esc(sub.name)+'</strong><span style="color:var(--muted);font-size:14px">'+esc(fmtMinutes(mins))+' of '+esc(fmtMinutes(sub.weeklyGoal))+' ('+p+'%)</span></div>'+
+            '<div class="goal-bar"><div style="width:'+p+'%;background:'+sub.colour+'"></div></div></div>';
+        }).join("")+'</article>';
+    } else {
+      $("goalsCard").innerHTML="";
+    }
+  }
+
+  function ttBlockHTML(s){
+    var timeHtml = s.startTime
+      ? '<div class="tt-time" style="background:'+sessionColour(s)+'">'+esc(s.startTime)+
+        '<span class="end">to '+esc(endTime(s.startTime,s.duration))+'</span></div>'
+      : '<div class="tt-time anytime">Any time</div>';
+    var meta=[fmtMinutes(s.duration)+" planned"];
+    if(s.status==="done") meta.push(fmtMinutes(doneMinutes(s))+" studied");
+    return '<div class="tt-block'+(s.status==="done"?" done":"")+'">'+timeHtml+
+      '<div class="tt-main"><div class="tt-title">'+esc(sessionSubjectName(s))+sessionPills(s)+'</div>'+
+      '<div class="tt-meta">'+esc(meta.join(" · "))+'</div>'+
+      (s.notes?'<div class="tt-notes">'+esc(s.notes)+'</div>':'')+
+      '<div class="tt-actions">'+sessionActionsHTML(s)+'</div>'+
+      '</div></div>';
+  }
+  function renderTimetable(){
+    var today=todayStr();
+    $("ttDate").value=timetableDate;
+    var label = timetableDate===today ? "Today" :
+      timetableDate===addDaysStr(today,1) ? "Tomorrow" :
+      timetableDate===addDaysStr(today,-1) ? "Yesterday" : fmtDate(timetableDate);
+    $("ttTitle").textContent=label+" · "+fmtDateLong(timetableDate);
+    var split=timetableForDay(state.sessions, timetableDate);
+    var all=split.timed.concat(split.anytime);
+    var planned=all.reduce(function(a,s){return a+s.duration;},0);
+    var done=all.reduce(function(a,s){return a+doneMinutes(s);},0);
+    $("ttSummary").textContent = all.length
+      ? all.length+" session"+(all.length===1?"":"s")+" · "+fmtMinutes(planned)+" planned · "+fmtMinutes(done)+" studied"
+      : "No sessions on this day yet.";
+    if(!all.length){
+      $("ttList").innerHTML=emptyHTML("A clear day","Add a session for this day — give it a start time and it will appear here in time order.","Add a session","add-session-timetable");
+      return;
+    }
+    var html="";
+    if(split.timed.length){
+      html+='<div class="list">'+split.timed.map(ttBlockHTML).join("")+'</div>';
+    }
+    if(split.anytime.length){
+      html+='<p class="list-heading">Any time</p><div class="list">'+split.anytime.map(ttBlockHTML).join("")+'</div>';
+    }
+    $("ttList").innerHTML=html;
+  }
+
+  function renderSessions(){
+    var list=state.sessions.slice();
+    if(currentFilter==="planned") list=list.filter(function(s){return s.status==="planned";});
+    else if(currentFilter==="done") list=list.filter(function(s){return s.status==="done";});
+    else if(currentFilter==="overdue") list=list.filter(isOverdue);
+    list.sort(function(a,b){
+      if(a.status!==b.status) return a.status==="planned"?-1:1;
+      if(a.status==="done") return a.date>b.date?-1:(a.date<b.date?1:0);
+      return sortPlanned(a,b);
+    });
+    if(!list.length){
+      var msgs={
+        all:["No sessions yet","Plan your first study session and it will appear here."],
+        planned:["No planned sessions","Everything is done, or nothing is planned yet."],
+        overdue:["Nothing overdue","You are all caught up."],
+        done:["Nothing completed yet","Finish a session and mark it done to see it here."]
+      }[currentFilter];
+      $("sessionList").innerHTML='<article class="card">'+emptyHTML(msgs[0],msgs[1],"Add a session","add-session")+'</article>';
+      return;
+    }
+    $("sessionList").innerHTML='<div class="list">'+list.map(function(s){return sessionHTML(s,true);}).join("")+'</div>';
+  }
+
+  function renderSubjects(){
+    var chips=suggestionChipsHTML();
+    $("subjectSuggestions").innerHTML = (state.subjects.length && chips)
+      ? '<article class="card" style="margin-bottom:16px">'+chips.replace('class="suggest-label"','class="suggest-label" style="margin-top:0"')+'</article>'
+      : "";
+    if(!state.subjects.length){
+      $("subjectGrid").innerHTML='<article class="card">'+
+        emptyHTML("No subjects yet","Add the subjects you are studying. Tap a suggestion below, or add your own with a colour, weekly goal and exam date.","Add a subject","add-subject")+
+        suggestionChipsHTML()+'</article>';
+      return;
+    }
+    var today=todayStr(), mon=mondayStr(today), sun=addDaysStr(mon,6);
+    var stats=syllabusStatsIn(state);
+    $("subjectGrid").innerHTML='<div class="subject-grid">'+state.subjects.map(function(sub){
+      var weekMins=0, plannedCount=0;
+      state.sessions.forEach(function(s){
+        if(s.subjectId!==sub.id) return;
+        if(s.date>=mon&&s.date<=sun) weekMins+=doneMinutes(s);
+        if(s.status==="planned") plannedCount++;
+      });
+      var syl=stats.perSubject[sub.id]||{total:0,done:0,pct:0};
+      var meta=[];
+      meta.push("<span>"+esc(fmtMinutes(weekMins))+" studied this week</span>");
+      meta.push("<span>"+plannedCount+" planned session"+(plannedCount===1?"":"s")+"</span>");
+      meta.push("<span>Syllabus: "+(syl.total ? syl.done+" of "+syl.total+" topics ("+syl.pct+"%)" : "no topics yet")+"</span>");
+      if(sub.examDate){
+        var d=daysBetween(today,sub.examDate);
+        var when=d===0?"Exam today":d===1?"Exam tomorrow":d>1?"Exam in "+d+" days":"Exam was "+Math.abs(d)+" day"+(Math.abs(d)===1?"":"s")+" ago";
+        meta.push("<span>"+esc(when)+" · "+esc(fmtDate(sub.examDate))+"</span>");
+      }
+      var goalHtml="";
+      if(sub.weeklyGoal){
+        var p=Math.min(100,Math.round(weekMins/sub.weeklyGoal*100));
+        goalHtml='<div class="meta"><span>Weekly goal: '+esc(fmtMinutes(weekMins))+' of '+esc(fmtMinutes(sub.weeklyGoal))+' ('+p+'%)</span></div>'+
+          '<div class="goal-bar"><div style="width:'+p+'%;background:'+sub.colour+'"></div></div>';
+      }
+      return '<article class="subject-card"><div class="head">'+
+        '<span class="swatch" style="background:'+sub.colour+'" aria-hidden="true">'+esc(sub.name.charAt(0).toUpperCase())+'</span>'+
+        '<h3>'+esc(sub.name)+'</h3></div>'+
+        '<div class="meta">'+meta.join("")+'</div>'+goalHtml+
+        '<div class="goal-bar" aria-hidden="true"><div style="width:'+syl.pct+'%;background:'+sub.colour+'"></div></div>'+
+        '<div class="actions">'+
+        '<button type="button" class="btn small" data-action="goto-syllabus" data-id="'+sub.id+'">Syllabus</button>'+
+        '<button type="button" class="btn small" data-action="edit-subject" data-id="'+sub.id+'">Edit</button>'+
+        '<button type="button" class="btn small danger" data-action="delete-subject" data-id="'+sub.id+'">Delete</button></div></article>';
+    }).join("")+'</div>';
+  }
+
+  function renderSyllabus(){
+    var stats=syllabusStatsIn(state);
+    $("syllabusOverallBig").textContent=stats.pct+"%";
+    $("syllabusBar").style.width=stats.pct+"%";
+    $("syllabusBarWrap").setAttribute("aria-valuenow",String(stats.pct));
+    $("syllabusOverallText").textContent = stats.total
+      ? stats.done+" of "+stats.total+" topics ticked off across all subjects."
+      : "Add chapters and topics under each subject, then tick them off as you learn them.";
+    if(!state.subjects.length){
+      $("syllabusList").innerHTML='<article class="card" style="margin-top:16px">'+
+        emptyHTML("Add a subject first","Your syllabus checklist is organised by subject. Add a subject, then list its chapters and topics here.","Add a subject","add-subject")+
+        suggestionChipsHTML()+'</article>';
+      return;
+    }
+    $("syllabusList").innerHTML=state.subjects.map(function(sub){
+      var syl=stats.perSubject[sub.id]||{total:0,done:0,pct:0};
+      var topics=state.syllabus.filter(function(t){return t.subjectId===sub.id;});
+      var topicsHtml = topics.length
+        ? '<div class="topic-list">'+topics.map(function(t){
+            return '<div class="topic'+(t.done?" done":"")+'">'+
+              '<input type="checkbox" class="topic-check" data-id="'+t.id+'" '+(t.done?"checked":"")+
+              ' aria-label="Mark '+esc(t.title)+' as '+(t.done?"not done":"done")+'">'+
+              '<span class="topic-title">'+esc(t.title)+'</span>'+
+              '<button type="button" class="btn small danger" data-action="delete-topic" data-id="'+t.id+'" aria-label="Delete topic '+esc(t.title)+'">Delete</button>'+
+              '</div>';
+          }).join("")+'</div>'
+        : '<p class="sub" style="margin:10px 0 0">No topics yet for '+esc(sub.name)+'. Add the first chapter or topic below.</p>';
+      return '<article class="card syllabus-subject" id="syllabus-'+sub.id+'">'+
+        '<div class="syllabus-head">'+
+        '<span class="swatch" style="background:'+sub.colour+'" aria-hidden="true">'+esc(sub.name.charAt(0).toUpperCase())+'</span>'+
+        '<h3>'+esc(sub.name)+'</h3>'+
+        '<span class="syllabus-pct">'+syl.pct+'%</span></div>'+
+        '<p class="sub" style="margin:6px 0 0">'+syl.done+' of '+syl.total+' topics done</p>'+
+        '<div class="goal-bar"><div style="width:'+syl.pct+'%;background:'+sub.colour+'"></div></div>'+
+        topicsHtml+
+        '<form class="topic-form" data-subject-id="'+sub.id+'">'+
+        '<label class="visually-hidden" for="topic-input-'+sub.id+'">New topic for '+esc(sub.name)+'</label>'+
+        '<input type="text" id="topic-input-'+sub.id+'" maxlength="140" autocomplete="off" placeholder="Add a chapter or topic, e.g. Algebra">'+
+        '<button type="submit" class="btn primary">Add topic</button>'+
+        '</form></article>';
+    }).join("");
+  }
+
+  function renderChat(){
+    var box=$("chatMessages");
+    if(!box) return;
+    if(!state.chat.length){
+      box.innerHTML='<div class="msg bot">'+esc(CHAT_WELCOME)+'</div>';
+    }else{
+      box.innerHTML=state.chat.map(function(m){
+        return '<div class="msg '+m.role+'">'+esc(m.text)+'</div>';
+      }).join("");
+    }
+    $("chatChips").innerHTML=CHAT_CHIPS.map(function(chip){
+      return '<button type="button" class="chip" data-action="chat-chip" data-text="'+esc(chip)+'">'+esc(chip)+'</button>';
+    }).join("");
+    box.scrollTop=box.scrollHeight;
+  }
+  function subjectOptionsHTML(includeGeneral){
+    var html=includeGeneral?'<option value="">General study (no subject)</option>':"";
+    html+=state.subjects.map(function(s){
+      return '<option value="'+s.id+'">'+esc(s.name)+'</option>';
+    }).join("");
+    return html;
+  }
+  function renderFocusSubjects(){
+    var sel=$("focusSubject"), prev=sel.value;
+    sel.innerHTML=subjectOptionsHTML(true);
+    if(prev && subjectById(prev)) sel.value=prev;
+  }
+  function renderAll(){
+    renderToday(); renderTimetable(); renderSessions(); renderSubjects(); renderSyllabus(); renderFocusSubjects();
+    var email = session && session.user ? session.user.email : "";
+    $("headerEmail").textContent=email;
+    $("moreEmail").textContent=email;
+    setSyncState(syncState);
+  }
+  function mutate(msg){
+    markChanged();
+    renderAll();
+    if(msg) toast(msg);
+  }
+
+  /* ---------- Auth screens & flows ---------- */
+  var authMode = "login";
+  var authNotice = "";
+  var recoveryToken = "";
+  var SETUP_SQL = [
+    "create table if not exists public.study_planner_data (",
+    "  user_id uuid primary key references auth.users(id) on delete cascade,",
+    "  data jsonb not null default '{}'::jsonb,",
+    "  updated_at timestamptz not null default now()",
+    ");",
+    "alter table public.study_planner_data enable row level security;",
+    "create policy \"own row select\" on public.study_planner_data",
+    "  for select using (auth.uid() = user_id);",
+    "create policy \"own row insert\" on public.study_planner_data",
+    "  for insert with check (auth.uid() = user_id);",
+    "create policy \"own row update\" on public.study_planner_data",
+    "  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);",
+    "create policy \"own row delete\" on public.study_planner_data",
+    "  for delete using (auth.uid() = user_id);"
+  ].join("\n");
+  var AUTH_NOTE = '<div class="auth-note">' +
+    '<p><strong>Your entries sync to your account.</strong> Log in on any phone or tablet with the same email and password to get your subjects, sessions, syllabus and chat back.</p>' +
+    '<p>Sync needs an internet connection. Offline, changes save on this device and sync when you reconnect. If you edit on two devices at once, the most recent save wins.</p>' +
+    '</div>';
+  function renderAuth(mode, notice){
+    authMode = mode || authMode;
+    if(typeof notice === "string") authNotice = notice;
+    var box = $("authContent");
+    var noticeHtml = authNotice
+      ? '<div class="note-box" style="margin:14px 0 0" role="status"><p>'+esc(authNotice)+'</p></div>' : "";
+    if(!isConfigured()){
+      box.innerHTML =
+        '<h2>Cloud account not set up yet</h2>' +
+        '<p class="sub">This copy of the app has no cloud account connected, so login and sync cannot work yet. ' +
+        'The owner of the app needs to add their Supabase project details first — it is free and takes a few minutes.</p>' +
+        '<ol class="help-steps">' +
+        '<li>Create a free project at <strong>supabase.com</strong>.</li>' +
+        '<li>In the project, open <strong>SQL Editor</strong> and run the SQL below. It creates the planner table and locks each row to its owner.</li>' +
+        '<li>Open <strong>Project Settings &rarr; API</strong> and copy the <strong>Project URL</strong> and the <strong>anon / publishable key</strong>.</li>' +
+        '<li>Paste them into <strong>SUPABASE_URL</strong> and <strong>SUPABASE_ANON_KEY</strong> in the CONFIG at the top of the script in this file, then share the updated file to each device.</li>' +
+        '<li>For password-recovery emails to bring people back to the app, set the app&rsquo;s address as the <strong>Site URL</strong> under Authentication &rarr; URL Configuration in Supabase.</li>' +
+        '</ol>' +
+        '<p class="sub" style="margin-top:14px">Only ever use the anon / publishable key in this file — never the service_role key. Row Level Security (in the SQL below) is what keeps each person&rsquo;s data private.</p>' +
+        '<pre class="setup-sql">'+esc(SETUP_SQL)+'</pre>' +
+        '<div class="auth-note"><p>Once the two CONFIG values are filled in, this screen becomes email-and-password sign-up and login, with sync across phone and tablet, offline saving, and password recovery by email.</p></div>';
+      return;
+    }
+    if(authMode === "signup"){
+      box.innerHTML =
+        '<h2>Create your account</h2>' +
+        '<p class="sub">One account for you, on every device. Use an email you can receive mail at — it is how you recover a forgotten password.</p>' +
+        noticeHtml +
+        '<form id="signupForm" novalidate style="margin-top:14px">' +
+        '<div class="form-error" id="authError" role="alert"></div>' +
+        '<div class="field"><label for="signupEmail">Email</label>' +
+        '<input type="email" id="signupEmail" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
+        '<div class="field"><label for="signupPassword">Password <span class="hint">(at least 6 characters)</span></label>' +
+        '<input type="password" id="signupPassword" autocomplete="new-password"></div>' +
+        '<div class="field"><label for="signupConfirm">Confirm password</label>' +
+        '<input type="password" id="signupConfirm" autocomplete="new-password"></div>' +
+        '<div class="auth-actions"><button type="submit" class="btn primary">Create account</button></div>' +
+        '</form>' +
+        '<div class="auth-actions"><button type="button" class="link-btn" data-action="auth-mode" data-mode="login">Already have an account? Log in</button></div>' +
+        AUTH_NOTE;
+    }else if(authMode === "forgot"){
+      box.innerHTML =
+        '<h2>Forgot your password?</h2>' +
+        '<p class="sub">Enter your account email and we will send you a recovery link. Open the link to choose a new password, then log in — your entries will be waiting in your account.</p>' +
+        noticeHtml +
+        '<form id="forgotForm" novalidate style="margin-top:14px">' +
+        '<div class="form-error" id="authError" role="alert"></div>' +
+        '<div class="field"><label for="forgotEmail">Email</label>' +
+        '<input type="email" id="forgotEmail" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
+        '<div class="auth-actions"><button type="submit" class="btn primary">Send recovery email</button></div>' +
+        '</form>' +
+        '<div class="auth-actions"><button type="button" class="link-btn" data-action="auth-mode" data-mode="login">Back to log in</button></div>' +
+        AUTH_NOTE;
+    }else if(authMode === "recovery"){
+      box.innerHTML =
+        '<h2>Choose a new password</h2>' +
+        '<p class="sub">You followed a password-recovery link. Set a new password for your account, then log in with it.</p>' +
+        noticeHtml +
+        '<form id="recoveryForm" novalidate style="margin-top:14px">' +
+        '<div class="form-error" id="authError" role="alert"></div>' +
+        '<div class="field"><label for="recoveryPassword">New password <span class="hint">(at least 6 characters)</span></label>' +
+        '<input type="password" id="recoveryPassword" autocomplete="new-password"></div>' +
+        '<div class="field"><label for="recoveryConfirm">Confirm new password</label>' +
+        '<input type="password" id="recoveryConfirm" autocomplete="new-password"></div>' +
+        '<div class="auth-actions"><button type="submit" class="btn primary">Set new password</button></div>' +
+        '</form>' + AUTH_NOTE;
+    }else{
+      box.innerHTML =
+        '<h2>Log in</h2>' +
+        '<p class="sub">Log in to sync your planner on this device. New here? Create an account — it takes a moment.</p>' +
+        noticeHtml +
+        '<form id="loginForm" novalidate style="margin-top:14px">' +
+        '<div class="form-error" id="authError" role="alert"></div>' +
+        '<div class="field"><label for="loginEmail">Email</label>' +
+        '<input type="email" id="loginEmail" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
+        '<div class="field"><label for="loginPassword">Password</label>' +
+        '<input type="password" id="loginPassword" autocomplete="current-password"></div>' +
+        '<div class="auth-actions"><button type="submit" class="btn primary">Log in</button></div>' +
+        '</form>' +
+        '<div class="auth-actions">' +
+        '<button type="button" class="link-btn" data-action="auth-mode" data-mode="signup">Create an account</button>' +
+        '<button type="button" class="link-btn" data-action="auth-mode" data-mode="forgot">Forgot password?</button>' +
+        '</div>' + AUTH_NOTE;
+    }
+    var first = box.querySelector("input");
+    if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 60);
+  }
+  function showAuth(){
+    unlocked = false;
+    $("appShell").hidden = true;
+    $("authScreen").hidden = false;
+  }
+  function lockToLogin(message){
+    stopTimerInterval();
+    state = emptyData();
+    showAuth();
+    renderAuth("login", message || "");
+  }
+  function unlock(){
+    loadCache();
+    unlocked = true;
+    $("authScreen").hidden = true;
+    $("appShell").hidden = false;
+    authNotice = "";
+    renderAll();
+    renderChat();
+    switchView("today");
+    setSyncState(isOnline() ? "saving" : "offline");
+    syncNow();
+  }
+  function friendlyAuthError(err){
+    var msg = String((err && err.message) || err || "");
+    if(/invalid login credentials/i.test(msg)) return "That email and password do not match an account. Check them and try again, or use Forgot password.";
+    if(/email not confirmed/i.test(msg)) return "Please confirm your email first — open the confirmation link we sent you, then log in.";
+    if(/already registered|already exists/i.test(msg)) return "An account with that email already exists. Log in instead.";
+    if(/password/i.test(msg) && /6|short|weak/i.test(msg)) return "Please choose a password of at least 6 characters.";
+    if(/rate limit|too many/i.test(msg)) return "Too many attempts for now. Wait a few minutes and try again.";
+    if(/fetch|network|failed/i.test(msg)) return "Could not reach the cloud account service. Check your internet connection and try again.";
+    return msg || "Something went wrong. Please try again.";
+  }
+  function setAuthBusy(form, busy, label){
+    if(!form) return;
+    var btn = form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled = busy; if(label) btn.textContent = label; }
+  }
+  function handleSignup(form){
+    var email = normalizeEmail($("signupEmail").value);
+    var password = $("signupPassword").value;
+    var confirm = $("signupConfirm").value;
+    if(!validEmail(email)){ showError("authError","Please enter a valid email address."); return; }
+    if(password.length < 6){ showError("authError","Please choose a password of at least 6 characters."); return; }
+    if(password !== confirm){ showError("authError","The two passwords do not match."); return; }
+    showError("authError","");
+    setAuthBusy(form, true, "Creating account…");
+    authSignUp(CONFIG, email, password).then(function(json){
+      var next = sessionFromAuthResponse(json, email);
+      if(next && next.user.id){
+        session = next;
+        saveSession();
+        unlock();
+        toast("Account created. Your planner will sync to this account.");
+        return;
+      }
+      if(json && Array.isArray(json.identities) && json.identities.length === 0){
+        renderAuth("login", "An account with that email already exists. Log in below, or use Forgot password if you cannot remember your password.");
+        return;
+      }
+      renderAuth("login", "Account created. Please confirm your email — open the confirmation link we sent to " + email + ", then log in here.");
+    }).catch(function(err){
+      setAuthBusy(form, false, "Create account");
+      showError("authError", friendlyAuthError(err));
+    });
+  }
+  function handleLogin(form){
+    var email = normalizeEmail($("loginEmail").value);
+    var password = $("loginPassword").value;
+    if(!validEmail(email)){ showError("authError","Please enter a valid email address."); return; }
+    if(!password){ showError("authError","Please enter your password."); return; }
+    showError("authError","");
+    setAuthBusy(form, true, "Logging in…");
+    authSignIn(CONFIG, email, password).then(function(json){
+      var next = sessionFromAuthResponse(json, email);
+      if(!next || !next.user.id) throw new Error("Login did not return a session. Please try again.");
+      session = next;
+      saveSession();
+      unlock();
+      toast("Welcome back. Syncing your planner…");
+    }).catch(function(err){
+      setAuthBusy(form, false, "Log in");
+      showError("authError", friendlyAuthError(err));
+    });
+  }
+  function handleForgot(form){
+    var email = normalizeEmail($("forgotEmail").value);
+    if(!validEmail(email)){ showError("authError","Please enter a valid email address."); return; }
+    showError("authError","");
+    setAuthBusy(form, true, "Sending…");
+    authRecover(CONFIG, email).then(function(){
+      renderAuth("login", "If an account exists for " + email + ", a password-recovery email is on its way. Open the link in it to choose a new password, then log in here.");
+    }).catch(function(err){
+      setAuthBusy(form, false, "Send recovery email");
+      showError("authError", friendlyAuthError(err));
+    });
+  }
+  function handleRecovery(form){
+    var password = $("recoveryPassword").value;
+    var confirm = $("recoveryConfirm").value;
+    if(password.length < 6){ showError("authError","Please choose a password of at least 6 characters."); return; }
+    if(password !== confirm){ showError("authError","The two passwords do not match."); return; }
+    showError("authError","");
+    setAuthBusy(form, true, "Saving…");
+    authUpdatePassword(CONFIG, recoveryToken, password).then(function(){
+      recoveryToken = "";
+      renderAuth("login", "Your password has been changed. Log in with your new password.");
+    }).catch(function(err){
+      setAuthBusy(form, false, "Set new password");
+      showError("authError", friendlyAuthError(err) + " If the recovery link has expired, request a new one from Forgot password.");
+    });
+  }
+  function doLogout(){
+    var token = session && session.access_token;
+    session = null;
+    saveSession();
+    if(token && isConfigured() && isOnline()){
+      authSignOut(CONFIG, token).catch(function(){});
+    }
+    lockToLogin("You have logged out. Your entries are saved in your account — log in on any device to get them back.");
+  }
+
+  /* ---------- Subject form ---------- */
+  var selectedColour=COLOURS[0].value;
+  function buildSwatches(){
+    $("subjectColours").innerHTML=COLOURS.map(function(c){
+      return '<button type="button" class="swatch-btn" data-action="pick-colour" data-colour="'+c.value+'" '+
+        'style="background:'+c.value+'" aria-label="'+c.name+'" aria-pressed="'+(c.value===selectedColour)+'">'+ICON_CHECK+'</button>';
+    }).join("");
+  }
+  function openSubjectForm(sub){
+    showError("subjectError","");
+    $("subjectFormTitle").textContent=sub?"Edit subject":"Add subject";
+    $("subjectId").value=sub?sub.id:"";
+    $("subjectName").value=sub?sub.name:"";
+    $("subjectGoal").value=sub&&sub.weeklyGoal?sub.weeklyGoal:"";
+    $("subjectExam").value=sub&&sub.examDate?sub.examDate:"";
+    selectedColour=sub?sub.colour:COLOURS[state.subjects.length%COLOURS.length].value;
+    buildSwatches();
+    openOverlay("subjectOverlay");
+  }
+  function handleSubjectSubmit(e){
+    e.preventDefault();
+    var name=$("subjectName").value.trim();
+    if(!name){ showError("subjectError","Please give the subject a name."); $("subjectName").focus(); return; }
+    var id=$("subjectId").value;
+    var dupe=state.subjects.some(function(s){return s.id!==id&&s.name.toLowerCase()===name.toLowerCase();});
+    if(dupe){ showError("subjectError","You already have a subject called "+name+"."); return; }
+    var goalRaw=$("subjectGoal").value.trim();
+    var goal=goalRaw?Math.round(Number(goalRaw)):null;
+    if(goalRaw&&(!(goal>0)||goal>10080)){ showError("subjectError","Weekly goal must be between 1 and 10080 minutes."); return; }
+    var exam=$("subjectExam").value||null;
+    if(exam&&!parseDate(exam)){ showError("subjectError","Please choose a valid exam date."); return; }
+    if(id){
+      var sub=subjectById(id);
+      if(sub){ sub.name=name; sub.colour=selectedColour; sub.weeklyGoal=goal; sub.examDate=exam; }
+      closeOverlays(); mutate("Subject saved.");
+    }else{
+      state.subjects.push({id:uid(),name:name,colour:selectedColour,weeklyGoal:goal,examDate:exam});
+      closeOverlays(); mutate(name+" added.");
+    }
+  }
+
+  /* ---------- Session form ---------- */
+  function openSessionForm(sessionObj, presetDate){
+    showError("sessionError","");
+    $("sessionFormTitle").textContent=sessionObj?"Edit session":"Plan a session";
+    $("sessionId").value=sessionObj?sessionObj.id:"";
+    $("sessionSubject").innerHTML=subjectOptionsHTML(true);
+    $("sessionSubject").value=sessionObj&&sessionObj.subjectId?sessionObj.subjectId:"";
+    $("sessionDate").value=sessionObj?sessionObj.date:(presetDate||todayStr());
+    $("sessionTime").value=sessionObj?sessionObj.startTime:"";
+    $("sessionDuration").value=sessionObj?sessionObj.duration:45;
+    $("sessionPriority").value=sessionObj?sessionObj.priority:"normal";
+    $("sessionNotes").value=sessionObj?sessionObj.notes:"";
+    var isDone=sessionObj&&sessionObj.status==="done";
+    $("actualRow").hidden=!isDone;
+    $("sessionActual").value=isDone?doneMinutes(sessionObj):"";
+    openOverlay("sessionOverlay");
+  }
+  function handleSessionSubmit(e){
+    e.preventDefault();
+    var date=$("sessionDate").value;
+    if(!parseDate(date)){ showError("sessionError","Please choose a date."); return; }
+    var duration=Math.round(Number($("sessionDuration").value));
+    if(!(duration>0)||duration>1440){ showError("sessionError","Duration must be between 1 and 1440 minutes."); return; }
+    var id=$("sessionId").value;
+    var data={
+      subjectId:$("sessionSubject").value||null,
+      date:date,
+      startTime:$("sessionTime").value||"",
+      duration:duration,
+      priority:$("sessionPriority").value,
+      notes:$("sessionNotes").value.trim()
+    };
+    if(id){
+      var s=null;
+      state.sessions.forEach(function(x){ if(x.id===id) s=x; });
+      if(s){
+        Object.assign(s,data);
+        if(s.status==="done"){
+          var actual=Math.round(Number($("sessionActual").value));
+          s.actualMinutes=(actual>0&&actual<=1440)?actual:duration;
+        }
+      }
+      closeOverlays(); mutate("Session saved.");
+    }else{
+      data.id=uid(); data.status="planned"; data.actualMinutes=null;
+      state.sessions.push(data);
+      closeOverlays(); mutate("Session planned for "+fmtDate(date)+".");
+    }
+  }
+  function openDoneForm(sessionObj){
+    showError("doneError","");
+    $("doneSessionId").value=sessionObj.id;
+    $("doneSub").textContent=sessionSubjectName(sessionObj)+" · planned "+fmtMinutes(sessionObj.duration)+". How many minutes did you actually study?";
+    $("doneActual").value=sessionObj.duration;
+    openOverlay("doneOverlay");
+    setTimeout(function(){ $("doneActual").select(); },80);
+  }
+  function handleDoneSubmit(e){
+    e.preventDefault();
+    var actual=Math.round(Number($("doneActual").value));
+    if(!(actual>0)||actual>1440){ showError("doneError","Please enter between 1 and 1440 minutes."); return; }
+    var id=$("doneSessionId").value;
+    state.sessions.forEach(function(s){
+      if(s.id===id){ s.status="done"; s.actualMinutes=actual; }
+    });
+    closeOverlays();
+    mutate("Marked done — "+fmtMinutes(actual)+" studied. Streak: "+calcStreak()+" day"+(calcStreak()===1?"":"s")+".");
+  }
+
+  /* ---------- Focus timer ---------- */
+  var timer={ minutes:25, totalSec:25*60, remainingSec:25*60, running:false, endAt:0, interval:null, started:false };
+  var audioCtx=null;
+  function ensureAudio(){
+    try{
+      if(!audioCtx){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        if(AC) audioCtx=new AC();
+      }
+      if(audioCtx&&audioCtx.state==="suspended") audioCtx.resume();
+    }catch(e){}
+  }
+  function beep(){
+    try{
+      ensureAudio();
+      if(!audioCtx) return;
+      [0,0.35,0.7].forEach(function(delay){
+        var osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+        osc.frequency.value=880; osc.type="sine";
+        gain.gain.setValueAtTime(0.0001,audioCtx.currentTime+delay);
+        gain.gain.exponentialRampToValueAtTime(0.25,audioCtx.currentTime+delay+0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+delay+0.3);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime+delay); osc.stop(audioCtx.currentTime+delay+0.32);
+      });
+    }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){}
+  }
+  var RING_C=2*Math.PI*88;
+  function renderTimer(){
+    var sec=Math.max(0,Math.ceil(timer.remainingSec));
+    var mm=String(Math.floor(sec/60)), ss=String(sec%60);
+    if(mm.length<2) mm="0"+mm; if(ss.length<2) ss="0"+ss;
+    $("timerDisplay").textContent=mm+":"+ss;
+    var ring=$("timerRing");
+    ring.style.strokeDasharray=String(RING_C);
+    var frac=timer.totalSec>0?timer.remainingSec/timer.totalSec:0;
+    ring.style.strokeDashoffset=String(RING_C*(1-frac));
+    $("timerStartBtn").textContent=timer.running?"Pause":(timer.started?"Resume":"Start");
+    $("timerEndBtn").hidden=!timer.started;
+    document.querySelectorAll("#focusDurations .chip").forEach(function(chip){
+      chip.setAttribute("aria-pressed",String(Number(chip.getAttribute("data-minutes"))===timer.minutes));
+      chip.disabled=timer.running;
+    });
+  }
+  function stopTimerInterval(){
+    if(timer.interval){ clearInterval(timer.interval); timer.interval=null; }
+    timer.running=false;
+  }
+  function logFocusSession(minutes){
+    var subjectId=$("focusSubject").value||null;
+    state.sessions.push({
+      id:uid(), subjectId:subjectId, date:todayStr(), startTime:"",
+      duration:minutes, priority:"normal", notes:"Focus timer",
+      status:"done", actualMinutes:minutes
+    });
+    mutate();
+  }
+  function finishTimer(){
+    stopTimerInterval();
+    timer.remainingSec=0; timer.started=false;
+    $("timerStatus").textContent="Time up — session logged for today.";
+    renderTimer();
+    logFocusSession(timer.minutes);
+    beep();
+    toast("Focus complete. "+fmtMinutes(timer.minutes)+" logged for today.");
+    timer.remainingSec=timer.totalSec;
+    setTimeout(renderTimer,600);
+  }
+  function tickTimer(){
+    timer.remainingSec=Math.max(0,(timer.endAt-Date.now())/1000);
+    if(timer.remainingSec<=0){ finishTimer(); return; }
+    renderTimer();
+  }
+  function toggleTimer(){
+    ensureAudio();
+    if(timer.running){
+      timer.remainingSec=Math.max(0,(timer.endAt-Date.now())/1000);
+      stopTimerInterval();
+      $("timerStatus").textContent="Paused";
+      renderTimer();
+    }else{
+      if(timer.remainingSec<=0) timer.remainingSec=timer.totalSec;
+      timer.endAt=Date.now()+timer.remainingSec*1000;
+      timer.running=true; timer.started=true;
+      $("timerStatus").textContent="Focusing — you have got this.";
+      timer.interval=setInterval(tickTimer,250);
+      renderTimer();
+    }
+  }
+  function resetTimer(){
+    stopTimerInterval();
+    timer.totalSec=timer.minutes*60;
+    timer.remainingSec=timer.totalSec;
+    timer.started=false;
+    $("timerStatus").textContent="Ready when you are";
+    renderTimer();
+  }
+
+  /* ---------- Chat ---------- */
+  function sendChat(text){
+    var clean=String(text||"").trim();
+    if(!clean) return;
+    if(!state.chat.length) state.chat.push({role:"bot", text:CHAT_WELCOME});
+    state.chat.push({role:"user", text:clean.slice(0,500)});
+    var reply=botReplyFor(state, clean, todayStr());
+    state.chat.push({role:"bot", text:reply});
+    state.chat=state.chat.slice(-CHAT_CAP);
+    markChanged();
+    renderAll();
+    renderChat();
+  }
+
+  /* ---------- Backup & app download ---------- */
+  function downloadBlob(blob,filename){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },400);
+  }
+  function exportBackup(){
+    var payload={
+      app:"study-planner", version:2,
+      exportedAt:new Date().toISOString(),
+      accountEmail: session && session.user ? session.user.email : "",
+      subjects:state.subjects, sessions:state.sessions,
+      syllabus:state.syllabus, chat:state.chat
+    };
+    downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),
+      "study-planner-backup-"+todayStr()+".json");
+    toast("Backup downloaded. Keep it somewhere safe.");
+  }
+  function importBackupFile(file){
+    var reader=new FileReader();
+    reader.onload=function(){
+      var parsed;
+      try{ parsed=JSON.parse(String(reader.result||"")); }
+      catch(e){ toast("That file is not a valid backup."); return; }
+      if(!parsed||(!Array.isArray(parsed.subjects)&&!Array.isArray(parsed.sessions))){
+        toast("That file does not look like a Study Planner backup."); return;
+      }
+      var incoming=cleanData(parsed);
+      var emailNote = parsed.accountEmail && session && parsed.accountEmail !== session.user.email
+        ? " The backup was exported from " + parsed.accountEmail + "."
+        : "";
+      confirmDialog("Import backup?",
+        "This replaces everything in your account with "+incoming.subjects.length+" subject"+(incoming.subjects.length===1?"":"s")+
+        ", "+incoming.sessions.length+" session"+(incoming.sessions.length===1?"":"s")+
+        " and "+incoming.syllabus.length+" syllabus topic"+(incoming.syllabus.length===1?"":"s")+
+        " from the backup, and syncs that replacement to your other devices."+emailNote+" This cannot be undone.",
+        "Replace my entries",
+        function(){
+          state=incoming;
+          mutate("Backup imported and syncing to your account.");
+          renderChat();
+        });
+    };
+    reader.onerror=function(){ toast("Could not read that file."); };
+    reader.readAsText(file);
+  }
+  function downloadApp(){
+    var clone=document.documentElement.cloneNode(true);
+    var auth=clone.querySelector("#authScreen");
+    var shell=clone.querySelector("#appShell");
+    if(auth) auth.hidden=false;
+    if(shell) shell.hidden=true;
+    var authContent=clone.querySelector("#authContent");
+    if(authContent) authContent.innerHTML="";
+    clone.querySelectorAll(".view").forEach(function(el){
+      el.classList.toggle("active",el.id==="view-today");
+    });
+    clone.querySelectorAll(".main-nav button").forEach(function(btn){
+      btn.setAttribute("aria-selected",String(btn.getAttribute("data-view")==="today"));
+    });
+    clone.querySelectorAll(".overlay").forEach(function(el){ el.classList.remove("open"); });
+    ["welcome","todayList","upcomingList","goalsCard","statsRow","weekChart","ttList","sessionList",
+     "subjectSuggestions","subjectGrid","syllabusList","chatMessages","chatChips","focusSubject",
+     "headerEmail","moreEmail","syncDetail"].forEach(function(id){
+      var el=clone.querySelector("#"+id);
+      if(el) el.innerHTML="";
+    });
+    clone.querySelectorAll("input,textarea").forEach(function(el){ el.value=""; el.removeAttribute("value"); });
+    var toastEl=clone.querySelector("#toast");
+    if(toastEl){ toastEl.classList.remove("show"); toastEl.textContent=""; }
+    var html="<!doctype html>\n"+clone.outerHTML;
+    downloadBlob(new Blob([html],{type:"text/html"}),"Study-Planner.html");
+    toast("App file downloaded. Open it on your other device and log in to sync your entries.");
+  }
+
+  /* ---------- Change password / delete cloud data ---------- */
+  function handleChangePassword(e){
+    e.preventDefault();
+    var current=$("currentPassword").value;
+    var next=$("newPassword").value;
+    var confirm=$("confirmNewPassword").value;
+    if(!current){ showError("changePasswordError","Please enter your current password."); return; }
+    if(next.length<6){ showError("changePasswordError","Please choose a new password of at least 6 characters."); return; }
+    if(next!==confirm){ showError("changePasswordError","The two new passwords do not match."); return; }
+    showError("changePasswordError","");
+    var email=session.user.email;
+    authSignIn(CONFIG, email, current).then(function(json){
+      var fresh=sessionFromAuthResponse(json, email);
+      if(fresh && fresh.user.id){ session=fresh; saveSession(); }
+      return authUpdatePassword(CONFIG, session.access_token, next);
+    }).then(function(){
+      $("currentPassword").value=""; $("newPassword").value=""; $("confirmNewPassword").value="";
+      toast("Password changed. Use your new password next time you log in.");
+    }).catch(function(err){
+      showError("changePasswordError",
+        /invalid login credentials/i.test(String(err&&err.message||""))
+          ? "Your current password is not correct."
+          : friendlyAuthError(err));
+    });
+  }
+  function deleteCloudData(){
+    confirmDialog("Delete cloud data?",
+      "All of your subjects, sessions, syllabus topics and chat will be deleted from your cloud account and this device, and you will be logged out. Your login stays, so you can sign in again to an empty planner. This cannot be undone.",
+      "Delete my data",
+      function(){
+        ensureFreshToken().then(function(token){
+          return cloudDelete(CONFIG, token, session.user.id);
+        }).then(function(){
+          var key=cacheKey();
+          if(key) storageRemove(key);
+          LEGACY_KEYS.forEach(storageRemove);
+          session=null;
+          saveSession();
+          lockToLogin("Your planner data has been deleted. Log in any time to start again with an empty planner.");
+        }).catch(function(){
+          toast("Could not delete your cloud data — check your connection and try again. Nothing was deleted.");
+        });
+      }, true);
+  }
+
+  /* ---------- Navigation & actions ---------- */
+  function switchView(view){
+    document.querySelectorAll(".view").forEach(function(el){
+      el.classList.toggle("active",el.id==="view-"+view);
+    });
+    document.querySelectorAll(".main-nav button").forEach(function(btn){
+      btn.setAttribute("aria-selected",String(btn.getAttribute("data-view")===view));
+    });
+    if(view==="chat") renderChat();
+    window.scrollTo(0,0);
+  }
+  function findSession(id){
+    var found=null;
+    state.sessions.forEach(function(x){ if(x.id===id) found=x; });
+    return found;
+  }
+  document.addEventListener("click",function(e){
+    var el=e.target.closest?e.target.closest("[data-action]"):null;
+    if(!el) return;
+    var action=el.getAttribute("data-action");
+    var id=el.getAttribute("data-id");
+    if(action==="auth-mode"){ authNotice=""; renderAuth(el.getAttribute("data-mode")); }
+    else if(action==="nav") switchView(el.getAttribute("data-view"));
+    else if(action==="logout") doLogout();
+    else if(action==="sync-now"){
+      toast(isOnline() ? "Syncing…" : "You are offline. Changes will sync when you reconnect.");
+      syncNow();
+    }
+    else if(action==="add-subject") openSubjectForm(null);
+    else if(action==="edit-subject") openSubjectForm(subjectById(id));
+    else if(action==="goto-syllabus"){
+      switchView("syllabus");
+      var target=$("syllabus-"+id);
+      if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+    }
+    else if(action==="delete-subject"){
+      var sub=subjectById(id); if(!sub) return;
+      var topicCount=state.syllabus.filter(function(t){return t.subjectId===id;}).length;
+      confirmDialog("Delete "+sub.name+"?",
+        "The subject and its "+topicCount+" syllabus topic"+(topicCount===1?"":"s")+" will be removed. Its sessions stay in your planner as General study.",
+        "Delete subject",
+        function(){
+          state.subjects=state.subjects.filter(function(s){return s.id!==id;});
+          state.syllabus=state.syllabus.filter(function(t){return t.subjectId!==id;});
+          state.sessions.forEach(function(s){ if(s.subjectId===id) s.subjectId=null; });
+          mutate(sub.name+" deleted.");
+        },true);
+    }
+    else if(action==="suggest-subject"){
+      var name=el.getAttribute("data-name");
+      if(state.subjects.some(function(s){return s.name.toLowerCase()===name.toLowerCase();})){
+        toast(name+" is already in your subjects."); return;
+      }
+      state.subjects.push({id:uid(),name:name,colour:COLOURS[state.subjects.length%COLOURS.length].value,weeklyGoal:null,examDate:null});
+      mutate(name+" added. Tap Edit on it to set a goal or exam date.");
+    }
+    else if(action==="pick-colour"){ selectedColour=el.getAttribute("data-colour"); buildSwatches(); }
+    else if(action==="add-session") openSessionForm(null);
+    else if(action==="add-session-timetable") openSessionForm(null, timetableDate);
+    else if(action==="edit-session"){
+      var s1=findSession(id);
+      if(s1) openSessionForm(s1);
+    }
+    else if(action==="delete-session"){
+      var s2=findSession(id);
+      if(!s2) return;
+      confirmDialog("Delete this session?",
+        sessionSubjectName(s2)+" on "+fmtDate(s2.date)+" ("+fmtMinutes(s2.duration)+") will be removed.",
+        "Delete session",
+        function(){
+          state.sessions=state.sessions.filter(function(x){return x.id!==id;});
+          mutate("Session deleted.");
+        },true);
+    }
+    else if(action==="mark-done"){
+      var s3=findSession(id);
+      if(s3) openDoneForm(s3);
+    }
+    else if(action==="mark-planned"){
+      state.sessions.forEach(function(x){
+        if(x.id===id){ x.status="planned"; x.actualMinutes=null; }
+      });
+      mutate("Moved back to planned.");
+    }
+    else if(action==="delete-topic"){
+      var topic=null;
+      state.syllabus.forEach(function(t){ if(t.id===id) topic=t; });
+      if(!topic) return;
+      confirmDialog("Delete this topic?",
+        "“"+topic.title+"” will be removed from your syllabus checklist.",
+        "Delete topic",
+        function(){
+          state.syllabus=state.syllabus.filter(function(t){return t.id!==id;});
+          mutate("Topic deleted.");
+        },true);
+    }
+    else if(action==="tt-prev"){ timetableDate=addDaysStr(timetableDate,-1); renderTimetable(); }
+    else if(action==="tt-next"){ timetableDate=addDaysStr(timetableDate,1); renderTimetable(); }
+    else if(action==="tt-today"){ timetableDate=todayStr(); renderTimetable(); }
+    else if(action==="filter"){
+      currentFilter=el.getAttribute("data-filter");
+      document.querySelectorAll("#sessionFilters .chip").forEach(function(chip){
+        chip.setAttribute("aria-pressed",String(chip.getAttribute("data-filter")===currentFilter));
+      });
+      renderSessions();
+    }
+    else if(action==="chat-chip") sendChat(el.getAttribute("data-text"));
+    else if(action==="clear-chat"){
+      confirmDialog("Clear chat history?",
+        "Your conversation with the study assistant will be deleted from your account. Your subjects, sessions and syllabus are not affected.",
+        "Clear chat",
+        function(){
+          state.chat=[];
+          markChanged();
+          renderChat();
+          toast("Chat cleared.");
+        },true);
+    }
+    else if(action==="timer-duration"){
+      if(timer.running) return;
+      timer.minutes=Number(el.getAttribute("data-minutes"))||25;
+      resetTimer();
+    }
+    else if(action==="timer-start-pause") toggleTimer();
+    else if(action==="timer-reset") resetTimer();
+    else if(action==="timer-end-log"){
+      var elapsedSec=timer.totalSec-timer.remainingSec;
+      var mins=Math.max(1,Math.round(elapsedSec/60));
+      stopTimerInterval(); timer.started=false;
+      $("timerStatus").textContent="Session logged for today.";
+      logFocusSession(mins);
+      toast(fmtMinutes(mins)+" of focus logged for today.");
+      timer.remainingSec=timer.totalSec; renderTimer();
+    }
+    else if(action==="export") exportBackup();
+    else if(action==="import-trigger") $("importFile").click();
+    else if(action==="download-app") downloadApp();
+    else if(action==="clear-all"){
+      confirmDialog("Delete all entries?",
+        "Every subject, session, syllabus topic and chat message in your account will be removed, and the empty planner will sync to your other devices. Export a backup first if you might want them back.",
+        "Delete everything",
+        function(){
+          state=emptyData();
+          mutate("All entries deleted.");
+          renderChat();
+        },true);
+    }
+    else if(action==="delete-cloud-data") deleteCloudData();
+    else if(action==="close-modal") closeOverlays();
+  });
+  $("confirmYes").addEventListener("click",function(){
+    closeOverlays();
+    if(confirmCallback){ var cb=confirmCallback; confirmCallback=null; cb(); }
+  });
+  document.querySelectorAll(".overlay").forEach(function(overlay){
+    overlay.addEventListener("click",function(e){ if(e.target===overlay) closeOverlays(); });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape") closeOverlays();
+  });
+  document.addEventListener("submit",function(e){
+    var form=e.target;
+    if(form.id==="subjectForm") handleSubjectSubmit(e);
+    else if(form.id==="sessionForm") handleSessionSubmit(e);
+    else if(form.id==="doneForm") handleDoneSubmit(e);
+    else if(form.id==="changePasswordForm") handleChangePassword(e);
+    else if(form.id==="loginForm"){ e.preventDefault(); handleLogin(form); }
+    else if(form.id==="signupForm"){ e.preventDefault(); handleSignup(form); }
+    else if(form.id==="forgotForm"){ e.preventDefault(); handleForgot(form); }
+    else if(form.id==="recoveryForm"){ e.preventDefault(); handleRecovery(form); }
+    else if(form.id==="chatForm"){
+      e.preventDefault();
+      var input=$("chatInput");
+      var text=input.value;
+      input.value="";
+      sendChat(text);
+    }
+    else if(form.classList && form.classList.contains("topic-form")){
+      e.preventDefault();
+      var subjectId=form.getAttribute("data-subject-id");
+      var topicInput=form.querySelector("input[type='text']");
+      var title=topicInput.value.trim();
+      if(!title){ topicInput.focus(); return; }
+      var dupe=state.syllabus.some(function(t){
+        return t.subjectId===subjectId && t.title.toLowerCase()===title.toLowerCase();
+      });
+      if(dupe){ toast("That topic is already on this syllabus."); return; }
+      state.syllabus.push({id:uid(),subjectId:subjectId,title:title.slice(0,140),done:false});
+      mutate("Topic added.");
+      var next=$("topic-input-"+subjectId);
+      if(next) next.focus();
+    }
+  });
+  document.addEventListener("change",function(e){
+    var el=e.target;
+    if(el.classList && el.classList.contains("topic-check")){
+      var id=el.getAttribute("data-id");
+      state.syllabus.forEach(function(t){
+        if(t.id===id) t.done=el.checked;
+      });
+      var topic=null;
+      state.syllabus.forEach(function(t){ if(t.id===id) topic=t; });
+      mutate(topic ? (topic.done ? "Ticked off “"+topic.title+"”." : "“"+topic.title+"” marked not done.") : "");
+    }
+    if(el.id==="ttDate" && parseDate(el.value)){
+      timetableDate=el.value;
+      renderTimetable();
+    }
+  });
+  $("importFile").addEventListener("change",function(e){
+    var file=e.target.files&&e.target.files[0];
+    e.target.value="";
+    if(file) importBackupFile(file);
+  });
+  window.addEventListener("online",function(){
+    if(unlocked){ setSyncState("saving"); syncNow(); }
+  });
+  window.addEventListener("offline",function(){
+    if(unlocked) setSyncState("offline");
+  });
+
+  /* ---------- Init ---------- */
+  function clearAuthHash(){
+    try{
+      if(window.history && window.history.replaceState){
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }catch(e){}
+  }
+  function init(){
+    $("headerDate").textContent=fmtDateLong(todayStr());
+    resetTimer();
+    if(!isConfigured()){
+      showAuth();
+      renderAuth("login");
+      return;
+    }
+    var hashParams=parseAuthHash(window.location.hash || "");
+    if(hashParams.access_token && hashParams.type==="recovery"){
+      recoveryToken=hashParams.access_token;
+      clearAuthHash();
+      showAuth();
+      renderAuth("recovery");
+      return;
+    }
+    if(hashParams.access_token){
+      var token=hashParams.access_token;
+      clearAuthHash();
+      showAuth();
+      renderAuth("login", "Confirming your account…");
+      authGetUser(CONFIG, token).then(function(user){
+        session={
+          access_token:token,
+          refresh_token:hashParams.refresh_token||"",
+          expires_at:Math.floor(Date.now()/1000)+(Number(hashParams.expires_in)||3600),
+          user:{ id:user.id||"", email:user.email||"" }
+        };
+        if(!session.user.id) throw new Error("Could not confirm your account.");
+        saveSession();
+        unlock();
+        toast("Welcome! Your planner is syncing.");
+      }).catch(function(){
+        renderAuth("login", "That confirmation link could not be used. Log in below, or request a new link if needed.");
+      });
+      return;
+    }
+    loadSession();
+    if(session){
+      unlock();
+    }else{
+      showAuth();
+      renderAuth("login");
+    }
+  }
+  init();
+
+  /* Small core surface used by the offline logic tests. */
+  window.StudyPlannerCore = {
+    CONFIG: CONFIG,
+    isConfigured: isConfigured,
+    validEmail: validEmail,
+    cleanData: cleanData,
+    emptyData: emptyData,
+    decideSync: decideSync,
+    parseAuthHash: parseAuthHash,
+    sessionFromAuthResponse: sessionFromAuthResponse,
+    authSignUp: authSignUp,
+    authSignIn: authSignIn,
+    authRefresh: authRefresh,
+    authRecover: authRecover,
+    authUpdatePassword: authUpdatePassword,
+    cloudPull: cloudPull,
+    cloudPush: cloudPush,
+    cloudDelete: cloudDelete,
+    timetableForDay: timetableForDay,
+    syllabusStatsIn: syllabusStatsIn,
+    calcStreakIn: calcStreakIn,
+    parseChatCommand: parseChatCommand,
+    parseAddSession: parseAddSession,
+    botReplyFor: botReplyFor
+  };
+})();
+</script>
+</body>
+</html>
