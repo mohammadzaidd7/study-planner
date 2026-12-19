@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Studify</title>
+<script>try{var t=localStorage.getItem("studify-appearance");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <style>
   /* ============================================================
      Swiss International Typographic Style redesign.
@@ -738,7 +739,7 @@
 
   /* Sessions, timetable, topics */
   .session{border-bottom-color:var(--line)}
-  .session .dot{width:9px;height:9px;flex-basis:9px;border-radius:50%;background:var(--blue) !important;margin-top:8px}
+  .session .dot{width:9px;height:9px;flex-basis:9px;border-radius:50%;margin-top:8px}
   .session.done .dot{background:var(--bar-off) !important}
   .session .meta,.session .notes,.tt-meta,.tt-notes{color:var(--muted)}
   .tt-block{border-bottom-color:var(--line)}
@@ -762,7 +763,7 @@
   }
   .topic .topic-meta{color:var(--muted)}
   .syllabus-head .swatch,.subject-card .swatch{
-    background:var(--blue-soft) !important;color:var(--blue);border-radius:12px;font-weight:700;
+    color:#fff;border-radius:12px;font-weight:700;
   }
   .syllabus-pct{color:var(--blue);font-weight:700}
   .subject-card{border-top:1px solid var(--line)}
@@ -1063,6 +1064,112 @@
     .more-overlay{align-items:center;padding:20px}
     .more-sheet{width:min(560px,calc(100vw - 40px));border-radius:28px;padding-bottom:22px}
   }
+
+  /* ===== Quality audit layer ===== */
+  /* Appearance preference: forced light/dark reuse the same palettes */
+  html[data-theme="dark"]{
+    --bg:#000000;--bg-2:#1C1C1E;--card:#1C1C1E;--card-2:#2C2C2E;
+    --ink:#F5F5F7;--muted:#A1A1A6;--line:rgba(255,255,255,.12);--line-strong:rgba(255,255,255,.22);
+    --blue:#0A84FF;--blue-soft:rgba(10,132,255,.18);
+    --danger:#FF6961;--danger-soft:rgba(255,105,97,.14);
+    --green:#30D158;--green-soft:rgba(48,209,88,.16);
+    --fill:#2C2C2E;--fill-2:#3A3A3C;--bar-off:#48484A;--dot-off:#3A3A3C;
+    --glass:rgba(28,28,30,.82);--glass-strong:rgba(28,28,30,.9);
+    --glass-border:rgba(255,255,255,.14);
+    --shadow-card:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    --shadow-float:0 8px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme:dark){
+    html[data-theme="light"]{
+      --bg:#F5F5F7;--bg-2:#FFFFFF;--card:#FFFFFF;--card-2:#F5F5F7;
+      --ink:#1D1D1F;--muted:#6E6E73;--line:rgba(0,0,0,.08);--line-strong:rgba(0,0,0,.16);
+      --blue:#0071E3;--blue-soft:rgba(0,113,227,.10);
+      --danger:#D70015;--danger-soft:rgba(215,0,21,.08);
+      --green:#248A3D;--green-soft:rgba(36,138,61,.12);
+      --fill:#E8E8ED;--fill-2:#DCDCE1;--bar-off:#D1D1D6;--dot-off:#D8D8DE;
+      --glass:rgba(255,255,255,.82);--glass-strong:rgba(255,255,255,.9);
+      --glass-border:rgba(255,255,255,.65);
+      --shadow-card:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);
+      --shadow-float:0 8px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.08);
+      color-scheme:light;
+    }
+  }
+  html[data-theme="light"]{color-scheme:light}
+  /* Dark filled-blue contrast: deeper fill keeps white text AA */
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) .btn.primary,
+    html:not([data-theme="light"]) .chip[aria-pressed="true"],
+    html:not([data-theme="light"]) .msg.user{background:#0A64D8}
+  }
+  html[data-theme="dark"] .btn.primary,
+  html[data-theme="dark"] .chip[aria-pressed="true"],
+  html[data-theme="dark"] .msg.user{background:#0A64D8}
+
+  .greeting{margin:2px 0 18px}
+  .greeting h2{font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.025em;margin:0}
+  .greeting p{color:var(--muted);font-size:15px;font-weight:600;margin:4px 0 0}
+  .ring-wrap{display:flex;align-items:center;gap:18px;margin:8px 0 4px;flex-wrap:wrap}
+  .activity-rings{width:132px;height:132px;flex:0 0 auto}
+  .ring-dot{fill:var(--dot-off)}
+  .ring-dot.daily.on{fill:var(--blue)}
+  .ring-dot.weekly.on{fill:#64D2FF}
+  .ring-centre{fill:var(--ink);font-size:24px;font-weight:700}
+  .ring-centre-sub{fill:var(--muted);font-size:11px;font-weight:600}
+  .ring-legend{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:14px}
+  .ring-legend strong{color:var(--ink)}
+  .dot-key{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+  .dot-key.daily{background:var(--blue)}
+  .dot-key.weekly{background:#64D2FF}
+  .more-group{grid-column:1/-1;margin:8px 2px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .more-close{width:44px;height:44px}
+  .palette input:focus{outline:2px solid var(--blue);outline-offset:-2px}
+  .danger-zone{border-color:var(--danger-soft)}
+  .app{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+
+  /* Tablet portrait: same 5-tab dock as mobile (no hidden scroll bar) */
+  @media(min-width:760px) and (max-width:1023px) and (min-height:561px){
+    .main-nav{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+      position:fixed;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));
+      top:auto;z-index:40;margin:0;padding:6px;box-sizing:border-box;
+      bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    }
+    .main-nav .nav-secondary,.main-nav .nav-extra,.main-nav .nav-side-label{display:none}
+    .main-nav button{
+      width:100%;min-width:0;min-height:58px;padding:6px 2px;gap:3px;
+      flex-direction:column;align-items:center;justify-content:center;
+      font-size:11px;font-weight:600;letter-spacing:0;box-sizing:border-box;
+    }
+    .main-nav button svg{width:22px;height:22px;flex:0 0 auto}
+    .main-nav button:active{transform:none}
+    .app{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+  }
+  /* Sidebar never traps items on short windows */
+  @media(min-width:1024px){
+    .main-nav{max-height:calc(100dvh - 56px);overflow-y:auto;scrollbar-width:none}
+    .main-nav::-webkit-scrollbar{display:none}
+  }
+  /* Landscape notch insets for the dock */
+  @media(orientation:landscape) and (max-height:560px) and (max-width:1023px){
+    .main-nav{
+      left:calc(10px + env(safe-area-inset-left,0px));
+      right:calc(10px + env(safe-area-inset-right,0px));
+    }
+  }
+  @media(max-width:430px){
+    .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ana-lbl{font-size:8px;letter-spacing:0}
+    .topic{flex-wrap:wrap}
+    .topic .topic-title{flex:1 1 140px}
+    .activity-rings{width:112px;height:112px}
+  }
+  @media(pointer:coarse){
+    body{background-attachment:scroll}
+  }
+  @media(max-width:759px){
+    .overlay{backdrop-filter:none;-webkit-backdrop-filter:none}
+  }
 </style>
 </head>
 <body>
@@ -1146,6 +1253,7 @@
         <article class="card">
           <h2>Today&rsquo;s progress</h2>
           <p class="sub" id="todaySub"></p>
+          <div class="ring-wrap" id="todayRings" role="img" aria-label="Daily and weekly goal progress rings"></div>
           <div class="progress-big" id="todayBig">0 min</div>
           <div class="bar" role="progressbar" aria-label="Today's study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
             <div id="todayBar" style="width:0%"></div>
@@ -1161,7 +1269,7 @@
             <button type="button" class="btn" data-action="nav" data-view="focus">Start focus timer</button>
           </div>
         </article>
-        <article class="card">
+        <article class="card" id="weekCard">
           <h2>This week</h2>
           <p class="sub" id="weekSub"></p>
           <div class="week-chart" id="weekChart" role="img" aria-label="Study minutes completed each day this week, Monday to Sunday"></div>
@@ -1183,7 +1291,7 @@
         </article>
       </div>
       <div id="goalsCard" style="margin-top:16px"></div>
-      <div class="grid-2">
+      <div class="grid-2" id="dashLower">
         <article class="card">
           <h2>Subjects at a glance</h2>
           <p class="sub">Study time this week and syllabus progress per subject.</p>
@@ -1195,16 +1303,6 @@
           <div id="dashPending"></div>
         </article>
       </div>
-      <article class="card" style="margin-top:20px">
-        <h2>Explore</h2>
-        <p class="sub">Your study history, calendar and revision list — all from your real entries.</p>
-        <div class="dash-links">
-          <button type="button" class="btn" data-action="nav" data-view="analytics">Analytics</button>
-          <button type="button" class="btn" data-action="nav" data-view="calendar">Calendar</button>
-          <button type="button" class="btn" data-action="nav" data-view="syllabus">Revision tracker</button>
-          <button type="button" class="btn" data-action="open-palette">Command palette</button>
-        </div>
-      </article>
     </section>
 
     <!-- TIMETABLE -->
@@ -1344,14 +1442,14 @@
     <section class="view" id="view-more" aria-label="Account, backup and help">
       <div class="section-head">
         <div>
-          <h2>Account, backup &amp; help</h2>
-          <p>Your account, your backup file, and putting the app on your home screen.</p>
+          <h2>More</h2>
+          <p>Account, appearance, study goals, backup and help — everything beyond the main tabs.</p>
         </div>
       </div>
 
       <article class="card" id="moreAccount">
         <h2>Your account</h2>
-        <p class="sub">Signed in as <strong id="moreEmail"></strong>. Your entries sync to your cloud account, so you can log in on another phone or tablet and pick up where you left off. Sync needs an internet connection; changes made offline save on this device and sync when you are back online.</p>
+        <p class="sub">Signed in as <strong id="moreEmail">Loading account…</strong>. Your entries sync to your cloud account, so you can log in on another phone or tablet and pick up where you left off. Sync needs an internet connection; changes made offline save on this device and sync when you are back online.</p>
         <p class="sub" id="syncDetail" role="status"></p>
         <div class="backup-actions">
           <button type="button" class="btn" data-action="sync-now">Sync now</button>
@@ -1382,6 +1480,15 @@
       <article class="card" id="moreSettings" style="margin-top:16px">
         <h2>Study goals &amp; settings</h2>
         <p class="sub">Set daily and weekly study targets. Progress is measured from your completed sessions and shown on the dashboard and in Analytics. A study day for your streak is any day with at least one completed session.</p>
+        <div class="field">
+          <label id="appearanceLabel">Appearance</label>
+          <div class="chip-row" role="group" aria-labelledby="appearanceLabel">
+            <button type="button" class="chip" data-action="appearance" data-theme-pref="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="chip" data-action="appearance" data-theme-pref="light" aria-pressed="false">Light</button>
+            <button type="button" class="chip" data-action="appearance" data-theme-pref="dark" aria-pressed="false">Dark</button>
+          </div>
+          <p class="sub" style="margin:6px 0 0">Auto follows your device. Your choice is saved on this device.</p>
+        </div>
         <form id="goalsForm" novalidate>
           <div class="form-error" id="goalsError" role="alert"></div>
           <div class="form-grid two">
@@ -1396,11 +1503,6 @@
           </div>
           <button type="submit" class="btn primary">Save goals</button>
         </form>
-        <div class="dash-links">
-          <button type="button" class="btn" data-action="nav" data-view="analytics">Analytics</button>
-          <button type="button" class="btn" data-action="nav" data-view="calendar">Calendar</button>
-          <button type="button" class="btn" data-action="open-palette">Command palette (Ctrl K)</button>
-        </div>
       </article>
 
       <article class="card" id="moreBackup" style="margin-top:16px">
@@ -1425,7 +1527,7 @@
       </article>
 
       <div class="device-grid">
-        <article class="card">
+        <article class="card" id="installAndroid">
           <h2>Android phone or tablet (Chrome)</h2>
           <ol class="help-steps">
             <li>Open Studify in <strong>Chrome</strong>.</li>
@@ -1434,7 +1536,7 @@
             <li>Tap <strong>Add</strong>. The planner now opens from your home screen like an app.</li>
           </ol>
         </article>
-        <article class="card">
+        <article class="card" id="installApple">
           <h2>iPhone or iPad (Safari)</h2>
           <ol class="help-steps">
             <li>Open Studify in <strong>Safari</strong>.</li>
@@ -1451,15 +1553,12 @@
         <p><strong>New device or deleted app?</strong> Just open the app file there and log in with your email and password — your entries come back from your account. Forgotten your password? Use &ldquo;Forgot password&rdquo; on the login screen to get a recovery email.</p>
       </div>
 
-      <article class="card" style="margin-top:16px">
-        <h2>Start again</h2>
-        <p class="sub">Remove every subject, session, syllabus topic and chat message in your account. The empty planner then syncs to your other devices too. Your account and password stay. Export a backup first if you might want them back.</p>
+      <article class="card danger-zone" style="margin-top:16px">
+        <h2>Danger zone</h2>
+        <p class="sub"><strong>Delete all entries</strong> removes every subject, session, syllabus topic and chat message in your account; the empty planner syncs to your other devices. Your account, password and cloud row stay.</p>
         <button type="button" class="btn danger" data-action="clear-all">Delete all entries</button>
-      </article>
-
-      <article class="card" style="margin-top:16px">
-        <h2>Delete cloud data</h2>
-        <p class="sub">Delete all of your planner data from your cloud account and this device, then log out. Your login itself stays, so you can sign in again to an empty planner. This cannot be undone — export a backup first if you might want your entries back.</p>
+        <p class="sub" style="margin-top:18px"><strong>Delete cloud data and log out</strong> removes your planner data from your cloud account and this device, then logs you out. Your login stays, so you can sign in again to an empty planner.</p>
+        <p class="sub">Neither action can be undone — export a backup first if you might want your entries back.</p>
         <button type="button" class="btn danger" data-action="delete-cloud-data">Delete cloud data and log out</button>
       </article>
     </section>
@@ -1632,8 +1731,9 @@
       <button type="button" class="more-item" data-action="more-nav" data-view="chat" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="more-text"><span class="more-label">Chat</span><span class="more-sub">Study assistant</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="analytics" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="more-text"><span class="more-label">Analytics</span><span class="more-sub">Trends & goals</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="calendar" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="more-text"><span class="more-label">Calendar</span><span class="more-sub">Month & day view</span></span></button>
-      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreSettings" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="more-text"><span class="more-label">Settings & goals</span><span class="more-sub">Daily & weekly targets</span></span></button>
+      <p class="more-group">Account & data</p>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreAccount" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">Account</span><span class="more-sub">Sync & password</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreSettings" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="more-text"><span class="more-label">Settings & goals</span><span class="more-sub">Daily & weekly targets</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreBackup" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span><span class="more-text"><span class="more-label">Backup & restore</span><span class="more-sub">Export & import</span></span></button>
     </div>
   </div>
@@ -1701,11 +1801,17 @@
   }
   function todayStr(){ return dateStr(new Date()); }
   function parseDate(s){
-    var p = String(s||"").split("-");
-    if(p.length!==3) return null;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||""))) return null;
+    var p = String(s).split("-");
     var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
-    return isNaN(d.getTime()) ? null : d;
+    if(isNaN(d.getTime()) || dateStr(d)!==s) return null;
+    return d;
   }
+  function validTime(t){
+    var m=/^(\d{2}):(\d{2})$/.exec(String(t||""));
+    return !!m && Number(m[1])<24 && Number(m[2])<60;
+  }
+  function safeId(id){ return typeof id==="string" && /^[A-Za-z0-9_-]{1,64}$/.test(id); }
   function addDaysStr(s, n){
     var d = parseDate(s); if(!d) return s;
     d.setDate(d.getDate()+n); return dateStr(d);
@@ -1762,7 +1868,7 @@
     var colour = COLOURS.some(function(c){return c.value===raw.colour;}) ? raw.colour : COLOURS[0].value;
     var goal = Number(raw.weeklyGoal);
     return {
-      id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
+      id: safeId(raw.id) ? raw.id : uid(),
       name: name.slice(0,60),
       colour: colour,
       weeklyGoal: goal>0 ? Math.min(10080,Math.round(goal)) : null,
@@ -1777,10 +1883,10 @@
     var actual = Math.round(Number(raw.actualMinutes));
     var status = raw.status==="done" ? "done" : "planned";
     return {
-      id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
-      subjectId: subjectIds && subjectIds[raw.subjectId] ? raw.subjectId : null,
+      id: safeId(raw.id) ? raw.id : uid(),
+      subjectId: subjectIds && subjectIds[raw.subjectId] ? subjectIds[raw.subjectId] : null,
       date: raw.date,
-      startTime: /^\d{2}:\d{2}$/.test(raw.startTime||"") ? raw.startTime : "",
+      startTime: validTime(raw.startTime) ? raw.startTime : "",
       duration: Math.min(1440,duration),
       priority: ["low","normal","high"].indexOf(raw.priority)>=0 ? raw.priority : "normal",
       notes: String(raw.notes||"").slice(0,500),
@@ -1794,8 +1900,8 @@
     if(!title || !subjectIds || !subjectIds[raw.subjectId]) return null;
     var rc = Math.round(Number(raw.revisionCount));
     return {
-      id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
-      subjectId: raw.subjectId,
+      id: safeId(raw.id) ? raw.id : uid(),
+      subjectId: subjectIds[raw.subjectId],
       title: title.slice(0,140),
       done: raw.done === true,
       revision: raw.revision === true,
@@ -1817,19 +1923,22 @@
   function cleanData(raw){
     var out = emptyData();
     if(!raw || typeof raw !== "object") return out;
-    var seen = {};
-    (Array.isArray(raw.subjects)?raw.subjects:[]).forEach(function(s){
+    var seen = {}, ids = {};
+    (Array.isArray(raw.subjects)?raw.subjects.slice(0,200):[]).forEach(function(s){
       var c = cleanSubject(s);
-      if(c && !seen[c.id]){ seen[c.id]=true; out.subjects.push(c); }
+      if(c && !seen[c.id]){
+        seen[c.id]=true; out.subjects.push(c);
+        if(s && typeof s.id==="string" && s.id && !ids[s.id]) ids[s.id]=c.id;
+        ids[c.id]=c.id;
+      }
     });
-    var ids = {}; out.subjects.forEach(function(s){ ids[s.id]=true; });
     var seenS = {};
-    (Array.isArray(raw.sessions)?raw.sessions:[]).forEach(function(s){
+    (Array.isArray(raw.sessions)?raw.sessions.slice(0,5000):[]).forEach(function(s){
       var c = cleanSession(s, ids);
       if(c && !seenS[c.id]){ seenS[c.id]=true; out.sessions.push(c); }
     });
     var seenT = {};
-    (Array.isArray(raw.syllabus)?raw.syllabus:[]).forEach(function(t){
+    (Array.isArray(raw.syllabus)?raw.syllabus.slice(0,5000):[]).forEach(function(t){
       var c = cleanTopic(t, ids);
       if(c && !seenT[c.id]){ seenT[c.id]=true; out.syllabus.push(c); }
     });
@@ -1912,7 +2021,7 @@
     var rank={high:0,normal:1,low:2};
     anytime.sort(function(a,b){
       if(a.status!==b.status) return a.status==="planned"?-1:1;
-      return (rank[a.priority]||1)-(rank[b.priority]||1);
+      return (rank[a.priority]==null?1:rank[a.priority])-(rank[b.priority]==null?1:rank[b.priority]);
     });
     return { timed:timed, anytime:anytime };
   }
@@ -2006,11 +2115,15 @@
       "Content-Type": "application/json"
     };
     if(options.prefer) headers["Prefer"] = options.prefer;
+    var controller = (typeof AbortController!=="undefined") ? new AbortController() : null;
+    var timeoutId = controller ? setTimeout(function(){ controller.abort(); }, 15000) : null;
     return doFetch(base + path, {
       method: options.method || "GET",
       headers: headers,
+      signal: controller ? controller.signal : undefined,
       body: options.body == null ? undefined : JSON.stringify(options.body)
     }).then(function(res){
+      if(timeoutId) clearTimeout(timeoutId);
       return res.text().then(function(text){
         var json = null;
         try{ json = text ? JSON.parse(text) : null; }catch(e){ json = null; }
@@ -2090,7 +2203,8 @@
       access_token: json.access_token,
       refresh_token: json.refresh_token || "",
       expires_at: json.expires_at || (Math.floor(Date.now()/1000) + (json.expires_in || 3600)),
-      user: { id: user.id || "", email: user.email || fallbackEmail || "" }
+      user: { id: user.id || "", email: user.email || fallbackEmail || "",
+        name: (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || user.name || "" }
     };
   }
 
@@ -2128,6 +2242,53 @@
     if(session) storageSet(SESSION_KEY, JSON.stringify(session));
     else storageRemove(SESSION_KEY);
   }
+  /* Account display: never render empty/undefined. Falls back gracefully
+     while loading, when profile fields are missing, and when signed out. */
+  function accountEmail(){
+    return (session && session.user && session.user.email) ? String(session.user.email).trim() : "";
+  }
+  function accountDisplayName(){
+    var name = (session && session.user && session.user.name) ? String(session.user.name).trim() : "";
+    if(name) return name;
+    var email = accountEmail();
+    if(email){
+      var local = email.split("@")[0].replace(/[._-]+/g," ").trim();
+      if(local) return local.charAt(0).toUpperCase() + local.slice(1);
+    }
+    return "";
+  }
+  function accountLabel(){
+    var email = accountEmail();
+    if(email) return email;
+    var name = accountDisplayName();
+    if(name) return name;
+    return session ? "your account" : "Loading account…";
+  }
+  function renderAccount(){
+    var header = $("headerEmail");
+    if(header) header.textContent = accountEmail();
+    var more = $("moreEmail");
+    if(more) more.textContent = accountLabel();
+  }
+  var APPEARANCE_KEY="studify-appearance";
+  function appearancePref(){
+    var v=storageGet(APPEARANCE_KEY);
+    return (v==="light"||v==="dark")?v:"auto";
+  }
+  function applyAppearance(pref){
+    if(pref!=="light"&&pref!=="dark") pref="auto";
+    if(pref==="auto"){
+      document.documentElement.removeAttribute("data-theme");
+      storageRemove(APPEARANCE_KEY);
+    }else{
+      document.documentElement.setAttribute("data-theme",pref);
+      storageSet(APPEARANCE_KEY,pref);
+    }
+    document.querySelectorAll('[data-action="appearance"]').forEach(function(btn){
+      btn.setAttribute("aria-pressed",String(btn.getAttribute("data-theme-pref")===pref));
+    });
+    return pref;
+  }
   function cacheKey(){ return session ? CACHE_PREFIX + session.user.id : null; }
   function writeCache(){
     var key = cacheKey();
@@ -2163,6 +2324,7 @@
           state = legacy;
           cacheMeta = { dirty:true, localUpdatedAt:new Date().toISOString(), cloudUpdatedAt:"" };
           writeCache();
+          LEGACY_KEYS.forEach(storageRemove);
           return;
         }
       }catch(e){}
@@ -2234,14 +2396,22 @@
         }
         if(decision === "push"){
           var updatedAt = cacheMeta.localUpdatedAt || new Date().toISOString();
-          return cloudPush(CONFIG, token, session.user.id, state, updatedAt).then(function(result){
+          var pushedState = state;
+          return cloudPush(CONFIG, token, session.user.id, pushedState, updatedAt).then(function(result){
             var savedAt = Array.isArray(result) && result.length && result[0].updated_at
               ? result[0].updated_at : updatedAt;
-            cacheMeta.dirty = false;
-            cacheMeta.localUpdatedAt = savedAt;
             cacheMeta.cloudUpdatedAt = savedAt;
-            writeCache();
-            setSyncState("synced");
+            if(cacheMeta.localUpdatedAt === updatedAt){
+              cacheMeta.dirty = false;
+              cacheMeta.localUpdatedAt = savedAt;
+              writeCache();
+              setSyncState("synced");
+            }else{
+              /* Edited while pushing: keep dirty and push again. */
+              writeCache();
+              setSyncState("saving");
+              schedulePush();
+            }
           });
         }
         cacheMeta.cloudUpdatedAt = row ? (row.updated_at || cacheMeta.cloudUpdatedAt) : cacheMeta.cloudUpdatedAt;
@@ -2250,7 +2420,7 @@
         return null;
       });
     }).catch(function(err){
-      if(err && err.status === 401){
+      if(err && (err.status === 401 || err.status === 400)){
         /* Session no longer valid: keep the local cache, ask to log in again. */
         session = null;
         saveSession();
@@ -2273,17 +2443,23 @@
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){ el.classList.remove("show"); }, 3600);
   }
+  var lastFocusedEl=null;
   function openOverlay(id){
+    lastFocusedEl=document.activeElement;
     $(id).classList.add("open");
     var first=$(id).querySelector("input:not([type=hidden]),select,textarea,button.btn.primary,button");
     if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
   }
   function closeOverlays(){
-    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay"].forEach(function(id){
+    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay","paletteOverlay"].forEach(function(id){
       var el=$(id); if(el) el.classList.remove("open");
     });
     var btn=$("navMoreBtn");
     if(btn) btn.setAttribute("aria-expanded","false");
+    if(lastFocusedEl && document.contains(lastFocusedEl)){
+      try{ lastFocusedEl.focus(); }catch(e){}
+    }
+    lastFocusedEl=null;
   }
   var confirmCallback=null;
   function confirmDialog(title,message,confirmLabel,cb,danger){
@@ -2351,7 +2527,7 @@
     if(isoMatch && parseDate(isoMatch[1])) date = isoMatch[1];
     else if(/\bday after tomorrow\b/.test(lower)) date = addDaysStr(today, 2);
     else if(/\btomorrow\b/.test(lower)) date = addDaysStr(today, 1);
-    else if(inDays) date = addDaysStr(today, Number(inDays[1]));
+    else if(inDays) date = addDaysStr(today, Math.min(3650, Number(inDays[1])));
     else {
       var weekdays = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
       for(var i=0;i<weekdays.length;i++){
@@ -2729,11 +2905,11 @@
   }
   function sessionActionsHTML(s){
     var toggle = s.status==="done"
-      ? '<button type="button" class="btn small" data-action="mark-planned" data-id="'+s.id+'">Mark as planned</button>'
-      : '<button type="button" class="btn small primary" data-action="mark-done" data-id="'+s.id+'">'+ICON_CHECK+' Mark done</button>';
+      ? '<button type="button" class="btn small" data-action="mark-planned" data-id="\'+esc(s.id)+\'">Mark as planned</button>'
+      : '<button type="button" class="btn small primary" data-action="mark-done" data-id="\'+esc(s.id)+\'">'+ICON_CHECK+' Mark done</button>';
     return toggle+
-      '<button type="button" class="btn small" data-action="edit-session" data-id="'+s.id+'">Edit</button>'+
-      '<button type="button" class="btn small danger" data-action="delete-session" data-id="'+s.id+'">Delete</button>';
+      '<button type="button" class="btn small" data-action="edit-session" data-id="\'+esc(s.id)+\'" aria-label="Edit '+esc(sessionSubjectName(s))+' session on '+esc(fmtDate(s.date))+'">Edit</button>'+
+      '<button type="button" class="btn small danger" data-action="delete-session" data-id="\'+esc(s.id)+\'" aria-label="Delete '+esc(sessionSubjectName(s))+' session on '+esc(fmtDate(s.date))+'">Delete</button>';
   }
   function sessionHTML(s, showDate){
     var meta=[];
@@ -2762,7 +2938,7 @@
     $("todayBar").style.width=pct+"%";
     $("todayBarWrap").setAttribute("aria-valuenow",String(pct));
     $("todayProgressText").textContent =
-      planned===0 ? "Nothing planned for today yet. Plan a session, check your timetable, or start the focus timer." :
+      planned===0 ? "Nothing planned for today yet. Plan a session, check your schedule, or start the focus timer." :
       done>=planned ? "All of today's planned study is done. Great work." :
       pct+"% of today's plan done — "+fmtMinutes(Math.max(0,planned-done))+" to go.";
 
@@ -2790,16 +2966,23 @@
       '<div class="stat"><div class="num">'+overdueCount+'</div><div class="lbl">Overdue session'+(overdueCount===1?"":"s")+'</div></div>';
 
     var welcome=$("welcome");
+    var greetName=accountDisplayName().split(" ")[0];
+    var greeting='<section class="greeting" aria-label="Greeting"><h2>'+esc(greetingForHour(new Date().getHours()))+
+      (greetName?', '+esc(greetName):'')+'</h2><p>'+esc(fmtDateLong(today))+'</p></section>';
     if(state.subjects.length===0 && state.sessions.length===0){
-      welcome.innerHTML='<article class="card welcome"><h2>Welcome to Studify</h2>'+
-        '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your daily timetable, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in the Chat tab.</p>'+
+      welcome.innerHTML=greeting+'<article class="card welcome"><h2>Welcome to Studify</h2>'+
+        '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your schedule, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in More → Chat.</p>'+
         suggestionChipsHTML()+
         '<div class="hero-actions"><button type="button" class="btn primary" data-action="add-subject">Add your first subject</button>'+
         '<button type="button" class="btn" data-action="nav" data-view="chat">Ask the assistant</button></div></article>';
     } else {
-      welcome.innerHTML="";
+      welcome.innerHTML=greeting;
     }
 
+    var isEmptyPlanner=state.subjects.length===0&&state.sessions.length===0;
+    ["statsRow","dashLower","weekCard"].forEach(function(id){
+      var el=$(id); if(el) el.hidden=isEmptyPlanner;
+    });
     var overdue=state.sessions.filter(isOverdue).sort(sortPlanned);
     var todaySorted=todays.slice().sort(sortPlanned);
     var html="";
@@ -2906,7 +3089,7 @@
 
   function renderSubjects(){
     var chips=suggestionChipsHTML();
-    $("subjectSuggestions").innerHTML = (state.subjects.length && chips)
+    $("subjectSuggestions").innerHTML = (state.subjects.length && state.subjects.length<4 && chips)
       ? '<article class="card" style="margin-bottom:16px">'+chips.replace('class="suggest-label"','class="suggest-label" style="margin-top:0"')+'</article>'
       : "";
     if(!state.subjects.length){
@@ -2946,9 +3129,9 @@
         '<div class="meta">'+meta.join("")+'</div>'+goalHtml+
         '<div class="goal-bar" aria-hidden="true"><div style="width:'+syl.pct+'%;background:'+sub.colour+'"></div></div>'+
         '<div class="actions">'+
-        '<button type="button" class="btn small" data-action="goto-syllabus" data-id="'+sub.id+'">Syllabus</button>'+
-        '<button type="button" class="btn small" data-action="edit-subject" data-id="'+sub.id+'">Edit</button>'+
-        '<button type="button" class="btn small danger" data-action="delete-subject" data-id="'+sub.id+'">Delete</button></div></article>';
+        '<button type="button" class="btn small" data-action="goto-syllabus" data-id="\'+esc(sub.id)+\'">Syllabus</button>'+
+        '<button type="button" class="btn small" data-action="edit-subject" data-id="\'+esc(sub.id)+\'" aria-label="Edit '+esc(sub.name)+'">Edit</button>'+
+        '<button type="button" class="btn small danger" data-action="delete-subject" data-id="\'+esc(sub.id)+\'" aria-label="Delete '+esc(sub.name)+'">Delete</button></div></article>';
     }).join("")+'</div>';
   }
 
@@ -2972,18 +3155,18 @@
       var topicsHtml = topics.length
         ? '<div class="topic-list">'+topics.map(function(t){
             return '<div class="topic'+(t.done?" done":"")+'">'+
-              '<input type="checkbox" class="topic-check" data-id="'+t.id+'" '+(t.done?"checked":"")+
+              '<input type="checkbox" class="topic-check" data-id="\'+esc(t.id)+\'" '+(t.done?"checked":"")+
               ' aria-label="Mark '+esc(t.title)+' as '+(t.done?"not done":"done")+'">'+
               '<span class="topic-title">'+esc(t.title)+(t.revision?' <span class="pill revision">Revise</span>':'')+
               ((t.revisionCount||t.lastRevised)?'<span class="topic-meta">Revised '+t.revisionCount+' time'+(t.revisionCount===1?'':'s')+(t.lastRevised?' · last '+esc(fmtDate(t.lastRevised)):'')+'</span>':'')+'</span>'+
               (t.revision
-                ? '<button type="button" class="btn small primary" data-action="mark-revised" data-id="'+t.id+'" aria-label="Mark '+esc(t.title)+' as revised">Revised</button>'
-                : '<button type="button" class="btn small" data-action="toggle-revision" data-id="'+t.id+'" aria-label="Flag '+esc(t.title)+' for revision">Revise?</button>')+
-              '<button type="button" class="btn small danger" data-action="delete-topic" data-id="'+t.id+'" aria-label="Delete topic '+esc(t.title)+'">Delete</button>'+
+                ? '<button type="button" class="btn small primary" data-action="mark-revised" data-id="\'+esc(t.id)+\'" aria-label="Mark '+esc(t.title)+' as revised">Revised</button>'
+                : '<button type="button" class="btn small" data-action="toggle-revision" data-id="\'+esc(t.id)+\'" aria-label="Flag '+esc(t.title)+' for revision">Revise?</button>')+
+              '<button type="button" class="btn small danger" data-action="delete-topic" data-id="\'+esc(t.id)+\'" aria-label="Delete topic '+esc(t.title)+'">Delete</button>'+
               '</div>';
           }).join("")+'</div>'
         : '<p class="sub" style="margin:10px 0 0">No topics yet for '+esc(sub.name)+'. Add the first chapter or topic below.</p>';
-      return '<article class="card syllabus-subject" id="syllabus-'+sub.id+'">'+
+      return '<article class="card syllabus-subject" id="syllabus-'+esc(sub.id)+'">'+
         '<div class="syllabus-head">'+
         '<span class="swatch" style="background:'+sub.colour+'" aria-hidden="true">'+esc(sub.name.charAt(0).toUpperCase())+'</span>'+
         '<h3>'+esc(sub.name)+'</h3>'+
@@ -2991,9 +3174,9 @@
         '<p class="sub" style="margin:6px 0 0">'+syl.done+' of '+syl.total+' topics done</p>'+
         '<div class="goal-bar"><div style="width:'+syl.pct+'%;background:'+sub.colour+'"></div></div>'+
         topicsHtml+
-        '<form class="topic-form" data-subject-id="'+sub.id+'">'+
+        '<form class="topic-form" data-subject-id="'+esc(sub.id)+'">'+
         '<label class="visually-hidden" for="topic-input-'+sub.id+'">New topic for '+esc(sub.name)+'</label>'+
-        '<input type="text" id="topic-input-'+sub.id+'" maxlength="140" autocomplete="off" placeholder="Add a chapter or topic, e.g. Algebra">'+
+        '<input type="text" id="topic-input-'+esc(sub.id)+'" maxlength="140" autocomplete="off" placeholder="Add a chapter or topic, e.g. Algebra">'+
         '<button type="submit" class="btn primary">Add topic</button>'+
         '</form></article>';
     }).join("");
@@ -3017,7 +3200,7 @@
   function subjectOptionsHTML(includeGeneral){
     var html=includeGeneral?'<option value="">General study (no subject)</option>':"";
     html+=state.subjects.map(function(s){
-      return '<option value="'+s.id+'">'+esc(s.name)+'</option>';
+      return '<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>';
     }).join("");
     return html;
   }
@@ -3029,6 +3212,41 @@
 
   /* ---------- Master upgrade renders ---------- */
   function settings(){ return cleanSettings(state.settings); }
+  function greetingForHour(hour){
+    hour=Number(hour);
+    if(hour>=5&&hour<12) return "Good morning";
+    if(hour>=12&&hour<17) return "Good afternoon";
+    if(hour>=17&&hour<22) return "Good evening";
+    return "Good night";
+  }
+  /* Hash routing: #schedule is the public name for the timetable view. */
+  var VIEW_HASH={today:"today",timetable:"schedule",subjects:"subjects",focus:"focus",
+    syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more"};
+  var HASH_VIEW={today:"today",schedule:"timetable",timetable:"timetable",subjects:"subjects",
+    focus:"focus",syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more"};
+  function viewFromHash(hash){
+    var key=String(hash||"").replace(/^#/,"").split(/[?&]/)[0].toLowerCase();
+    return HASH_VIEW[key]||null;
+  }
+  function hashForView(view){ return "#"+(VIEW_HASH[view]||"today"); }
+  function dottedRingDots(pct,count,radius,cls){
+    var filled=Math.round(Math.max(0,Math.min(100,pct))/100*count), out="";
+    for(var i=0;i<count;i++){
+      var a=(i/count)*Math.PI*2-Math.PI/2;
+      out+='<circle class="ring-dot '+cls+(i<filled?" on":"")+'" cx="'+(60+radius*Math.cos(a)).toFixed(1)+
+        '" cy="'+(60+radius*Math.sin(a)).toFixed(1)+'" r="3.2"></circle>';
+    }
+    return out;
+  }
+  function dottedRingsSVG(dailyPct,weeklyPct){
+    return '<svg class="activity-rings" viewBox="0 0 120 120" aria-hidden="true">'+
+      dottedRingDots(dailyPct,36,50,"daily")+dottedRingDots(weeklyPct,28,38,"weekly")+
+      '<text class="ring-centre" x="60" y="58" text-anchor="middle">'+Math.round(dailyPct)+'%</text>'+
+      '<text class="ring-centre-sub" x="60" y="74" text-anchor="middle">today</text></svg>';
+  }
+  function countRowHTML(name, right){
+    return '<div class="mini-row"><span class="grow">'+esc(name)+'</span><span class="muted">'+esc(right)+'</span></div>';
+  }
   function barRowHTML(name, right, pct){
     return '<div class="mini-row"><span class="grow">'+esc(name)+'</span>'+
       '<span class="mini-bar" aria-hidden="true"><div style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></span>'+
@@ -3043,6 +3261,15 @@
     if(goalEl) goalEl.innerHTML="Daily goal: <strong>"+esc(fmtMinutes(todayDone))+" of "+esc(fmtMinutes(set.dailyGoalMinutes))+
       " ("+goalPct(todayDone,set.dailyGoalMinutes)+"%)</strong> · Weekly goal: <strong>"+esc(fmtMinutes(weekDone))+" of "+
       esc(fmtMinutes(set.weeklyGoalMinutes))+" ("+goalPct(weekDone,set.weeklyGoalMinutes)+"%)</strong> · All time: <strong>"+esc(fmtMinutes(allDone))+"</strong>";
+    var ringsEl=$("todayRings");
+    if(ringsEl){
+      var dailyPct=goalPct(todayDone,set.dailyGoalMinutes);
+      var weeklyPct=goalPct(weekDone,set.weeklyGoalMinutes);
+      ringsEl.setAttribute("aria-label","Daily goal "+dailyPct+" percent complete. Weekly goal "+weeklyPct+" percent complete.");
+      ringsEl.innerHTML=dottedRingsSVG(dailyPct,weeklyPct)+
+        '<div class="ring-legend"><span><i class="dot-key daily"></i>Today <strong>'+dailyPct+'%</strong> of daily goal</span>'+
+        '<span><i class="dot-key weekly"></i>This week <strong>'+weeklyPct+'%</strong> of weekly goal</span></div>';
+    }
     var syl=syllabusStatsIn(state);
     var subjEl=$("dashSubjects");
     if(subjEl){
@@ -3053,8 +3280,10 @@
         subjectMinutesIn(state,mon,sun).forEach(function(r){ if(r.id) weekBySubject[r.id]=r.minutes; });
         subjEl.innerHTML='<div class="mini-rows">'+state.subjects.map(function(sub){
           var st=syl.perSubject[sub.id]||{total:0,done:0,pct:0};
+          var nextTopic=state.syllabus.filter(function(t){return t.subjectId===sub.id&&!t.done;})[0];
           return barRowHTML(sub.name,
-            fmtMinutes(weekBySubject[sub.id]||0)+" this week · syllabus "+(st.total?st.pct+"%":"—"), st.pct);
+            fmtMinutes(weekBySubject[sub.id]||0)+" this week · syllabus "+(st.total?st.pct+"%":"—")+
+            (nextTopic?" · next: "+nextTopic.title:""), st.pct);
         }).join("")+'</div>';
       }
     }
@@ -3066,15 +3295,14 @@
       var rev=revisionStatsIn(state);
       var next=state.sessions.filter(function(x){return x.status==="planned"&&x.date>=today;}).sort(sortPlanned)[0];
       pendEl.innerHTML='<div class="mini-rows">'+
-        barRowHTML("Overdue sessions", String(overdue), overdue?100:0)+
-        barRowHTML("Still planned today", String(plannedToday), plannedToday?60:0)+
-        barRowHTML("Syllabus topics pending", syl.total?String(sylPending)+" of "+syl.total:"No topics yet", syl.total?Math.round(sylPending/syl.total*100):0)+
-        barRowHTML("Topics flagged for revision", String(rev.pendingCount), rev.pendingCount?80:0)+
+        countRowHTML("Overdue sessions", String(overdue))+
+        countRowHTML("Still planned today", String(plannedToday))+
+        countRowHTML("Syllabus topics pending", syl.total?String(sylPending)+" of "+syl.total:"No topics yet")+
+        countRowHTML("Topics flagged for revision", String(rev.pendingCount))+
         '<div class="mini-row"><span class="grow">Next session</span><span class="muted">'+
           (next?esc(sessionSubjectName(next))+" · "+esc(next.date===today?"Today":fmtDate(next.date))+(next.startTime?" · "+esc(next.startTime):""):"Nothing planned")+
           '</span></div></div>'+
-        '<div class="dash-links"><button type="button" class="btn small" data-action="nav" data-view="calendar">Open calendar</button>'+
-        '<button type="button" class="btn small" data-action="nav" data-view="syllabus">Revision list</button></div>';
+"";
     }
   }
   function renderGoalsForm(){
@@ -3217,8 +3445,8 @@
         return '<p class="list-heading">'+esc(sub.name)+'</p><div class="mini-rows">'+topics.map(function(t){
           return '<div class="mini-row"><span class="grow">'+esc(t.title)+
             ((t.revisionCount||t.lastRevised)?'<span class="topic-meta">Revised '+t.revisionCount+' time'+(t.revisionCount===1?'':'s')+(t.lastRevised?' · last '+esc(fmtDate(t.lastRevised)):'')+'</span>':'')+
-            '</span><button type="button" class="btn small primary" data-action="mark-revised" data-id="'+t.id+'">Mark revised</button>'+
-            '<button type="button" class="btn small" data-action="toggle-revision" data-id="'+t.id+'">Remove flag</button></div>';
+            '</span><button type="button" class="btn small primary" data-action="mark-revised" data-id="\'+esc(t.id)+\'">Mark revised</button>'+
+            '<button type="button" class="btn small" data-action="toggle-revision" data-id="\'+esc(t.id)+\'">Remove flag</button></div>';
         }).join("")+'</div>';
       }).join("");
     }
@@ -3241,10 +3469,11 @@
   }
 
   function renderAll(){
-    renderToday(); renderDashboardExtras(); renderTimetable(); renderSessions(); renderSubjects(); renderSyllabus(); renderRevisionPanel(); renderAnalytics(); renderCalendar(); renderFocusSubjects(); renderFocusHistory(); renderGoalsForm();
-    var email = session && session.user ? session.user.email : "";
-    $("headerEmail").textContent=email;
-    $("moreEmail").textContent=email;
+    renderAccount();
+    [renderToday,renderDashboardExtras,renderTimetable,renderSessions,renderSubjects,renderSyllabus,
+     renderRevisionPanel,renderAnalytics,renderCalendar,renderFocusSubjects,renderFocusHistory,renderGoalsForm]
+     .forEach(function(fn){ try{ fn(); }catch(e){ if(window.console) console.error(e); } });
+    renderAccount();
     setSyncState(syncState);
   }
   function mutate(msg){
@@ -3371,6 +3600,7 @@
   }
   function lockToLogin(message){
     stopTimerInterval();
+    renderAccount();
     state = emptyData();
     showAuth();
     renderAuth("login", message || "");
@@ -3383,7 +3613,8 @@
     authNotice = "";
     renderAll();
     renderChat();
-    switchView("today");
+    restoreTimer();
+    switchView(viewFromHash(window.location.hash)||"today",{replace:true});
     setSyncState(isOnline() ? "saving" : "offline");
     syncNow();
   }
@@ -3470,6 +3701,8 @@
     setAuthBusy(form, true, "Saving…");
     authUpdatePassword(CONFIG, recoveryToken, password).then(function(){
       recoveryToken = "";
+      session = null;
+      saveSession();
       renderAuth("login", "Your password has been changed. Log in with your new password.");
     }).catch(function(err){
       setAuthBusy(form, false, "Set new password");
@@ -3597,7 +3830,56 @@
   }
 
   /* ---------- Focus timer ---------- */
-  var timer={ minutes:25, totalSec:25*60, remainingSec:25*60, running:false, endAt:0, interval:null, started:false };
+  var timer={ minutes:25, totalSec:25*60, remainingSec:25*60, running:false, endAt:0, interval:null, started:false, subjectId:null, logged:false };
+  var TIMER_KEY="studify-focus-timer-v1";
+  function timerRestoreState(saved, now, userId){
+    if(!saved||typeof saved!=="object") return {action:"none"};
+    if(saved.userId && userId && saved.userId!==userId) return {action:"none"};
+    var minutes=Number(saved.minutes), totalSec=Number(saved.totalSec);
+    if(!(minutes>=1&&minutes<=240)||!(totalSec>0)) return {action:"none"};
+    if(saved.logged) return {action:"none"};
+    if(saved.running){
+      var remaining=(Number(saved.endAt)-now)/1000;
+      if(!(remaining>0)) return {action:"complete",minutes:minutes,totalSec:totalSec,subjectId:saved.subjectId||null};
+      return {action:"resume",minutes:minutes,totalSec:totalSec,remainingSec:Math.min(remaining,totalSec),endAt:Number(saved.endAt),subjectId:saved.subjectId||null};
+    }
+    var paused=Number(saved.remainingSec);
+    if(!(paused>0)) return {action:"none"};
+    return {action:"paused",minutes:minutes,totalSec:totalSec,remainingSec:Math.min(paused,totalSec),subjectId:saved.subjectId||null};
+  }
+  function persistTimer(){
+    if(!timer.started){ storageRemove(TIMER_KEY); return; }
+    storageSet(TIMER_KEY,JSON.stringify({
+      minutes:timer.minutes,totalSec:timer.totalSec,
+      remainingSec:timer.running?Math.max(0,(timer.endAt-Date.now())/1000):timer.remainingSec,
+      running:timer.running,endAt:timer.endAt,subjectId:timer.subjectId||null,
+      userId:session&&session.user?session.user.id:"",logged:!!timer.logged
+    }));
+  }
+  function restoreTimer(){
+    var saved=null;
+    try{ saved=JSON.parse(storageGet(TIMER_KEY)||"null"); }catch(e){}
+    var r=timerRestoreState(saved,Date.now(),session&&session.user?session.user.id:"");
+    if(r.action==="none"){ if(saved) storageRemove(TIMER_KEY); return; }
+    timer.minutes=r.minutes; timer.totalSec=r.totalSec; timer.subjectId=r.subjectId; timer.logged=false;
+    var sel=$("focusSubject");
+    if(sel && r.subjectId && subjectById(r.subjectId)) sel.value=r.subjectId;
+    if(r.action==="complete"){
+      timer.remainingSec=0; timer.started=true;
+      finishTimer(true);
+      return;
+    }
+    timer.remainingSec=r.remainingSec; timer.started=true;
+    if(r.action==="resume"){
+      timer.endAt=r.endAt; timer.running=true;
+      timer.interval=setInterval(tickTimer,250);
+      $("timerStatus").textContent="Focusing — timer restored.";
+    }else{
+      timer.running=false;
+      $("timerStatus").textContent="Paused — timer restored.";
+    }
+    renderTimer();
+  }
   var audioCtx=null;
   function ensureAudio(){
     try{
@@ -3645,8 +3927,8 @@
     if(timer.interval){ clearInterval(timer.interval); timer.interval=null; }
     timer.running=false;
   }
-  function logFocusSession(minutes){
-    var subjectId=$("focusSubject").value||null;
+  function logFocusSession(minutes, subjectId){
+    if(subjectId===undefined) subjectId=timer.subjectId||$("focusSubject").value||null;
     state.sessions.push({
       id:uid(), subjectId:subjectId, date:todayStr(), startTime:"",
       duration:minutes, priority:"normal", notes:"Focus timer",
@@ -3654,21 +3936,26 @@
     });
     mutate();
   }
-  function finishTimer(){
+  function finishTimer(whileAway){
+    if(timer.logged) return;
+    timer.logged=true;
     stopTimerInterval();
     timer.remainingSec=0; timer.started=false;
-    $("timerStatus").textContent="Time up — session logged for today.";
+    storageRemove(TIMER_KEY);
+    $("timerStatus").textContent=whileAway?"Focus finished while you were away — session logged for today.":"Time up — session logged for today.";
     renderTimer();
-    logFocusSession(timer.minutes);
-    beep();
+    logFocusSession(timer.minutes, timer.subjectId);
+    if(!whileAway) beep();
     toast("Focus complete. "+fmtMinutes(timer.minutes)+" logged for today.");
     timer.remainingSec=timer.totalSec;
     setTimeout(renderTimer,600);
   }
+  var lastTimerSecond=-1;
   function tickTimer(){
     timer.remainingSec=Math.max(0,(timer.endAt-Date.now())/1000);
     if(timer.remainingSec<=0){ finishTimer(); return; }
-    renderTimer();
+    var sec=Math.ceil(timer.remainingSec);
+    if(sec!==lastTimerSecond){ lastTimerSecond=sec; renderTimer(); }
   }
   function toggleTimer(){
     ensureAudio();
@@ -3676,11 +3963,14 @@
       timer.remainingSec=Math.max(0,(timer.endAt-Date.now())/1000);
       stopTimerInterval();
       $("timerStatus").textContent="Paused";
+      persistTimer();
       renderTimer();
     }else{
       if(timer.remainingSec<=0) timer.remainingSec=timer.totalSec;
       timer.endAt=Date.now()+timer.remainingSec*1000;
-      timer.running=true; timer.started=true;
+      timer.running=true; timer.started=true; timer.logged=false;
+      timer.subjectId=$("focusSubject").value||null;
+      persistTimer();
       $("timerStatus").textContent="Focusing — you have got this.";
       timer.interval=setInterval(tickTimer,250);
       renderTimer();
@@ -3690,7 +3980,8 @@
     stopTimerInterval();
     timer.totalSec=timer.minutes*60;
     timer.remainingSec=timer.totalSec;
-    timer.started=false;
+    timer.started=false; timer.logged=false;
+    storageRemove(TIMER_KEY);
     $("timerStatus").textContent="Ready when you are";
     renderTimer();
   }
@@ -3730,12 +4021,14 @@
     toast("Backup downloaded. Keep it somewhere safe.");
   }
   function importBackupFile(file){
+    if(file && file.size>5*1024*1024){ toast("That backup file is too large (over 5 MB)."); return; }
     var reader=new FileReader();
     reader.onload=function(){
       var parsed;
       try{ parsed=JSON.parse(String(reader.result||"")); }
       catch(e){ toast("That file is not a valid backup."); return; }
-      if(!parsed||(!Array.isArray(parsed.subjects)&&!Array.isArray(parsed.sessions))){
+      if(!parsed||parsed.app!=="study-planner"||!(parsed.version===2||parsed.version===1)||
+         !Array.isArray(parsed.subjects)||!Array.isArray(parsed.sessions)){
         toast("That file does not look like a Studify backup."); return;
       }
       var incoming=cleanData(parsed);
@@ -3775,11 +4068,15 @@
     ["welcome","todayList","upcomingList","goalsCard","statsRow","weekChart","ttList","sessionList",
      "subjectSuggestions","subjectGrid","syllabusList","chatMessages","chatChips","focusSubject",
      "headerEmail","moreEmail","syncDetail","dashSubjects","dashPending","todayGoalText",
-     "revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList"].forEach(function(id){
+     "revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList",
+     "todaySub","todayBig","todayProgressText","weekSub","ttTitle","ttSummary","syllabusOverallText",
+     "syllabusOverallBig","calTitle","calDayTitle","doneSub","confirmTitle","confirmMessage",
+     "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours","todayRings"].forEach(function(id){
       var el=clone.querySelector("#"+id);
       if(el) el.innerHTML="";
     });
-    clone.querySelectorAll("input,textarea").forEach(function(el){ el.value=""; el.removeAttribute("value"); });
+    clone.querySelectorAll("input,textarea,select").forEach(function(el){ el.value=""; el.removeAttribute("value"); });
+    clone.removeAttribute("data-theme");
     var toastEl=clone.querySelector("#toast");
     if(toastEl){ toastEl.classList.remove("show"); toastEl.textContent=""; }
     var html="<!doctype html>\n"+clone.outerHTML;
@@ -3837,8 +4134,8 @@
   var SECONDARY_VIEWS=["syllabus","chat","analytics","calendar","more"];
   function isMobileNav(){
     try{
-      return window.matchMedia("(max-width:759px), (orientation:landscape) and (max-height:560px) and (max-width:1023px)").matches;
-    }catch(e){ return window.innerWidth<760; }
+      return window.matchMedia("(max-width:1023px)").matches;
+    }catch(e){ return window.innerWidth<1024; }
   }
   function updateNavActive(view){
     var mobile=isMobileNav();
@@ -3854,15 +4151,30 @@
       item.setAttribute("aria-current",String(active));
     });
   }
-  function switchView(view){
+  function switchView(view, opts){
+    if(!VIEW_HASH[view]) view="today";
     currentView=view;
     document.querySelectorAll(".view").forEach(function(el){
       el.classList.toggle("active",el.id==="view-"+view);
     });
     updateNavActive(view);
     if(view==="chat") renderChat();
-    window.scrollTo(0,0);
+    if(!(opts&&opts.fromHash) && unlocked){
+      var target=hashForView(view);
+      if(window.location.hash!==target){
+        try{
+          if(opts&&opts.replace) window.history.replaceState(null,"",target);
+          else window.history.pushState(null,"",target);
+        }catch(e){ window.location.hash=target; }
+      }
+    }
+    if(!(opts&&opts.keepScroll)) window.scrollTo(0,0);
   }
+  window.addEventListener("hashchange",function(){
+    if(!unlocked) return;
+    var view=viewFromHash(window.location.hash);
+    if(view && view!==currentView) switchView(view,{fromHash:true});
+  });
   function openMoreSheet(){
     updateNavActive(currentView);
     var btn=$("navMoreBtn");
@@ -3904,6 +4216,10 @@
       }
     }
     else if(action==="logout") doLogout();
+    else if(action==="appearance"){
+      var pref=applyAppearance(el.getAttribute("data-theme-pref"));
+      toast("Appearance: "+(pref==="auto"?"Auto (follows your device)":pref.charAt(0).toUpperCase()+pref.slice(1))+".");
+    }
     else if(action==="sync-now"){
       toast(isOnline() ? "Syncing…" : "You are offline. Changes will sync when you reconnect.");
       syncNow();
@@ -4008,9 +4324,12 @@
     else if(action==="timer-end-log"){
       var elapsedSec=timer.totalSec-timer.remainingSec;
       var mins=Math.max(1,Math.round(elapsedSec/60));
+      if(timer.logged) return;
+      timer.logged=true;
       stopTimerInterval(); timer.started=false;
+      storageRemove(TIMER_KEY);
       $("timerStatus").textContent="Session logged for today.";
-      logFocusSession(mins);
+      logFocusSession(mins, timer.subjectId);
       toast(fmtMinutes(mins)+" of focus logged for today.");
       timer.remainingSec=timer.totalSec; renderTimer();
     }
@@ -4023,6 +4342,7 @@
         "Delete everything",
         function(){
           state=emptyData();
+          LEGACY_KEYS.forEach(storageRemove);
           mutate("All entries deleted.");
           renderChat();
         },true);
@@ -4051,8 +4371,8 @@
     else if(action==="timer-fullscreen"){
       var card=$("focusCard");
       try{
-        if(document.fullscreenElement){ document.exitFullscreen(); }
-        else if(card && card.requestFullscreen){ card.requestFullscreen(); }
+        if(document.fullscreenElement){ var ep=document.exitFullscreen(); if(ep&&ep.catch) ep.catch(function(){}); }
+        else if(card && card.requestFullscreen){ var fp=card.requestFullscreen(); if(fp&&fp.catch) fp.catch(function(){ toast("Full screen could not start in this browser — the timer still works here."); }); }
         else toast("Full screen is not available in this browser — the timer still works here.");
       }catch(err){ toast("Full screen could not start in this browser — the timer still works here."); }
     }
@@ -4067,6 +4387,15 @@
   });
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape") closeOverlays();
+    if(e.key==="Tab"){
+      var open=document.querySelector(".overlay.open");
+      if(!open) return;
+      var focusables=open.querySelectorAll('button:not([disabled]),input:not([type=hidden]),select,textarea,a[href],[tabindex]:not([tabindex="-1"])');
+      if(!focusables.length) return;
+      var first=focusables[0], last=focusables[focusables.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
   });
   document.addEventListener("submit",function(e){
     var form=e.target;
@@ -4121,6 +4450,10 @@
       var topic=null;
       state.syllabus.forEach(function(t){ if(t.id===id) topic=t; });
       mutate(topic ? (topic.done ? "Ticked off “"+topic.title+"”." : "“"+topic.title+"” marked not done.") : "");
+    }
+    if(el.id==="focusSubject"){
+      timer.subjectId=el.value||null;
+      if(timer.started) persistTimer();
     }
     if(el.id==="ttDate" && parseDate(el.value)){
       timetableDate=el.value;
@@ -4240,8 +4573,16 @@
     }catch(e){}
   }
   function init(){
+    applyAppearance(appearancePref());
+    try{
+      var ua=navigator.userAgent||"";
+      var isApple=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+      var isAndroid=/Android/.test(ua);
+      if(isApple&&$("installAndroid")) $("installAndroid").hidden=true;
+      if(isAndroid&&$("installApple")) $("installApple").hidden=true;
+    }catch(e){}
     $("headerDate").textContent=fmtDateLong(todayStr());
-    resetTimer();
+    renderTimer(); /* do not reset: a persisted timer is restored on unlock */
     if(!isConfigured()){
       showAuth();
       renderAuth("login");
@@ -4265,7 +4606,7 @@
           access_token:token,
           refresh_token:hashParams.refresh_token||"",
           expires_at:Math.floor(Date.now()/1000)+(Number(hashParams.expires_in)||3600),
-          user:{ id:user.id||"", email:user.email||"" }
+          user:{ id:user.id||"", email:user.email||"", name:(user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name))||"" }
         };
         if(!session.user.id) throw new Error("Could not confirm your account.");
         saveSession();
@@ -4319,7 +4660,16 @@
     subjectMinutesIn: subjectMinutesIn,
     goalPct: goalPct,
     revisionStatsIn: revisionStatsIn,
-    consistencyIn: consistencyIn
+    consistencyIn: consistencyIn,
+    greetingForHour: greetingForHour,
+    viewFromHash: viewFromHash,
+    hashForView: hashForView,
+    timerRestoreState: timerRestoreState,
+    dottedRingsSVG: dottedRingsSVG,
+    accountLabel: accountLabel,
+    accountDisplayName: accountDisplayName,
+    applyAppearance: applyAppearance,
+    appearancePref: appearancePref
   };
 })();
 </script>
