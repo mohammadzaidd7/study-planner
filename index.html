@@ -470,6 +470,104 @@
     .sheet{max-height:96dvh;padding-top:20px}
     .toast{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   }
+
+  /* ============================================================
+     Master upgrade layer: desktop sidebar, dashboard extras,
+     analytics, calendar, revision tracker, command palette.
+     Additive only; Swiss monochrome throughout.
+     ============================================================ */
+  .nav-extra{display:none}
+  .cmd-btn{white-space:nowrap}
+  .cmd-btn kbd{font-family:inherit;font-size:11px;border:1px solid #D9D9D9;border-bottom-width:2px;padding:1px 5px;background:#FAFAFA;color:var(--muted)}
+  @media(max-width:560px){.cmd-btn kbd{display:none}}
+  /* Tablet: ruled index nav (760-1023) */
+  @media(min-width:760px) and (max-width:1023px){
+    .main-nav{position:sticky;top:0;bottom:auto;overflow-x:auto;scrollbar-width:none}
+    .main-nav button{flex:1 0 auto}
+  }
+  /* Desktop: persistent sidebar */
+  @media(min-width:1024px){
+    .app{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-areas:"top top" "nav main";column-gap:44px;max-width:1440px;padding-bottom:72px}
+    .topbar{grid-area:top}
+    main{grid-area:main;min-width:0}
+    .main-nav{grid-area:nav;position:sticky;top:32px;bottom:auto;align-self:start;flex-direction:column;gap:2px;border:0;border-right:1px solid var(--line);background:transparent;margin:0;padding:0 20px 0 0;overflow:visible}
+    .main-nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:10px 14px;font-size:13px;letter-spacing:.08em;text-align:left;box-shadow:inset 3px 0 0 transparent}
+    .main-nav button:hover{background:#F5F5F5}
+    .main-nav button[aria-selected="true"]{background:#F5F5F5;box-shadow:inset 3px 0 0 #111111}
+    .nav-extra{display:flex}
+    .nav-side-label{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:18px 14px 8px}
+    .toast{bottom:28px}
+  }
+  @media(max-width:1023px){.nav-side-label{display:none}}
+  /* Landscape phones keep bottom nav even at tablet widths */
+  @media(orientation:landscape) and (max-height:560px) and (max-width:1023px){
+    .main-nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;border:0;border-top:1px solid var(--line);background:#FFFFFF;margin:0;flex-direction:row}
+    .main-nav button{flex:1 1 0;flex-direction:column;gap:2px;min-height:54px;font-size:9.5px;justify-content:center;padding:6px 1px;box-shadow:inset 0 2px 0 transparent}
+    .main-nav button[aria-selected="true"]{box-shadow:inset 0 2px 0 #111111;background:transparent}
+  }
+  /* Dashboard extras */
+  .dash-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .goal-line{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .goal-line strong{color:var(--ink)}
+  .mini-rows{display:flex;flex-direction:column}
+  .mini-row{display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .mini-row:last-child{border-bottom:0}
+  .mini-row .grow{flex:1;min-width:140px;font-weight:650;overflow-wrap:anywhere}
+  .mini-row .muted{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+  .mini-bar{flex:0 0 120px;height:4px;background:#E5E5E5;align-self:center}
+  .mini-bar>div{height:100%;background:#111111}
+  @media(max-width:430px){.mini-bar{flex-basis:72px}}
+  .big-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:20px}
+  /* Analytics charts — monochrome CSS bars */
+  .ana-chart{display:flex;align-items:flex-end;gap:6px;height:190px;margin-top:14px;border-bottom:1px solid #111111}
+  .ana-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+  .ana-val{font-size:10.5px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ana-track{width:100%;max-width:44px;height:118px;display:flex;align-items:flex-end}
+  .ana-fill{width:100%;background:#D9D9D9;min-height:0}
+  .ana-col.peak .ana-fill{background:#111111}
+  .ana-col.peak .ana-val{color:#111111;font-weight:800}
+  .ana-lbl{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-bottom:2px}
+  @media(max-width:430px){.ana-chart{gap:3px}.ana-val{font-size:9px}.ana-lbl{font-size:8.5px}}
+  .ana-summary{color:var(--muted);font-size:14px;margin:12px 0 0}
+  /* Calendar */
+  .cal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .cal-head h3{font-size:24px;margin:0;flex:1;min-width:160px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .cal-dow{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 4px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#FAFAFA}
+  .cal-day{min-height:64px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#FFFFFF;padding:7px;text-align:left;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
+  .cal-day:hover{background:#F5F5F5}
+  .cal-day .dnum{font-weight:750;font-size:15px}
+  .cal-day.other{color:#BBBBBB;background:#FAFAFA}
+  .cal-day.today .dnum{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+  .cal-day.selected{background:#111111;color:#FFFFFF}
+  .cal-day.selected .cal-meta{color:#E5E5E5}
+  .cal-meta{font-size:10.5px;font-weight:650;color:var(--muted);line-height:1.35}
+  .cal-blank{border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#FAFAFA;min-height:64px}
+  @media(max-width:430px){.cal-day{min-height:52px;padding:5px 4px}.cal-day .dnum{font-size:13.5px}.cal-meta{font-size:9px}.cal-blank{min-height:52px}}
+  .cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0}
+  .cal-week button{min-height:52px;border:1px solid #D9D9D9;background:#FFFFFF;padding:6px 2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .cal-week button .wnum{font-size:16px;color:var(--ink);letter-spacing:0}
+  .cal-week button[aria-pressed="true"]{background:#111111;color:#FFFFFF;border-color:#111111}
+  .cal-week button[aria-pressed="true"] .wnum{color:#FFFFFF}
+  /* Revision */
+  .topic .topic-meta{display:block;color:var(--muted);font-size:12.5px;font-weight:550;margin-top:2px}
+  .pill.revision{background:#FFFFFF;color:#111111;border:1px solid #111111}
+  /* Command palette */
+  .palette{width:100%;max-width:620px;background:#FFFFFF;border:1px solid var(--line);border-top:4px solid #111111;max-height:88dvh;display:flex;flex-direction:column}
+  @media(min-width:620px){.palette{width:min(620px,calc(100vw - 40px))}}
+  .palette input{border:0;border-bottom:2px solid #111111;border-radius:0;min-height:60px;font-size:18px;padding:14px 18px;width:100%}
+  .palette input:focus{outline:none;box-shadow:none}
+  .palette-list{list-style:none;margin:0;padding:8px;overflow-y:auto}
+  .palette-list li{padding:0}
+  .palette-item{width:100%;display:flex;align-items:baseline;gap:12px;text-align:left;background:transparent;border:0;padding:13px 12px;min-height:48px;font-weight:650}
+  .palette-item .hint{margin-left:auto;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+  .palette-item.active{background:#111111;color:#FFFFFF}
+  .palette-item.active .hint{color:#E5E5E5}
+  .palette-empty{padding:22px 18px;color:var(--muted)}
+  .palette-foot{border-top:1px solid var(--line);padding:10px 18px;color:var(--muted);font-size:12.5px}
+  /* Focus fullscreen */
+  .focus-card:fullscreen{background:#FAFAFA;padding:clamp(20px,5vw,56px);overflow-y:auto;width:100%}
+  .focus-history{margin-top:24px;text-align:left}
 </style>
 </head>
 <body>
@@ -499,6 +597,7 @@
     <div class="account-chip">
       <span class="pill" id="syncStatus" role="status">Synced</span>
       <span class="account-email" id="headerEmail"></span>
+      <button type="button" class="btn small cmd-btn" data-action="open-palette" aria-label="Open command palette (Control or Command K)">Search <kbd>Ctrl K</kbd></button>
       <button type="button" class="btn small" data-action="logout">Log out</button>
     </div>
   </header>
@@ -528,6 +627,16 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       Chat
     </button>
+    <span class="nav-side-label" aria-hidden="true">Insights</span>
+    <button type="button" role="tab" class="nav-extra" data-action="nav" data-view="analytics" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      Analytics
+    </button>
+    <button type="button" role="tab" class="nav-extra" data-action="nav" data-view="calendar" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Calendar
+    </button>
+    <span class="nav-side-label" aria-hidden="true">Account</span>
     <button type="button" role="tab" data-action="nav" data-view="more" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
       More
@@ -547,6 +656,7 @@
             <div id="todayBar" style="width:0%"></div>
           </div>
           <p class="sub" id="todayProgressText" style="margin:0"></p>
+          <p class="goal-line" id="todayGoalText"></p>
           <div class="hero-actions">
             <button type="button" class="btn primary" data-action="add-session">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -578,6 +688,28 @@
         </article>
       </div>
       <div id="goalsCard" style="margin-top:16px"></div>
+      <div class="grid-2">
+        <article class="card">
+          <h2>Subjects at a glance</h2>
+          <p class="sub">Study time this week and syllabus progress per subject.</p>
+          <div id="dashSubjects"></div>
+        </article>
+        <article class="card">
+          <h2>Pending</h2>
+          <p class="sub">What still needs attention.</p>
+          <div id="dashPending"></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:20px">
+        <h2>Explore</h2>
+        <p class="sub">Your study history, calendar and revision list — all from your real entries.</p>
+        <div class="dash-links">
+          <button type="button" class="btn" data-action="nav" data-view="analytics">Analytics</button>
+          <button type="button" class="btn" data-action="nav" data-view="calendar">Calendar</button>
+          <button type="button" class="btn" data-action="nav" data-view="syllabus">Revision tracker</button>
+          <button type="button" class="btn" data-action="open-palette">Command palette</button>
+        </div>
+      </article>
     </section>
 
     <!-- TIMETABLE -->
@@ -653,12 +785,13 @@
           <div id="syllabusBar" style="width:0%"></div>
         </div>
       </article>
+      <div id="revisionPanel"></div>
       <div id="syllabusList"></div>
     </section>
 
     <!-- FOCUS -->
     <section class="view" id="view-focus" aria-label="Focus timer">
-      <article class="card focus-card">
+      <article class="card focus-card" id="focusCard">
         <h2>Focus timer</h2>
         <p class="sub">Pick a length, press start, and study. When the timer finishes, a completed session is added to today automatically.</p>
         <div class="field">
@@ -685,7 +818,9 @@
           <button type="button" class="btn primary" id="timerStartBtn" data-action="timer-start-pause">Start</button>
           <button type="button" class="btn" data-action="timer-reset">Reset</button>
           <button type="button" class="btn" id="timerEndBtn" data-action="timer-end-log" hidden>Finish &amp; log</button>
+          <button type="button" class="btn" data-action="timer-fullscreen" aria-label="Toggle full-screen focus mode">Full screen</button>
         </div>
+        <div class="focus-history" id="focusHistory"></div>
       </article>
     </section>
 
@@ -750,6 +885,30 @@
       </article>
 
       <article class="card" style="margin-top:16px">
+        <h2>Study goals &amp; settings</h2>
+        <p class="sub">Set daily and weekly study targets. Progress is measured from your completed sessions and shown on the dashboard and in Analytics. A study day for your streak is any day with at least one completed session.</p>
+        <form id="goalsForm" novalidate>
+          <div class="form-error" id="goalsError" role="alert"></div>
+          <div class="form-grid two">
+            <div class="field">
+              <label for="dailyGoalInput">Daily goal <span class="hint">(minutes)</span></label>
+              <input type="number" id="dailyGoalInput" min="5" max="1440" step="5" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="weeklyGoalInput">Weekly goal <span class="hint">(minutes)</span></label>
+              <input type="number" id="weeklyGoalInput" min="5" max="10080" step="10" inputmode="numeric">
+            </div>
+          </div>
+          <button type="submit" class="btn primary">Save goals</button>
+        </form>
+        <div class="dash-links">
+          <button type="button" class="btn" data-action="nav" data-view="analytics">Analytics</button>
+          <button type="button" class="btn" data-action="nav" data-view="calendar">Calendar</button>
+          <button type="button" class="btn" data-action="open-palette">Command palette (Ctrl K)</button>
+        </div>
+      </article>
+
+      <article class="card" style="margin-top:16px">
         <h2>Backup</h2>
         <p class="sub">Your subjects, sessions, syllabus checklist and chat save automatically and sync to your cloud account. A backup file is an extra safety copy you can restore from, or use to move entries if you ever change accounts.</p>
         <div class="backup-actions">
@@ -807,6 +966,47 @@
         <h2>Delete cloud data</h2>
         <p class="sub">Delete all of your planner data from your cloud account and this device, then log out. Your login itself stays, so you can sign in again to an empty planner. This cannot be undone — export a backup first if you might want your entries back.</p>
         <button type="button" class="btn danger" data-action="delete-cloud-data">Delete cloud data and log out</button>
+      </article>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="view" id="view-analytics" aria-label="Analytics">
+      <div class="section-head">
+        <div>
+          <h2>Analytics</h2>
+          <p>Your real study history — every chart is computed from completed sessions.</p>
+        </div>
+      </div>
+      <div id="analyticsContent"></div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="view" id="view-calendar" aria-label="Calendar">
+      <div class="section-head">
+        <div>
+          <h2>Calendar</h2>
+          <p>Planned and completed sessions by day. Tap a day to see or add sessions.</p>
+        </div>
+        <div class="spacer"></div>
+        <button type="button" class="btn primary" data-action="cal-add-session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add session
+        </button>
+      </div>
+      <article class="card">
+        <div class="cal-head">
+          <h3 id="calTitle">Month</h3>
+          <button type="button" class="btn small" data-action="cal-prev" aria-label="Previous month">&larr; Prev</button>
+          <button type="button" class="btn small" data-action="cal-today">Today</button>
+          <button type="button" class="btn small" data-action="cal-next" aria-label="Next month">Next &rarr;</button>
+        </div>
+        <div id="calGrid"></div>
+        <div class="cal-week" id="calWeek" role="group" aria-label="Selected week"></div>
+      </article>
+      <article class="card" style="margin-top:20px">
+        <h2 id="calDayTitle">Selected day</h2>
+        <p class="sub" id="calDaySummary"></p>
+        <div id="calDayList"></div>
       </article>
     </section>
   </main>
@@ -922,6 +1122,16 @@
   </div>
 </div>
 
+<!-- Command palette -->
+<div class="overlay" id="paletteOverlay" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette">
+    <label class="visually-hidden" for="paletteInput">Search commands, pages and subjects</label>
+    <input type="text" id="paletteInput" autocomplete="off" placeholder="Go to a page, start focus, add a session…" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-activedescendant="">
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="Commands"></ul>
+    <div class="palette-foot">Use ↑ ↓ to choose, Enter to open, Esc to close. Shortcut: Ctrl K or Cmd K.</div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -1018,7 +1228,16 @@
   }
 
   /* ---------- Data cleaning ---------- */
-  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[] }; }
+  var DEFAULT_SETTINGS = { dailyGoalMinutes:120, weeklyGoalMinutes:600 };
+  function cleanSettings(raw){
+    raw = (raw && typeof raw==="object") ? raw : {};
+    function clamp(v, def, lo, hi){ v=Math.round(Number(v)); return v>0 ? Math.max(lo,Math.min(hi,v)) : def; }
+    return {
+      dailyGoalMinutes: clamp(raw.dailyGoalMinutes, DEFAULT_SETTINGS.dailyGoalMinutes, 5, 1440),
+      weeklyGoalMinutes: clamp(raw.weeklyGoalMinutes, DEFAULT_SETTINGS.weeklyGoalMinutes, 5, 10080)
+    };
+  }
+  function emptyData(){ return { version:2, subjects:[], sessions:[], syllabus:[], chat:[], settings:cleanSettings(null) }; }
   function cleanSubject(raw){
     if(!raw || typeof raw !== "object") return null;
     var name = String(raw.name||"").trim();
@@ -1056,11 +1275,15 @@
     if(!raw || typeof raw !== "object") return null;
     var title = String(raw.title||"").trim();
     if(!title || !subjectIds || !subjectIds[raw.subjectId]) return null;
+    var rc = Math.round(Number(raw.revisionCount));
     return {
       id: typeof raw.id==="string" && raw.id ? raw.id : uid(),
       subjectId: raw.subjectId,
       title: title.slice(0,140),
-      done: raw.done === true
+      done: raw.done === true,
+      revision: raw.revision === true,
+      revisionCount: rc>0 ? Math.min(999,rc) : 0,
+      lastRevised: parseDate(raw.lastRevised) ? raw.lastRevised : null
     };
   }
   function cleanChat(raw){
@@ -1094,10 +1317,11 @@
       if(c && !seenT[c.id]){ seenT[c.id]=true; out.syllabus.push(c); }
     });
     out.chat = cleanChat(raw.chat);
+    out.settings = cleanSettings(raw.settings);
     return out;
   }
   function dataIsEmpty(d){
-    return !d.subjects.length && !d.sessions.length && !d.syllabus.length;
+    return !d.subjects.length && !d.sessions.length && !d.syllabus.length; /* settings alone do not count as entries */
   }
 
   /* ---------- Shared helpers over a data object ---------- */
@@ -1174,6 +1398,84 @@
       return (rank[a.priority]||1)-(rank[b.priority]||1);
     });
     return { timed:timed, anytime:anytime };
+  }
+
+  /* ---------- Analytics helpers (pure, real completed-session data) ---------- */
+  function studyDaySetIn(st){
+    var days={};
+    st.sessions.forEach(function(x){ if(x.status==="done" && doneMinutes(x)>0) days[x.date]=true; });
+    return days;
+  }
+  function bestStreakIn(st){
+    var days=Object.keys(studyDaySetIn(st)).sort();
+    var best=0, run=0, prev=null;
+    days.forEach(function(d){
+      run = (prev && addDaysStr(prev,1)===d) ? run+1 : 1;
+      if(run>best) best=run;
+      prev=d;
+    });
+    return best;
+  }
+  function minutesBetweenIn(st, from, to){
+    var total=0;
+    st.sessions.forEach(function(x){ if(x.date>=from && x.date<=to) total+=doneMinutes(x); });
+    return total;
+  }
+  function dailySeriesIn(st, today, count){
+    var out=[];
+    for(var i=count-1;i>=0;i--){
+      var d=addDaysStr(today,-i);
+      out.push({date:d, minutes:minutesBetweenIn(st,d,d)});
+    }
+    return out;
+  }
+  function weeklySeriesIn(st, today, count){
+    var mon=mondayStr(today), out=[];
+    for(var i=count-1;i>=0;i--){
+      var start=addDaysStr(mon,-7*i), end=addDaysStr(start,6);
+      out.push({start:start, end:end, minutes:minutesBetweenIn(st,start,end)});
+    }
+    return out;
+  }
+  function monthlySeriesIn(st, today, count){
+    var base=parseDate(today), out=[];
+    for(var i=count-1;i>=0;i--){
+      var first=new Date(base.getFullYear(), base.getMonth()-i, 1);
+      var last=new Date(base.getFullYear(), base.getMonth()-i+1, 0);
+      var fs=dateStr(first), ls=dateStr(last);
+      out.push({start:fs, end:ls, minutes:minutesBetweenIn(st,fs,ls),
+        label:first.toLocaleDateString("en-GB",{month:"short"})});
+    }
+    return out;
+  }
+  function subjectMinutesIn(st, from, to){
+    var map={};
+    st.subjects.forEach(function(sub){ map[sub.id]={id:sub.id,name:sub.name,minutes:0}; });
+    var general=0;
+    st.sessions.forEach(function(x){
+      if(from && (x.date<from || x.date>to)) return;
+      var m=doneMinutes(x); if(!m) return;
+      if(x.subjectId && map[x.subjectId]) map[x.subjectId].minutes+=m; else general+=m;
+    });
+    var out=Object.keys(map).map(function(k){return map[k];});
+    if(general>0) out.push({id:null,name:"General study",minutes:general});
+    out.sort(function(a,b){return b.minutes-a.minutes;});
+    return out;
+  }
+  function goalPct(done, goal){ return goal>0 ? Math.min(100,Math.round(done/goal*100)) : 0; }
+  function revisionStatsIn(st){
+    var pending=st.syllabus.filter(function(t){return t.revision;});
+    var revised=st.syllabus.filter(function(t){return t.revisionCount>0;});
+    return { pending:pending, pendingCount:pending.length, revisedCount:revised.length };
+  }
+  function consistencyIn(st, today, weeks){
+    var days=studyDaySetIn(st), mon=mondayStr(today), out=[];
+    for(var i=weeks-1;i>=0;i--){
+      var start=addDaysStr(mon,-7*i), count=0;
+      for(var j=0;j<7;j++) if(days[addDaysStr(start,j)]) count++;
+      out.push({start:start, studyDays:count});
+    }
+    return out;
   }
 
   /* ---------- Supabase REST layer (fetch only, no SDK) ---------- */
@@ -1963,7 +2265,7 @@
     var overdueCount=state.sessions.filter(isOverdue).length;
     var syl=syllabusStatsIn(state);
     $("statsRow").innerHTML=
-      '<div class="stat"><div class="num">'+ICON_FLAME+streak+'</div><div class="lbl">Day streak</div></div>'+
+      '<div class="stat"><div class="num">'+ICON_FLAME+streak+'</div><div class="lbl">Day streak (best '+bestStreakIn(state)+')</div></div>'+
       '<div class="stat"><div class="num">'+esc(fmtMinutes(weekTotal))+'</div><div class="lbl">Studied this week</div></div>'+
       '<div class="stat"><div class="num">'+syl.pct+'%</div><div class="lbl">Syllabus complete ('+syl.done+'/'+syl.total+')</div></div>'+
       '<div class="stat"><div class="num">'+overdueCount+'</div><div class="lbl">Overdue session'+(overdueCount===1?"":"s")+'</div></div>';
@@ -2153,7 +2455,11 @@
             return '<div class="topic'+(t.done?" done":"")+'">'+
               '<input type="checkbox" class="topic-check" data-id="'+t.id+'" '+(t.done?"checked":"")+
               ' aria-label="Mark '+esc(t.title)+' as '+(t.done?"not done":"done")+'">'+
-              '<span class="topic-title">'+esc(t.title)+'</span>'+
+              '<span class="topic-title">'+esc(t.title)+(t.revision?' <span class="pill revision">Revise</span>':'')+
+              ((t.revisionCount||t.lastRevised)?'<span class="topic-meta">Revised '+t.revisionCount+' time'+(t.revisionCount===1?'':'s')+(t.lastRevised?' · last '+esc(fmtDate(t.lastRevised)):'')+'</span>':'')+'</span>'+
+              (t.revision
+                ? '<button type="button" class="btn small primary" data-action="mark-revised" data-id="'+t.id+'" aria-label="Mark '+esc(t.title)+' as revised">Revised</button>'
+                : '<button type="button" class="btn small" data-action="toggle-revision" data-id="'+t.id+'" aria-label="Flag '+esc(t.title)+' for revision">Revise?</button>')+
               '<button type="button" class="btn small danger" data-action="delete-topic" data-id="'+t.id+'" aria-label="Delete topic '+esc(t.title)+'">Delete</button>'+
               '</div>';
           }).join("")+'</div>'
@@ -2201,8 +2507,222 @@
     sel.innerHTML=subjectOptionsHTML(true);
     if(prev && subjectById(prev)) sel.value=prev;
   }
+
+  /* ---------- Master upgrade renders ---------- */
+  function settings(){ return cleanSettings(state.settings); }
+  function barRowHTML(name, right, pct){
+    return '<div class="mini-row"><span class="grow">'+esc(name)+'</span>'+
+      '<span class="mini-bar" aria-hidden="true"><div style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></span>'+
+      '<span class="muted">'+esc(right)+'</span></div>';
+  }
+  function renderDashboardExtras(){
+    var today=todayStr(), mon=mondayStr(today), sun=addDaysStr(mon,6), set=settings();
+    var todayDone=minutesBetweenIn(state,today,today);
+    var weekDone=minutesBetweenIn(state,mon,sun);
+    var allDone=minutesBetweenIn(state,"0000-01-01","9999-12-31");
+    var goalEl=$("todayGoalText");
+    if(goalEl) goalEl.innerHTML="Daily goal: <strong>"+esc(fmtMinutes(todayDone))+" of "+esc(fmtMinutes(set.dailyGoalMinutes))+
+      " ("+goalPct(todayDone,set.dailyGoalMinutes)+"%)</strong> · Weekly goal: <strong>"+esc(fmtMinutes(weekDone))+" of "+
+      esc(fmtMinutes(set.weeklyGoalMinutes))+" ("+goalPct(weekDone,set.weeklyGoalMinutes)+"%)</strong> · All time: <strong>"+esc(fmtMinutes(allDone))+"</strong>";
+    var syl=syllabusStatsIn(state);
+    var subjEl=$("dashSubjects");
+    if(subjEl){
+      if(!state.subjects.length){
+        subjEl.innerHTML=emptyHTML("No subjects yet","Add a subject to see weekly study time and syllabus progress here.","Add a subject","add-subject");
+      }else{
+        var weekBySubject={};
+        subjectMinutesIn(state,mon,sun).forEach(function(r){ if(r.id) weekBySubject[r.id]=r.minutes; });
+        subjEl.innerHTML='<div class="mini-rows">'+state.subjects.map(function(sub){
+          var st=syl.perSubject[sub.id]||{total:0,done:0,pct:0};
+          return barRowHTML(sub.name,
+            fmtMinutes(weekBySubject[sub.id]||0)+" this week · syllabus "+(st.total?st.pct+"%":"—"), st.pct);
+        }).join("")+'</div>';
+      }
+    }
+    var pendEl=$("dashPending");
+    if(pendEl){
+      var overdue=state.sessions.filter(isOverdue).length;
+      var plannedToday=state.sessions.filter(function(x){return x.date===today&&x.status==="planned";}).length;
+      var sylPending=syl.total-syl.done;
+      var rev=revisionStatsIn(state);
+      var next=state.sessions.filter(function(x){return x.status==="planned"&&x.date>=today;}).sort(sortPlanned)[0];
+      pendEl.innerHTML='<div class="mini-rows">'+
+        barRowHTML("Overdue sessions", String(overdue), overdue?100:0)+
+        barRowHTML("Still planned today", String(plannedToday), plannedToday?60:0)+
+        barRowHTML("Syllabus topics pending", syl.total?String(sylPending)+" of "+syl.total:"No topics yet", syl.total?Math.round(sylPending/syl.total*100):0)+
+        barRowHTML("Topics flagged for revision", String(rev.pendingCount), rev.pendingCount?80:0)+
+        '<div class="mini-row"><span class="grow">Next session</span><span class="muted">'+
+          (next?esc(sessionSubjectName(next))+" · "+esc(next.date===today?"Today":fmtDate(next.date))+(next.startTime?" · "+esc(next.startTime):""):"Nothing planned")+
+          '</span></div></div>'+
+        '<div class="dash-links"><button type="button" class="btn small" data-action="nav" data-view="calendar">Open calendar</button>'+
+        '<button type="button" class="btn small" data-action="nav" data-view="syllabus">Revision list</button></div>';
+    }
+  }
+  function renderGoalsForm(){
+    var d=$("dailyGoalInput"), w=$("weeklyGoalInput");
+    if(!d||!w) return;
+    if(document.activeElement!==d) d.value=settings().dailyGoalMinutes;
+    if(document.activeElement!==w) w.value=settings().weeklyGoalMinutes;
+  }
+  function anaChartHTML(series, labelFn, ariaLabel){
+    var max=Math.max.apply(null,series.map(function(x){return x.minutes;}).concat([1]));
+    var total=series.reduce(function(a,x){return a+x.minutes;},0);
+    var html='<div class="ana-chart" role="img" aria-label="'+esc(ariaLabel)+' Total '+esc(fmtMinutes(total))+'.">'+
+      series.map(function(x,i){
+        var h=x.minutes>0?Math.max(4,Math.round(x.minutes/max*100)):0;
+        return '<div class="ana-col'+(x.minutes===max&&max>0?" peak":"")+'">'+
+          '<span class="ana-val">'+(x.minutes?esc(fmtMinutes(x.minutes)):"")+'</span>'+
+          '<div class="ana-track"><div class="ana-fill" style="height:'+h+'%"></div></div>'+
+          '<span class="ana-lbl">'+esc(labelFn(x,i))+'</span></div>';
+      }).join("")+'</div>';
+    return html;
+  }
+  function renderAnalytics(){
+    var el=$("analyticsContent"); if(!el) return;
+    var today=todayStr(), mon=mondayStr(today), sun=addDaysStr(mon,6), set=settings();
+    var doneCount=state.sessions.filter(function(x){return x.status==="done";}).length;
+    if(!doneCount){
+      el.innerHTML='<article class="card">'+emptyHTML("No completed sessions yet",
+        "Analytics appears here once you finish study sessions. Mark a planned session done, or use the focus timer and it logs automatically.",
+        "Start focus timer","nav-focus")+'</article>';
+      return;
+    }
+    var daily=dailySeriesIn(state,today,14);
+    var weekly=weeklySeriesIn(state,today,8);
+    var monthly=monthlySeriesIn(state,today,6);
+    var subjects=subjectMinutesIn(state,null,null);
+    var subjMax=Math.max.apply(null,subjects.map(function(x){return x.minutes;}).concat([1]));
+    var todayDone=minutesBetweenIn(state,today,today);
+    var weekDone=minutesBetweenIn(state,mon,sun);
+    var allDone=minutesBetweenIn(state,"0000-01-01","9999-12-31");
+    var cons=consistencyIn(state,today,8);
+    var dayNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    el.innerHTML=
+      '<div class="big-nums">'+
+        '<div class="stat"><div class="num">'+esc(fmtMinutes(todayDone))+'</div><div class="lbl">Today · goal '+goalPct(todayDone,set.dailyGoalMinutes)+'%</div></div>'+
+        '<div class="stat"><div class="num">'+esc(fmtMinutes(weekDone))+'</div><div class="lbl">This week · goal '+goalPct(weekDone,set.weeklyGoalMinutes)+'%</div></div>'+
+        '<div class="stat"><div class="num">'+esc(fmtMinutes(allDone))+'</div><div class="lbl">All-time study</div></div>'+
+        '<div class="stat"><div class="num">'+calcStreak()+' / '+bestStreakIn(state)+'</div><div class="lbl">Streak current / best (days)</div></div>'+
+      '</div>'+
+      '<article class="card" style="margin-top:20px"><h2>Last 14 days</h2><p class="sub">Completed study minutes per day. A study day is any day with at least one completed session.</p>'+
+        anaChartHTML(daily,function(x){var d=parseDate(x.date);return dayNames[d.getDay()]+" "+d.getDate();},"Daily study time for the last 14 days.")+
+        '<p class="ana-summary">'+esc(fmtMinutes(daily.reduce(function(a,x){return a+x.minutes;},0)))+' studied in the last 14 days across '+
+          daily.filter(function(x){return x.minutes>0;}).length+' study days.</p></article>'+
+      '<div class="grid-2">'+
+        '<article class="card"><h2>Weekly trend</h2><p class="sub">Last 8 weeks, Monday to Sunday.</p>'+
+          anaChartHTML(weekly,function(x){var d=parseDate(x.start);return d.getDate()+"/"+(d.getMonth()+1);},"Weekly study time for the last 8 weeks.")+
+          '<p class="ana-summary">Best week: '+esc(fmtMinutes(Math.max.apply(null,weekly.map(function(x){return x.minutes;}))))+'.</p></article>'+
+        '<article class="card"><h2>Monthly totals</h2><p class="sub">Last 6 calendar months.</p>'+
+          anaChartHTML(monthly,function(x){return x.label;},"Monthly study time for the last 6 months.")+
+          '<p class="ana-summary">'+esc(fmtMinutes(monthly.reduce(function(a,x){return a+x.minutes;},0)))+' across the last 6 months.</p></article>'+
+      '</div>'+
+      '<div class="grid-2">'+
+        '<article class="card"><h2>Time by subject</h2><p class="sub">All-time completed study time.</p><div class="mini-rows">'+
+          subjects.map(function(r){return barRowHTML(r.name,fmtMinutes(r.minutes),Math.round(r.minutes/subjMax*100));}).join("")+
+          '</div></article>'+
+        '<article class="card"><h2>Goals &amp; consistency</h2><p class="sub">Targets from More → Study goals. Consistency counts study days per week.</p><div class="mini-rows">'+
+          barRowHTML("Daily goal",fmtMinutes(todayDone)+" of "+fmtMinutes(set.dailyGoalMinutes)+" ("+goalPct(todayDone,set.dailyGoalMinutes)+"%)",goalPct(todayDone,set.dailyGoalMinutes))+
+          barRowHTML("Weekly goal",fmtMinutes(weekDone)+" of "+fmtMinutes(set.weeklyGoalMinutes)+" ("+goalPct(weekDone,set.weeklyGoalMinutes)+"%)",goalPct(weekDone,set.weeklyGoalMinutes))+
+          cons.slice().reverse().map(function(w){
+            return barRowHTML("Week of "+fmtDate(w.start),w.studyDays+" of 7 study days",Math.round(w.studyDays/7*100));
+          }).join("")+
+          '</div></article>'+
+      '</div>';
+  }
+  var calCursor=todayStr().slice(0,8)+"01";
+  var calSelected=todayStr();
+  function shiftMonth(monthStr, n){
+    var d=parseDate(monthStr); if(!d) return monthStr;
+    return dateStr(new Date(d.getFullYear(), d.getMonth()+n, 1));
+  }
+  function renderCalendar(){
+    var grid=$("calGrid"); if(!grid) return;
+    var first=parseDate(calCursor);
+    if(!first){ calCursor=todayStr().slice(0,8)+"01"; first=parseDate(calCursor); }
+    $("calTitle").textContent=first.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+    var start=mondayStr(calCursor);
+    var today=todayStr();
+    var counts={};
+    state.sessions.forEach(function(x){
+      if(!counts[x.date]) counts[x.date]={planned:0,done:0};
+      counts[x.date][x.status==="done"?"done":"planned"]++;
+    });
+    var html='<div class="cal-grid" role="grid" aria-label="Calendar for '+esc($("calTitle").textContent)+'">'+
+      ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){return '<div class="cal-dow" aria-hidden="true">'+d+'</div>';}).join("");
+    for(var i=0;i<42;i++){
+      var ds=addDaysStr(start,i), d=parseDate(ds);
+      var inMonth=d.getMonth()===first.getMonth();
+      var c=counts[ds]||{planned:0,done:0};
+      var meta=[];
+      if(c.planned) meta.push(c.planned+" planned");
+      if(c.done) meta.push(c.done+" done");
+      html+='<button type="button" class="cal-day'+(inMonth?"":" other")+(ds===today?" today":"")+(ds===calSelected?" selected":"")+
+        '" data-action="cal-day" data-date="'+ds+'" aria-pressed="'+(ds===calSelected)+'" aria-label="'+esc(fmtDateLong(ds))+
+        (meta.length?", "+esc(meta.join(", ")):", no sessions")+'">'+
+        '<span class="dnum">'+d.getDate()+'</span>'+
+        (meta.length?'<span class="cal-meta">'+esc(meta.join(" · "))+'</span>':'')+'</button>';
+      if(i>=34 && parseDate(addDaysStr(start,i+1)).getMonth()!==first.getMonth() && (i+1)%7===0) break;
+    }
+    html+='</div>';
+    grid.innerHTML=html;
+    var weekStart=mondayStr(calSelected);
+    var dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+    $("calWeek").innerHTML=dayNames.map(function(name,i){
+      var ds=addDaysStr(weekStart,i), d=parseDate(ds);
+      return '<button type="button" data-action="cal-day" data-date="'+ds+'" aria-pressed="'+(ds===calSelected)+
+        '" aria-label="'+esc(fmtDateLong(ds))+'">'+name+'<span class="wnum">'+d.getDate()+'</span></button>';
+    }).join("");
+    var daySessions=state.sessions.filter(function(x){return x.date===calSelected;}).sort(sortPlanned);
+    $("calDayTitle").textContent=(calSelected===today?"Today · ":"")+fmtDateLong(calSelected);
+    var planned=daySessions.reduce(function(a,x){return a+x.duration;},0);
+    var done=daySessions.reduce(function(a,x){return a+doneMinutes(x);},0);
+    $("calDaySummary").textContent=daySessions.length
+      ? daySessions.length+" session"+(daySessions.length===1?"":"s")+" · "+fmtMinutes(planned)+" planned · "+fmtMinutes(done)+" studied"
+      : "No sessions on this day yet.";
+    $("calDayList").innerHTML=daySessions.length
+      ? '<div class="list">'+daySessions.map(function(x){return sessionHTML(x,false);}).join("")+'</div>'
+      : emptyHTML("A clear day","Add a study session for "+fmtDate(calSelected)+".","Add a session","cal-add-session");
+  }
+  function renderRevisionPanel(){
+    var el=$("revisionPanel"); if(!el) return;
+    var rev=revisionStatsIn(state);
+    if(!state.syllabus.length){ el.innerHTML=""; return; }
+    var body;
+    if(!rev.pendingCount){
+      body='<p class="sub" style="margin:0">Nothing flagged for revision. Tap “Revise?” beside any topic below to add it here.'+
+        (rev.revisedCount?' '+rev.revisedCount+' topic'+(rev.revisedCount===1?' has':'s have')+' been revised so far.':'')+'</p>';
+    }else{
+      body=state.subjects.map(function(sub){
+        var topics=rev.pending.filter(function(t){return t.subjectId===sub.id;});
+        if(!topics.length) return "";
+        return '<p class="list-heading">'+esc(sub.name)+'</p><div class="mini-rows">'+topics.map(function(t){
+          return '<div class="mini-row"><span class="grow">'+esc(t.title)+
+            ((t.revisionCount||t.lastRevised)?'<span class="topic-meta">Revised '+t.revisionCount+' time'+(t.revisionCount===1?'':'s')+(t.lastRevised?' · last '+esc(fmtDate(t.lastRevised)):'')+'</span>':'')+
+            '</span><button type="button" class="btn small primary" data-action="mark-revised" data-id="'+t.id+'">Mark revised</button>'+
+            '<button type="button" class="btn small" data-action="toggle-revision" data-id="'+t.id+'">Remove flag</button></div>';
+        }).join("")+'</div>';
+      }).join("");
+    }
+    el.innerHTML='<article class="card" style="margin-top:20px"><h2>Revision tracker</h2>'+
+      '<p class="sub">'+rev.pendingCount+' topic'+(rev.pendingCount===1?'':'s')+' pending revision. Marking a topic revised records today\'s date and adds to its revision count.</p>'+body+'</article>';
+  }
+  function renderFocusHistory(){
+    var el=$("focusHistory"); if(!el) return;
+    var today=todayStr();
+    var todayDone=minutesBetweenIn(state,today,today);
+    var recent=state.sessions.filter(function(x){return x.status==="done";})
+      .sort(function(a,b){return a.date>b.date?-1:(a.date<b.date?1:0);}).slice(0,6);
+    el.innerHTML='<h3 style="font-size:18px;margin:0 0 4px">Focus history</h3>'+
+      '<p class="sub">Studied today: <strong>'+esc(fmtMinutes(todayDone))+'</strong> · Daily goal '+goalPct(todayDone,settings().dailyGoalMinutes)+'% complete.</p>'+
+      (recent.length
+        ? '<div class="mini-rows">'+recent.map(function(x){
+            return barRowHTML(sessionSubjectName(x),fmtMinutes(doneMinutes(x))+" · "+(x.date===today?"Today":fmtDate(x.date)),100);
+          }).join("")+'</div>'
+        : '<p class="sub" style="margin:0">No completed sessions yet — finish a focus timer and it will appear here.</p>');
+  }
+
   function renderAll(){
-    renderToday(); renderTimetable(); renderSessions(); renderSubjects(); renderSyllabus(); renderFocusSubjects();
+    renderToday(); renderDashboardExtras(); renderTimetable(); renderSessions(); renderSubjects(); renderSyllabus(); renderRevisionPanel(); renderAnalytics(); renderCalendar(); renderFocusSubjects(); renderFocusHistory(); renderGoalsForm();
     var email = session && session.user ? session.user.email : "";
     $("headerEmail").textContent=email;
     $("moreEmail").textContent=email;
@@ -2684,7 +3204,7 @@
       exportedAt:new Date().toISOString(),
       accountEmail: session && session.user ? session.user.email : "",
       subjects:state.subjects, sessions:state.sessions,
-      syllabus:state.syllabus, chat:state.chat
+      syllabus:state.syllabus, chat:state.chat, settings:state.settings
     };
     downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),
       "study-planner-backup-"+todayStr()+".json");
@@ -2735,7 +3255,8 @@
     clone.querySelectorAll(".overlay").forEach(function(el){ el.classList.remove("open"); });
     ["welcome","todayList","upcomingList","goalsCard","statsRow","weekChart","ttList","sessionList",
      "subjectSuggestions","subjectGrid","syllabusList","chatMessages","chatChips","focusSubject",
-     "headerEmail","moreEmail","syncDetail"].forEach(function(id){
+     "headerEmail","moreEmail","syncDetail","dashSubjects","dashPending","todayGoalText",
+     "revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList"].forEach(function(id){
       var el=clone.querySelector("#"+id);
       if(el) el.innerHTML="";
     });
@@ -2940,6 +3461,34 @@
         },true);
     }
     else if(action==="delete-cloud-data") deleteCloudData();
+    else if(action==="nav-focus") switchView("focus");
+    else if(action==="open-palette") openPalette();
+    else if(action==="cal-prev"){ calCursor=shiftMonth(calCursor,-1); renderCalendar(); }
+    else if(action==="cal-next"){ calCursor=shiftMonth(calCursor,1); renderCalendar(); }
+    else if(action==="cal-today"){ calSelected=todayStr(); calCursor=calSelected.slice(0,8)+"01"; renderCalendar(); }
+    else if(action==="cal-day"){
+      calSelected=el.getAttribute("data-date");
+      calCursor=calSelected.slice(0,8)+"01";
+      renderCalendar();
+    }
+    else if(action==="cal-add-session") openSessionForm(null, calSelected);
+    else if(action==="toggle-revision"){
+      var rt=null; state.syllabus.forEach(function(t){ if(t.id===id) rt=t; });
+      if(rt){ rt.revision=!rt.revision; mutate(rt.revision?"Flagged “"+rt.title+"” for revision.":"Removed revision flag from “"+rt.title+"”."); }
+    }
+    else if(action==="mark-revised"){
+      var mt=null; state.syllabus.forEach(function(t){ if(t.id===id) mt=t; });
+      if(mt){ mt.revision=false; mt.revisionCount=(mt.revisionCount||0)+1; mt.lastRevised=todayStr();
+        mutate("Revised “"+mt.title+"” — "+mt.revisionCount+" revision"+(mt.revisionCount===1?"":"s")+" recorded."); }
+    }
+    else if(action==="timer-fullscreen"){
+      var card=$("focusCard");
+      try{
+        if(document.fullscreenElement){ document.exitFullscreen(); }
+        else if(card && card.requestFullscreen){ card.requestFullscreen(); }
+        else toast("Full screen is not available in this browser — the timer still works here.");
+      }catch(err){ toast("Full screen could not start in this browser — the timer still works here."); }
+    }
     else if(action==="close-modal") closeOverlays();
   });
   $("confirmYes").addEventListener("click",function(){
@@ -2958,6 +3507,16 @@
     else if(form.id==="sessionForm") handleSessionSubmit(e);
     else if(form.id==="doneForm") handleDoneSubmit(e);
     else if(form.id==="changePasswordForm") handleChangePassword(e);
+    else if(form.id==="goalsForm"){
+      e.preventDefault();
+      var dg=Math.round(Number($("dailyGoalInput").value));
+      var wg=Math.round(Number($("weeklyGoalInput").value));
+      if(!(dg>=5&&dg<=1440)){ showError("goalsError","Daily goal must be between 5 and 1440 minutes."); return; }
+      if(!(wg>=5&&wg<=10080)){ showError("goalsError","Weekly goal must be between 5 and 10080 minutes."); return; }
+      showError("goalsError","");
+      state.settings={dailyGoalMinutes:dg,weeklyGoalMinutes:wg};
+      mutate("Goals saved — "+fmtMinutes(dg)+" a day, "+fmtMinutes(wg)+" a week.");
+    }
     else if(form.id==="loginForm"){ e.preventDefault(); handleLogin(form); }
     else if(form.id==="signupForm"){ e.preventDefault(); handleSignup(form); }
     else if(form.id==="forgotForm"){ e.preventDefault(); handleForgot(form); }
@@ -2979,7 +3538,7 @@
         return t.subjectId===subjectId && t.title.toLowerCase()===title.toLowerCase();
       });
       if(dupe){ toast("That topic is already on this syllabus."); return; }
-      state.syllabus.push({id:uid(),subjectId:subjectId,title:title.slice(0,140),done:false});
+      state.syllabus.push({id:uid(),subjectId:subjectId,title:title.slice(0,140),done:false,revision:false,revisionCount:0,lastRevised:null});
       mutate("Topic added.");
       var next=$("topic-input-"+subjectId);
       if(next) next.focus();
@@ -3011,6 +3570,98 @@
   });
   window.addEventListener("offline",function(){
     if(unlocked) setSyncState("offline");
+  });
+
+
+  /* ---------- Command palette (Ctrl/Cmd+K) ---------- */
+  var paletteItems=[], paletteActive=0;
+  function paletteCommands(){
+    var cmds=[
+      {label:"Go to Today (dashboard)",hint:"Page",run:function(){switchView("today");}},
+      {label:"Go to Timetable",hint:"Page",run:function(){switchView("timetable");}},
+      {label:"Go to Subjects",hint:"Page",run:function(){switchView("subjects");}},
+      {label:"Go to Syllabus & revision",hint:"Page",run:function(){switchView("syllabus");}},
+      {label:"Go to Focus timer",hint:"Page",run:function(){switchView("focus");}},
+      {label:"Go to Analytics",hint:"Page",run:function(){switchView("analytics");}},
+      {label:"Go to Calendar",hint:"Page",run:function(){switchView("calendar");}},
+      {label:"Go to Study assistant chat",hint:"Page",run:function(){switchView("chat");}},
+      {label:"Go to More (goals, account, backup)",hint:"Page",run:function(){switchView("more");}},
+      {label:"Start focus timer",hint:"Action",run:function(){switchView("focus"); if(!timer.running) toggleTimer();}},
+      {label:"Add a study session",hint:"Action",run:function(){openSessionForm(null);}},
+      {label:"Add a subject",hint:"Action",run:function(){openSubjectForm(null);}},
+      {label:"Add a syllabus topic",hint:"Action",run:function(){
+        switchView("syllabus");
+        var first=state.subjects[0];
+        if(first){ var inp=$("topic-input-"+first.id); if(inp) setTimeout(function(){inp.focus();},80); }
+        else toast("Add a subject first, then its syllabus topics.");
+      }},
+      {label:"Sync now",hint:"Action",run:function(){syncNow(); toast(isOnline()?"Syncing…":"You are offline. Changes will sync when you reconnect.");}}
+    ];
+    state.subjects.forEach(function(sub){
+      cmds.push({label:"Subject: "+sub.name,hint:"Jump",run:function(){
+        switchView("syllabus");
+        var target=$("syllabus-"+sub.id);
+        if(target) setTimeout(function(){target.scrollIntoView({behavior:"smooth",block:"start"});},60);
+      }});
+    });
+    return cmds;
+  }
+  function fuzzyMatch(query, text){
+    query=query.toLowerCase().trim(); text=text.toLowerCase();
+    if(!query) return true;
+    if(text.indexOf(query)>=0) return true;
+    var i=0;
+    for(var j=0;j<text.length&&i<query.length;j++) if(text[j]===query[i]) i++;
+    return i===query.length;
+  }
+  function renderPalette(){
+    var q=$("paletteInput").value;
+    paletteItems=paletteCommands().filter(function(c){return fuzzyMatch(q,c.label);});
+    if(paletteActive>=paletteItems.length) paletteActive=Math.max(0,paletteItems.length-1);
+    var list=$("paletteList");
+    if(!paletteItems.length){
+      list.innerHTML='<li class="palette-empty">No commands match “'+esc(q)+'”.</li>';
+      $("paletteInput").setAttribute("aria-activedescendant","");
+      return;
+    }
+    list.innerHTML=paletteItems.map(function(c,i){
+      return '<li role="option" id="palette-opt-'+i+'" aria-selected="'+(i===paletteActive)+'">'+
+        '<button type="button" class="palette-item'+(i===paletteActive?" active":"")+'" data-palette-index="'+i+'">'+
+        esc(c.label)+'<span class="hint">'+esc(c.hint)+'</span></button></li>';
+    }).join("");
+    $("paletteInput").setAttribute("aria-activedescendant","palette-opt-"+paletteActive);
+    var activeEl=list.querySelector(".palette-item.active");
+    if(activeEl&&activeEl.scrollIntoView) activeEl.scrollIntoView({block:"nearest"});
+  }
+  function openPalette(){
+    if(!unlocked) return;
+    paletteActive=0;
+    $("paletteInput").value="";
+    openOverlay("paletteOverlay");
+    renderPalette();
+    setTimeout(function(){ $("paletteInput").focus(); },60);
+  }
+  function runPaletteItem(i){
+    var cmd=paletteItems[i];
+    if(!cmd) return;
+    closeOverlays();
+    cmd.run();
+  }
+  $("paletteInput").addEventListener("input",function(){ paletteActive=0; renderPalette(); });
+  $("paletteInput").addEventListener("keydown",function(e){
+    if(e.key==="ArrowDown"){ e.preventDefault(); paletteActive=Math.min(paletteItems.length-1,paletteActive+1); renderPalette(); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); paletteActive=Math.max(0,paletteActive-1); renderPalette(); }
+    else if(e.key==="Enter"){ e.preventDefault(); runPaletteItem(paletteActive); }
+  });
+  $("paletteList").addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-palette-index]"):null;
+    if(btn) runPaletteItem(Number(btn.getAttribute("data-palette-index")));
+  });
+  document.addEventListener("keydown",function(e){
+    if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){
+      e.preventDefault();
+      if($("paletteOverlay").classList.contains("open")) closeOverlays(); else openPalette();
+    }
   });
 
   /* ---------- Init ---------- */
@@ -3091,7 +3742,17 @@
     calcStreakIn: calcStreakIn,
     parseChatCommand: parseChatCommand,
     parseAddSession: parseAddSession,
-    botReplyFor: botReplyFor
+    botReplyFor: botReplyFor,
+    cleanSettings: cleanSettings,
+    bestStreakIn: bestStreakIn,
+    minutesBetweenIn: minutesBetweenIn,
+    dailySeriesIn: dailySeriesIn,
+    weeklySeriesIn: weeklySeriesIn,
+    monthlySeriesIn: monthlySeriesIn,
+    subjectMinutesIn: subjectMinutesIn,
+    goalPct: goalPct,
+    revisionStatsIn: revisionStatsIn,
+    consistencyIn: consistencyIn
   };
 })();
 </script>
