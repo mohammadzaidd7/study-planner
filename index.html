@@ -324,6 +324,149 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+  /* ============================================================
+     Responsive layer — fluid from small phones to desktop.
+     CSS-only overrides; no markup, IDs or JS changed.
+     ============================================================ */
+  :root{
+    --page-pad:clamp(16px,4vw,48px);
+    --section-gap:clamp(16px,2.5vw,28px);
+  }
+  html,body{max-width:100%;overflow-x:clip}
+  img,svg,video,canvas{max-width:100%}
+  h1,h2,h3,p,li,td,th,.session .meta,.tt-meta,.subject-card .meta{overflow-wrap:anywhere}
+  .topbar>*,.section-head>*,.account-chip>*,.syllabus-head>*,.day-controls>*,.chat-form>*,.topic-form>*{min-width:0}
+
+  /* Fluid page container: full-bleed on phones, widening on
+     tablet/desktop instead of a stranded phone column. */
+  .app{
+    width:100%;max-width:1240px;margin-inline:auto;
+    padding-top:clamp(20px,4vw,48px);
+    padding-left:max(var(--page-pad),env(safe-area-inset-left,0px));
+    padding-right:max(var(--page-pad),env(safe-area-inset-right,0px));
+    padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));
+  }
+  @media(min-width:760px){.app{padding-bottom:clamp(48px,6vw,80px)}}
+  @media(min-width:1280px){.app{max-width:1280px}}
+
+  /* Fluid editorial type */
+  .topbar h1{font-size:clamp(27px,4.5vw,38px)}
+  .section-head h2{font-size:clamp(28px,4.5vw,42px)}
+  .welcome h2{font-size:clamp(25px,4vw,36px)}
+  .auth-card h1{font-size:clamp(34px,8vw,52px)}
+  .progress-big{font-size:clamp(44px,9vw,72px)}
+  .card{padding:clamp(20px,3vw,30px) clamp(16px,3vw,28px)}
+  .grid-2,.subject-grid,.device-grid{gap:var(--section-gap)}
+
+  /* Grids use extra width as it appears */
+  @media(min-width:700px){
+    .grid-2{grid-template-columns:1fr 1fr}
+    .grid-2.wide-left{grid-template-columns:1.35fr 1fr}
+    .device-grid{grid-template-columns:1fr 1fr}
+  }
+  .subject-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+  .stats-row{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+  @media(min-width:560px){.form-grid.two{grid-template-columns:1fr 1fr}}
+
+  /* Nav: bottom bar on phones (safe-area aware), ruled index
+     that scrolls horizontally rather than squeezing on tablet. */
+  .main-nav{
+    padding-left:max(4px,env(safe-area-inset-left,0px));
+    padding-right:max(4px,env(safe-area-inset-right,0px));
+  }
+  @media(min-width:760px){
+    .main-nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .main-nav::-webkit-scrollbar{display:none}
+    .main-nav button{flex:1 0 auto}
+  }
+  @media(max-width:430px){
+    .main-nav button{font-size:9.5px;letter-spacing:.03em;min-height:58px;padding:7px 0}
+    .main-nav button svg{width:19px;height:19px}
+    .brand-mark{width:38px;height:38px;flex-basis:38px}
+    .topbar{gap:12px;margin-bottom:22px;padding-bottom:18px}
+    .account-chip{gap:8px}
+    .account-chip .btn.small{padding:8px 11px}
+    .week-chart{gap:5px;height:150px}
+    .week-track{height:88px}
+    .stat{padding:16px 14px}
+    .stat .num{font-size:28px}
+    .tt-time{flex-basis:68px;font-size:15px;padding-left:9px}
+    .tt-block{gap:11px}
+    .topic{gap:10px}
+    .topic .btn.small{padding:6px 10px}
+    .msg{max-width:92%}
+    .timer-controls .btn{flex:1;min-width:118px}
+    .sheet-actions .btn{min-width:0}
+    .day-controls input[type="date"]{min-width:0}
+    .topic-form input{min-width:0}
+  }
+  @media(max-width:360px){
+    .account-chip .pill{display:none}
+    .hero-actions .btn,.backup-actions .btn{flex:1}
+    .chip{padding:8px 12px}
+  }
+
+  /* Tables scroll inside themselves, never the page */
+  @media(max-width:640px){
+    table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    th,td{white-space:nowrap}
+  }
+
+  /* Touch: 44px targets, 16px inputs (no iOS auto-zoom) */
+  @media(pointer:coarse){
+    button,a.btn,.link-btn{min-height:44px}
+    .topic{padding-top:10px;padding-bottom:10px}
+    .topic input[type="checkbox"]{width:26px;height:26px;flex-basis:26px}
+  }
+  input,select,textarea{font-size:16px;max-width:100%}
+
+  /* Auth, chat, timer, sheets scale with the viewport */
+  .auth-screen{
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-top:max(20px,env(safe-area-inset-top,0px));
+  }
+  .auth-card{max-width:min(520px,100%);padding:clamp(28px,6vw,44px) clamp(20px,5vw,36px)}
+  .chat-card{width:min(820px,100%)}
+  .chat-messages{min-height:min(300px,44dvh);max-height:58dvh}
+  .focus-card{width:min(620px,100%)}
+  .timer-wrap{width:min(300px,78vw,58dvh)}
+  .timer-time .t{font-size:clamp(46px,14vw,68px)}
+  .sheet{width:100%;max-height:94dvh;overscroll-behavior:contain}
+  @media(min-width:620px){.sheet{width:min(600px,calc(100vw - 40px));max-height:90dvh}}
+  .toast{width:max-content;max-width:min(92vw,480px)}
+
+  /* Landscape phones / short screens: compact vertical rhythm,
+     bottom nav returns so the sticky index doesn't eat height. */
+  @media(orientation:landscape) and (max-height:560px){
+    .app{padding-top:16px;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+    .topbar{margin-bottom:16px;padding-bottom:14px}
+    .topbar h1{font-size:26px}
+    .brand-mark{width:36px;height:36px;flex-basis:36px}
+    .main-nav{
+      position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;
+      border:0;border-top:1px solid var(--line);background:#FFFFFF;margin:0;
+      padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));
+    }
+    .main-nav button{flex:1;flex-direction:column;gap:2px;min-height:54px;font-size:9.5px;justify-content:center;padding:6px 1px;box-shadow:inset 0 2px 0 transparent}
+    .main-nav button[aria-selected="true"]{box-shadow:inset 0 2px 0 #111111}
+    .section-head{margin:4px 0 16px;padding-bottom:12px}
+    .section-head h2{font-size:27px}
+    .welcome{margin-bottom:16px;padding-bottom:14px}
+    .welcome h2{font-size:24px}
+    .progress-big{font-size:42px;margin-top:10px}
+    .week-chart{height:128px}
+    .week-track{height:72px}
+    .card{padding:18px}
+    .auth-screen{align-items:flex-start;padding-top:16px}
+    .auth-card{padding:24px}
+    .auth-card h1{font-size:32px}
+    .chat-messages{min-height:180px;max-height:44dvh}
+    .timer-wrap{width:min(220px,52dvh);margin-top:14px}
+    .sheet{max-height:96dvh;padding-top:20px}
+    .toast{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  }
 </style>
 </head>
 <body>
