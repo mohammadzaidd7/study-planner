@@ -961,7 +961,7 @@
   /* ============================================================
      Permanent 5-tab mobile navigation + More sheet.
      Mobile: Today / Schedule / Subjects / Focus / More only.
-     Syllabus, Chat, Analytics, Calendar live in the More sheet
+     Syllabus, Chat, Insights, Calendar live in the More sheet
      on mobile and in the bar/sidebar from 760px up.
      ============================================================ */
   .nav-label{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
@@ -1344,6 +1344,13 @@
     .tw-date-head{font-size:12.8px}
     .tw-favorites{padding:16px 16px 76px}
   }
+  .segmented{display:flex;gap:4px;background:var(--card-2,#eee);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 18px;max-width:320px}
+  .segmented-btn{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-weight:650;cursor:pointer;padding:8px 18px}
+  .segmented-btn.active{background:var(--ink);color:var(--card)}
+  .exam-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin:0 0 16px}
+  .exam-row p{margin:0;color:var(--muted);font-size:14.5px}
+  .exam-row strong{font-size:15.5px}
+  .exam-row .spacer{flex:1}
 </style>
 </head>
 <body>
@@ -1418,7 +1425,7 @@
     <span class="nav-side-label" aria-hidden="true">Insights</span>
     <button type="button" role="tab" class="nav-extra" data-action="nav" data-view="analytics" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-      <span class="nav-label">Analytics</span>
+      <span class="nav-label">Insights</span>
     </button>
     <button type="button" role="tab" class="nav-extra" data-action="nav" data-view="calendar" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -1470,42 +1477,6 @@
         <button type="button" class="fav-add" data-action="open-favorites" aria-label="Add or manage favorite shortcuts">+</button>
       </article>
 
-      <article class="card home-card" id="homeScheduleCard">
-        <div class="card-head-row"><div><h2>Today&rsquo;s schedule</h2>
-        <p class="sub">Upcoming and completed sessions for today.</p></div>
-        <button type="button" class="btn small" data-action="nav" data-view="timetable">Full schedule</button></div>
-        <div id="todayList"></div>
-        <div id="upcomingWrap"><p class="list-heading">Coming up</p><div id="upcomingList"></div></div>
-        <div id="dashPending"></div>
-      </article>
-
-      <article class="card home-card" id="quickActionsCard">
-        <h2>Quick actions</h2>
-        <div class="quick-actions" style="margin-top:16px">
-          <button type="button" class="quick-action" data-action="nav" data-view="focus"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>Start Focus Timer</button>
-          <button type="button" class="quick-action" data-action="add-session"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Plan a Session</button>
-          <button type="button" class="quick-action" data-action="nav" data-view="subjects"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>View Subjects</button>
-          <button type="button" class="quick-action" data-action="nav" data-view="syllabus"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span>Continue Syllabus</button>
-        </div>
-      </article>
-
-      <article class="card home-card" id="homeSubjectsCard">
-        <div class="card-head-row"><div><h2>Subject progress</h2>
-        <p class="sub">Syllabus completion for your actual subjects.</p></div>
-        <button type="button" class="btn small" data-action="nav" data-view="subjects">Manage subjects</button></div>
-        <div id="dashSubjects"></div>
-      </article>
-
-      <article class="card home-card" id="weekCard">
-        <h2>Weekly study activity</h2>
-        <p class="sub" id="weekSub"></p>
-        <div class="week-chart" id="weekChart" role="img" aria-label="Study minutes completed each day this week, Monday to Sunday"></div>
-        <div id="weekSummary"></div>
-        <div class="stats-row" id="statsRow"></div>
-      </article>
-
-      <div id="examCountdown"></div>
-      <div id="goalsCard" hidden></div>
 
       <footer class="founder-signature" aria-label="Founder">
         <p>Founded by <strong>Mohammad Zaid</strong></p>
@@ -1514,6 +1485,10 @@
 
     <!-- TIMETABLE -->
     <section class="view" id="view-timetable" aria-label="Schedule">
+      <div class="segmented" role="group" aria-label="Schedule view">
+        <button type="button" class="segmented-btn active" data-action="nav" data-view="timetable" aria-pressed="true">Day</button>
+        <button type="button" class="segmented-btn" data-action="nav" data-view="calendar" aria-pressed="false">Month</button>
+      </div>
       <div class="section-head">
         <div>
           <h2>Schedule</h2>
@@ -1531,6 +1506,7 @@
         <button type="button" class="btn" data-action="tt-next" aria-label="Next day">Next &rarr;</button>
         <button type="button" class="btn" data-action="tt-today">Today</button>
       </div>
+      <div id="examCountdown"></div>
       <article class="card">
         <h2 id="ttTitle">Today</h2>
         <p class="sub" id="ttSummary"></p>
@@ -1699,7 +1675,7 @@
 
       <article class="card" id="moreSettings" style="margin-top:16px">
         <h2>Appearance &amp; study preferences</h2>
-        <p class="sub">Set daily and weekly study targets. Progress is measured from your completed sessions and shown on the dashboard and in Analytics. A study day for your streak is any day with at least one completed session.</p>
+        <p class="sub">Set daily and weekly study targets. Progress is measured from your completed sessions and shown on Today and in Insights. A study day for your streak is any day with at least one completed session.</p>
         <div class="field">
           <label id="appearanceLabel">Appearance</label>
           <div class="chip-row" role="group" aria-labelledby="appearanceLabel">
@@ -1779,7 +1755,7 @@
 
       <div class="note-box">
         <p><strong>Sync needs the internet.</strong> When you are online, changes sync to your cloud account automatically. Offline, changes save on this device and sync when you reconnect — look for the Synced / Saving / Offline label at the top.</p>
-        <p><strong>One device at a time is safest.</strong> If you edit on two devices at once, the most recent save wins and can overwrite the other device&rsquo;s changes. Let one device finish syncing before editing on another.</p>
+        <p><strong>Editing on two devices?</strong> If both devices change entries before syncing, Studify merges them by item when they reconnect, so additions from both sides are kept. If the same item was edited in two places, the version on the device that syncs last is kept for that item.</p>
         <p><strong>New device or deleted app?</strong> Just open the app file there and log in with your email and password — your entries come back from your account. Forgotten your password? Use &ldquo;Forgot password&rdquo; on the login screen to get a recovery email.</p>
       </div>
 
@@ -1884,10 +1860,10 @@
     </section>
 
     <!-- ANALYTICS -->
-    <section class="view" id="view-analytics" aria-label="Analytics">
+    <section class="view" id="view-analytics" aria-label="Insights">
       <div class="section-head">
         <div>
-          <h2>Analytics</h2>
+          <h2>Insights</h2>
           <p>Your real study history — every chart is computed from completed sessions.</p>
         </div>
       </div>
@@ -1895,10 +1871,14 @@
     </section>
 
     <!-- CALENDAR -->
-    <section class="view" id="view-calendar" aria-label="Calendar">
+    <section class="view" id="view-calendar" aria-label="Schedule calendar">
+      <div class="segmented" role="group" aria-label="Schedule view">
+        <button type="button" class="segmented-btn" data-action="nav" data-view="timetable" aria-pressed="false">Day</button>
+        <button type="button" class="segmented-btn active" data-action="nav" data-view="calendar" aria-pressed="true">Month</button>
+      </div>
       <div class="section-head">
         <div>
-          <h2>Calendar</h2>
+          <h2>Schedule calendar</h2>
           <p>Planned and completed sessions by day. Tap a day to see or add sessions.</p>
         </div>
         <div class="spacer"></div>
@@ -2104,11 +2084,11 @@
     <div class="more-grid" role="list" aria-label="More sections">
       <button type="button" class="more-item" data-action="more-nav" data-view="syllabus" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><span class="more-text"><span class="more-label">Syllabus</span><span class="more-sub">Checklist & revision</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="chat" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="more-text"><span class="more-label">Chat</span><span class="more-sub">Study assistant</span></span></button>
-      <button type="button" class="more-item" data-action="more-nav" data-view="analytics" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="more-text"><span class="more-label">Analytics</span><span class="more-sub">Trends & goals</span></span></button>
-      <button type="button" class="more-item" data-action="more-nav" data-view="calendar" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="more-text"><span class="more-label">Calendar</span><span class="more-sub">Month & day view</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="analytics" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="more-text"><span class="more-label">Insights</span><span class="more-sub">Trends & goals</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="calendar" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="more-text"><span class="more-label">Schedule calendar</span><span class="more-sub">Month view of your schedule</span></span></button>
       <p class="more-group">Account & data</p>
       <button type="button" class="more-item" data-action="more-nav" data-view="profile" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">My Profile</span><span class="more-sub">Name, photo &amp; academic details</span></span></button>
-      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreAccount" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">Account</span><span class="more-sub">Sync & password</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreAccount" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">Account & security</span><span class="more-sub">Email, sync & password</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreSettings" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="more-text"><span class="more-label">Settings & goals</span><span class="more-sub">Daily & weekly targets</span></span></button>
       <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreBackup" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span><span class="more-text"><span class="more-label">Backup & restore</span><span class="more-sub">Export & import</span></span></button>
     </div>
@@ -2686,6 +2666,78 @@
     return out;
   }
 
+
+  /* ---------- Conflict merge & backup preview (pure) ---------- */
+  function entityStamp(e){
+    if(!e||typeof e!=="object") return 0;
+    return Math.max(cleanTimestamp(e.updatedAt), cleanTimestamp(e.createdAt));
+  }
+  function mergeEntities(localList, remoteList){
+    var remoteById={}, out=[], seen={};
+    (Array.isArray(remoteList)?remoteList:[]).forEach(function(e){
+      if(e&&typeof e.id==="string") remoteById[e.id]=e;
+    });
+    (Array.isArray(localList)?localList:[]).forEach(function(e){
+      if(!e||typeof e.id!=="string"||seen[e.id]) return;
+      seen[e.id]=true;
+      var r=remoteById[e.id];
+      /* Per-id conflict: newer timestamp wins; ties keep local. */
+      out.push(r && entityStamp(r)>entityStamp(e) ? r : e);
+    });
+    (Array.isArray(remoteList)?remoteList:[]).forEach(function(e){
+      if(!e||typeof e.id!=="string"||seen[e.id]) return;
+      seen[e.id]=true; out.push(e);
+    });
+    return out;
+  }
+  function mergeData(localRaw, remoteRaw, preferRemoteMeta){
+    var local=(localRaw&&typeof localRaw==="object")?localRaw:{};
+    var remote=(remoteRaw&&typeof remoteRaw==="object")?remoteRaw:{};
+    var localChat=Array.isArray(local.chat)?local.chat:[];
+    var remoteChat=Array.isArray(remote.chat)?remote.chat:[];
+    var merged={
+      version:2,
+      subjects:mergeEntities(local.subjects,remote.subjects),
+      sessions:mergeEntities(local.sessions,remote.sessions),
+      syllabus:mergeEntities(local.syllabus,remote.syllabus),
+      notes:mergeEntities(local.notes,remote.notes),
+      tasks:mergeEntities(local.tasks,remote.tasks),
+      chat:remoteChat.length>localChat.length?remoteChat:localChat,
+      favorites:preferRemoteMeta?remote.favorites:local.favorites,
+      settings:preferRemoteMeta?remote.settings:local.settings,
+      profile:preferRemoteMeta?remote.profile:local.profile
+    };
+    return cleanData(merged);
+  }
+  function backupCounts(d){
+    d=cleanData(d);
+    return { subjects:d.subjects.length, sessions:d.sessions.length,
+      syllabus:d.syllabus.length, notes:d.notes.length, tasks:d.tasks.length };
+  }
+  function backupPreview(parsed, current){
+    if(!parsed||typeof parsed!=="object"||parsed.app!=="study-planner"||
+       !(parsed.version===2||parsed.version===1)||
+       !Array.isArray(parsed.subjects)||!Array.isArray(parsed.sessions)){
+      return { ok:false, error:"That file does not look like a Studify backup." };
+    }
+    var incoming=cleanData(parsed);
+    var pr=cleanProfile(parsed.profile);
+    return { ok:true, incoming:incoming,
+      counts:backupCounts(incoming), currentCounts:backupCounts(current),
+      profileName:pr.displayName||pr.fullName||"",
+      exportedAt:typeof parsed.exportedAt==="string"?parsed.exportedAt:"",
+      accountEmail:typeof parsed.accountEmail==="string"?parsed.accountEmail:"" };
+  }
+  /* Double-submit guard: identical creation within 1.5s is ignored. */
+  var lastCreateAt={};
+  function createGuard(key, signature, now){
+    now=typeof now==="number"?now:Date.now();
+    var prev=lastCreateAt[key];
+    if(prev && prev.signature===signature && now-prev.at<1500) return false;
+    lastCreateAt[key]={signature:signature, at:now};
+    return true;
+  }
+
   /* ---------- Supabase REST layer (fetch only, no SDK) ---------- */
   function apiRequest(cfg, path, options, accessToken, fetchImpl){
     options = options || {};
@@ -2978,6 +3030,25 @@
     });
   }
   var syncSucceeded=false;
+  function pushCurrentState(token, updatedAt){
+    var pushedState = state;
+    return cloudPush(CONFIG, token, session.user.id, pushedState, updatedAt).then(function(result){
+      var savedAt = Array.isArray(result) && result.length && result[0].updated_at
+        ? result[0].updated_at : updatedAt;
+      cacheMeta.cloudUpdatedAt = savedAt;
+      syncSucceeded=true;
+      if(cacheMeta.localUpdatedAt === updatedAt){
+        cacheMeta.dirty = false;
+        cacheMeta.localUpdatedAt = savedAt;
+        writeCache();
+        setSyncState("synced");
+      }else{
+        writeCache();
+        setSyncState("saving");
+        schedulePush();
+      }
+    });
+  }
   function syncNow(){
     if(!unlocked || !session || !isConfigured()) return Promise.resolve();
     if(!isOnline()){ setSyncState("offline"); return Promise.resolve(); }
@@ -2987,6 +3058,21 @@
     return ensureFreshToken().then(function(token){
       return cloudPull(CONFIG, token).then(function(rows){
         var row = Array.isArray(rows) && rows.length ? rows[0] : null;
+        var cloudTime = row ? (Date.parse(row.updated_at||"")||0) : 0;
+        var baseTime = Date.parse(cacheMeta.cloudUpdatedAt||"")||0;
+        var localTime = Date.parse(cacheMeta.localUpdatedAt||"")||0;
+        /* Conflict: we have unsynced edits AND another device saved since
+           our last synced base. Merge by entity id instead of discarding
+           either side (previously last-write-wins lost local edits). */
+        if(row && cacheMeta.dirty && cloudTime>baseTime &&
+           JSON.stringify(cleanData(row.data))!==JSON.stringify(state)){
+          state = mergeData(state, row.data, cloudTime>localTime);
+          cacheMeta.localUpdatedAt = new Date().toISOString();
+          writeCache();
+          renderAll(); renderChat();
+          toast("Changes from another device were merged with yours.");
+          return pushCurrentState(token, cacheMeta.localUpdatedAt);
+        }
         var decision = decideSync(cacheMeta, row);
         if(decision === "pull"){
           state = cleanData(row.data);
@@ -2999,25 +3085,7 @@
           return null;
         }
         if(decision === "push"){
-          var updatedAt = cacheMeta.localUpdatedAt || new Date().toISOString();
-          var pushedState = state;
-          return cloudPush(CONFIG, token, session.user.id, pushedState, updatedAt).then(function(result){
-            var savedAt = Array.isArray(result) && result.length && result[0].updated_at
-              ? result[0].updated_at : updatedAt;
-            cacheMeta.cloudUpdatedAt = savedAt;
-            syncSucceeded=true;
-            if(cacheMeta.localUpdatedAt === updatedAt){
-              cacheMeta.dirty = false;
-              cacheMeta.localUpdatedAt = savedAt;
-              writeCache();
-              setSyncState("synced");
-            }else{
-              /* Edited while pushing: keep dirty and push again. */
-              writeCache();
-              setSyncState("saving");
-              schedulePush();
-            }
-          });
+          return pushCurrentState(token, cacheMeta.localUpdatedAt || new Date().toISOString());
         }
         cacheMeta.cloudUpdatedAt = row ? (row.updated_at || cacheMeta.cloudUpdatedAt) : cacheMeta.cloudUpdatedAt;
         writeCache();
@@ -3536,87 +3604,22 @@
 
   function renderToday(){
     var today=todayStr();
-    $("headerDate").textContent=fmtDateLong(today);
-    var todays=state.sessions.filter(function(s){return s.date===today;});
+    var hd=$("headerDate"); if(hd) hd.textContent=fmtDateLong(today);
     renderTodayWidgets(today);
-
-    var week=weekDoneByDayIn(state, today);
-    var weekTotal=week.reduce(function(a,d){return a+d.minutes;},0);
-    var mon=week[0].date, sun=week[6].date;
-    $("weekSub").textContent=fmtDate(mon)+" – "+fmtDate(sun)+" · "+fmtMinutes(weekTotal)+" studied";
-    var max=Math.max.apply(null,week.map(function(d){return d.minutes;}).concat([30]));
-    var dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-    $("weekChart").innerHTML=week.map(function(d,i){
-      var h=d.minutes>0?Math.max(6,Math.round(d.minutes/max*100)):0;
-      return '<div class="week-col'+(d.date===today?" today":"")+'">'+
-        '<span class="week-val">'+(d.minutes?d.minutes+"m":"")+'</span>'+
-        '<div class="week-track"><div class="week-fill" style="height:'+h+'%"></div></div>'+
-        '<span class="week-day">'+dayNames[i]+'</span></div>';
-    }).join("");
-
-    var streak=calcStreak();
-    var overdueCount=state.sessions.filter(isOverdue).length;
-    var syl=syllabusStatsIn(state);
-    $("statsRow").innerHTML=
-      '<div class="stat"><div class="num">'+ICON_FLAME+streak+'</div><div class="lbl">Day streak (best '+bestStreakIn(state)+')</div></div>'+
-      '<div class="stat"><div class="num">'+esc(fmtMinutes(weekTotal))+'</div><div class="lbl">Studied this week</div></div>'+
-      '<div class="stat"><div class="num">'+syl.pct+'%</div><div class="lbl">Syllabus complete ('+syl.done+'/'+syl.total+')</div></div>'+
-      '<div class="stat"><div class="num">'+overdueCount+'</div><div class="lbl">Overdue session'+(overdueCount===1?"":"s")+'</div></div>';
-
     var welcome=$("welcome");
-    var greetName=greetingNameIn(state);
-    var greeting='<section class="greeting" aria-label="Greeting">'+
-      '<h2>'+esc(greetingText(new Date().getHours(),greetName))+'</h2></section>';
-    if(state.subjects.length===0 && state.sessions.length===0){
-      welcome.innerHTML=greeting+'<article class="card welcome"><h2>Welcome to Studify</h2>'+
-        '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your schedule, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in More → Chat.</p>'+
-        suggestionChipsHTML()+
-        '<div class="hero-actions"><button type="button" class="btn primary" data-action="add-subject">Add your first subject</button>'+
-        '<button type="button" class="btn" data-action="nav" data-view="chat">Ask the assistant</button></div></article>';
-    } else {
-      welcome.innerHTML=greeting;
-    }
-
-    var isEmptyPlanner=state.subjects.length===0&&state.sessions.length===0;
-    ["homeSubjectsCard","weekCard"].forEach(function(id){
-      var el=$(id); if(el) el.hidden=isEmptyPlanner;
-    });
-    var overdue=state.sessions.filter(isOverdue).sort(sortPlanned);
-    var todaySorted=todays.slice().sort(sortPlanned);
-    var html="";
-    if(overdue.length){
-      html+='<p class="list-heading overdue-h">Overdue</p><div class="list">'+
-        overdue.map(function(s){return sessionHTML(s,true);}).join("")+'</div>';
-    }
-    if(todaySorted.length){
-      html+='<p class="list-heading">Today</p><div class="list">'+
-        todaySorted.map(function(s){return sessionHTML(s,false);}).join("")+'</div>';
-    }
-    if(!html){
-      html=emptyHTML("Nothing planned for today yet.","Plan a session for today, or start the focus timer and it will be logged here when you finish.","+ Plan a session","add-session");
-    }
-    $("todayList").innerHTML=html;
-
-    var upcoming=state.sessions.filter(function(s){return s.status==="planned"&&s.date>today;}).sort(sortPlanned).slice(0,8);
-    var upWrap=$("upcomingWrap"); if(upWrap) upWrap.hidden=!upcoming.length;
-    $("upcomingList").innerHTML=upcoming.length
-      ? '<div class="list">'+upcoming.map(function(s){return sessionHTML(s,true);}).join("")+'</div>' : "";
-
-    var goalSubjects=[];
-    if(goalSubjects.length){
-      $("goalsCard").innerHTML='<article class="card"><h2>Weekly goals</h2><p class="sub">Progress from Monday to Sunday this week.</p>'+
-        goalSubjects.map(function(sub){
-          var mins=0;
-          state.sessions.forEach(function(s){
-            if(s.subjectId===sub.id && s.date>=mon && s.date<=sun) mins+=doneMinutes(s);
-          });
-          var p=Math.min(100,Math.round(mins/sub.weeklyGoal*100));
-          return '<div style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">'+
-            '<strong>'+esc(sub.name)+'</strong><span style="color:var(--muted);font-size:14px">'+esc(fmtMinutes(mins))+' of '+esc(fmtMinutes(sub.weeklyGoal))+' ('+p+'%)</span></div>'+
-            '<div class="goal-bar"><div style="width:'+p+'%;background:'+sub.colour+'"></div></div></div>';
-        }).join("")+'</article>';
-    } else {
-      $("goalsCard").innerHTML="";
+    if(welcome){
+      var greetName=greetingNameIn(state);
+      var greeting='<section class="greeting" aria-label="Greeting">'+
+        '<h2>'+esc(greetingText(new Date().getHours(),greetName))+'</h2></section>';
+      if(state.subjects.length===0 && state.sessions.length===0){
+        welcome.innerHTML=greeting+'<article class="card welcome"><h2>Welcome to Studify</h2>'+
+          '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your schedule, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in More \u2192 Chat.</p>'+
+          suggestionChipsHTML()+
+          '<div class="hero-actions"><button type="button" class="btn primary" data-action="add-subject">Add your first subject</button>'+
+          '<button type="button" class="btn" data-action="nav" data-view="chat">Ask the assistant</button></div></article>';
+      } else {
+        welcome.innerHTML=greeting;
+      }
     }
   }
 
@@ -3821,27 +3824,12 @@
   var VIEW_HASH={today:"today",timetable:"schedule",subjects:"subjects",focus:"focus",
     syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more",profile:"profile"};
   var HASH_VIEW={today:"today",schedule:"timetable",timetable:"timetable",subjects:"subjects",
-    focus:"focus",syllabus:"syllabus",chat:"chat",analytics:"analytics",calendar:"calendar",more:"more",profile:"profile"};
+    focus:"focus",syllabus:"syllabus",chat:"chat",analytics:"analytics",insights:"analytics",calendar:"calendar",more:"more",profile:"profile"};
   function viewFromHash(hash){
     var key=String(hash||"").replace(/^#/,"").split(/[?&]/)[0].toLowerCase();
     return HASH_VIEW[key]||null;
   }
   function hashForView(view){ return "#"+(VIEW_HASH[view]||"today"); }
-  function dottedRingDots(pct,count,radius,cls){
-    var filled=Math.round(Math.max(0,Math.min(100,pct))/100*count), out="";
-    for(var i=0;i<count;i++){
-      var a=(i/count)*Math.PI*2-Math.PI/2;
-      out+='<circle class="ring-dot '+cls+(i<filled?" on":"")+'" cx="'+(60+radius*Math.cos(a)).toFixed(1)+
-        '" cy="'+(60+radius*Math.sin(a)).toFixed(1)+'" r="3.2"></circle>';
-    }
-    return out;
-  }
-  function dottedRingsSVG(dailyPct,weeklyPct){
-    return '<svg class="activity-rings" viewBox="0 0 120 120" aria-hidden="true">'+
-      dottedRingDots(dailyPct,36,50,"daily")+dottedRingDots(weeklyPct,28,38,"weekly")+
-      '<text class="ring-centre" x="60" y="58" text-anchor="middle">'+Math.round(dailyPct)+'%</text>'+
-      '<text class="ring-centre-sub" x="60" y="74" text-anchor="middle">today</text></svg>';
-  }
   function countRowHTML(name, right){
     return '<div class="mini-row"><span class="grow">'+esc(name)+'</span><span class="muted">'+esc(right)+'</span></div>';
   }
@@ -3849,56 +3837,6 @@
     return '<div class="mini-row"><span class="grow">'+esc(name)+'</span>'+
       '<span class="mini-bar" aria-hidden="true"><div style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></span>'+
       '<span class="muted">'+esc(right)+'</span></div>';
-  }
-  function renderDashboardExtras(){
-    var today=todayStr(), mon=mondayStr(today), sun=addDaysStr(mon,6), set=settings();
-    var todayDone=minutesBetweenIn(state,today,today);
-    var weekDone=minutesBetweenIn(state,mon,sun);
-    var allDone=minutesBetweenIn(state,"0000-01-01","9999-12-31");
-    var syl=syllabusStatsIn(state);
-    var subjEl=$("dashSubjects");
-    if(subjEl){
-      if(!state.subjects.length){
-        subjEl.innerHTML=emptyHTML("No subjects yet","Add a subject to see syllabus completion here.","Add a subject","add-subject");
-      }else{
-        subjEl.innerHTML=state.subjects.map(function(sub){
-          var st=syl.perSubject[sub.id]||{total:0,done:0,pct:0};
-          var remaining=Math.max(0,st.total-st.done);
-          var detail=st.total
-            ? st.pct+"% complete · "+st.done+" completed · "+remaining+" remaining chapter"+(remaining===1?"":"s")
-            : "No chapters yet";
-          return '<div class="subject-progress-row"><div class="subject-progress-top"><strong>'+esc(sub.name)+'</strong>'+
-            '<span class="muted">'+esc(detail)+'</span></div>'+
-            '<div class="goal-bar" aria-hidden="true"><div style="width:'+st.pct+'%"></div></div>'+
-            (st.total?'':'<button type="button" class="btn small" style="margin-top:10px" data-action="goto-syllabus" data-id="'+esc(sub.id)+'">Add chapters</button>')+
-            '</div>';
-        }).join("");
-      }
-    }
-    var weekSummaryEl=$("weekSummary");
-    if(weekSummaryEl){
-      var cons=consistencyIn(state,today,1)[0]||{days:0};
-      weekSummaryEl.innerHTML='<p class="goal-line">'+esc(fmtMinutes(weekDone))+' studied this week · '+
-        goalPct(weekDone,set.weeklyGoalMinutes)+'% of weekly goal · '+cons.days+' study day'+(cons.days===1?"":"s")+
-        ' this week · '+calcStreak()+'-day streak (best '+bestStreakIn(state)+')</p>';
-    }
-    var pendEl=$("dashPending");
-    if(pendEl){
-      var overdue=state.sessions.filter(isOverdue).length;
-      var plannedToday=state.sessions.filter(function(x){return x.date===today&&x.status==="planned";}).length;
-      var sylPending=syl.total-syl.done;
-      var rev=revisionStatsIn(state);
-      var next=state.sessions.filter(function(x){return x.status==="planned"&&x.date>=today;}).sort(sortPlanned)[0];
-      pendEl.innerHTML='<div class="mini-rows">'+
-        countRowHTML("Overdue sessions", String(overdue))+
-        countRowHTML("Still planned today", String(plannedToday))+
-        countRowHTML("Syllabus topics pending", syl.total?String(sylPending)+" of "+syl.total:"No topics yet")+
-        countRowHTML("Topics flagged for revision", String(rev.pendingCount))+
-        '<div class="mini-row"><span class="grow">Next session</span><span class="muted">'+
-          (next?esc(sessionSubjectName(next))+" · "+esc(next.date===today?"Today":fmtDate(next.date))+(next.startTime?" · "+esc(next.startTime):""):"Nothing planned")+
-          '</span></div></div>'+
-"";
-    }
   }
   function renderGoalsForm(){
     var d=$("dailyGoalInput"), w=$("weeklyGoalInput");
@@ -3925,7 +3863,7 @@
     var doneCount=state.sessions.filter(function(x){return x.status==="done";}).length;
     if(!doneCount){
       el.innerHTML='<article class="card">'+emptyHTML("No completed sessions yet",
-        "Analytics appears here once you finish study sessions. Mark a planned session done, or use the focus timer and it logs automatically.",
+        "Insights appear here once you finish study sessions. Mark a planned session done, or use the focus timer and it logs automatically.",
         "Start focus timer","nav-focus")+'</article>';
       return;
     }
@@ -4071,8 +4009,8 @@
     "subjects":{label:"Subjects",view:"subjects",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'},
     "syllabus":{label:"Syllabus",view:"syllabus",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>'},
     "chat":{label:"Study Assistant",view:"chat",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'},
-    "analytics":{label:"Analytics",view:"analytics",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'},
-    "calendar":{label:"Calendar",view:"calendar",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'},
+    "analytics":{label:"Insights",view:"analytics",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'},
+    "calendar":{label:"Schedule calendar",view:"calendar",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'},
     "profile":{label:"My Profile",view:"profile",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>'},
     "plan-session":{label:"Plan a Session",action:"plan-session",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'},
     "add-subject":{label:"Add Subject",action:"add-subject",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 7v6M9 10h6"/></svg>'}
@@ -4224,7 +4162,7 @@
 
   function renderAll(){
     renderAccount();
-    [renderToday,renderDashboardExtras,renderPersonalDashboard,renderTimetable,renderSessions,renderSubjects,renderSyllabus,
+    [renderToday,renderPersonalDashboard,renderTimetable,renderSessions,renderSubjects,renderSyllabus,
      renderRevisionPanel,renderAnalytics,renderCalendar,renderFocusSubjects,renderFocusHistory,renderGoalsForm,
      function(){ renderProfileForm(false); }]
      .forEach(function(fn){ try{ fn(); }catch(e){ if(window.console) console.error(e); } });
@@ -4279,19 +4217,19 @@
     if(examEl){
       var cd=examCountdownIn(pr,today);
       if(cd.state==="none"){
-        examEl.innerHTML='<div class="exam-small"><p>No upcoming examination set.</p>'+
+        examEl.innerHTML='<div class="exam-row"><p>No upcoming examination set.</p><span class="spacer"></span>'+
           '<button type="button" class="btn small" data-action="exam-setup">Add examination</button></div>';
       }else if(cd.state==="future"){
-        examEl.innerHTML='<article class="card home-card"><h2>Upcoming examination</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
-          '<div class="exam-big">'+cd.days+' <small>day'+(cd.days===1?"":"s")+' remaining</small></div>'+
-          '<button type="button" class="btn small" data-action="exam-setup">Edit exam</button></article>';
+        examEl.innerHTML='<div class="exam-row"><strong>'+esc(cd.name)+'</strong><p>'+esc(fmtDateLong(cd.date))+' \u00b7 '+
+          cd.days+' day'+(cd.days===1?"":"s")+' remaining</p><span class="spacer"></span>'+
+          '<button type="button" class="btn small" data-action="exam-setup">Edit exam</button></div>';
       }else if(cd.state==="today"){
-        examEl.innerHTML='<article class="card home-card"><h2>Upcoming examination</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
-          '<div class="exam-big">Today</div><p class="sub">Exam day is here. Good luck — you have prepared for this.</p></article>';
+        examEl.innerHTML='<div class="exam-row"><strong>'+esc(cd.name)+' \u00b7 Today</strong>'+
+          '<p>Exam day is here. Good luck \u2014 you have prepared for this.</p></div>';
       }else{
-        examEl.innerHTML='<article class="card home-card"><h2>Upcoming examination</h2><p class="sub">'+esc(cd.name)+' was on '+esc(fmtDateLong(cd.date))+'.</p>'+
-          '<p class="sub">That date has passed — update it for your next examination.</p>'+
-          '<button type="button" class="btn" data-action="exam-setup">Update exam date</button></article>';
+        examEl.innerHTML='<div class="exam-row"><strong>'+esc(cd.name)+'</strong><p>was on '+esc(fmtDateLong(cd.date))+
+          ' \u2014 update it for your next examination.</p><span class="spacer"></span>'+
+          '<button type="button" class="btn small" data-action="exam-setup">Update exam date</button></div>';
       }
     }
     renderProfileSubjects();
@@ -5061,6 +4999,7 @@
       if(sub){ sub.name=name; sub.colour=selectedColour; sub.weeklyGoal=goal; sub.examDate=exam; }
       closeOverlays(); mutate("Subject saved.");
     }else{
+      if(!createGuard("subject",name.toLowerCase())){ closeOverlays(); return; }
       state.subjects.push({id:uid(),name:name,colour:selectedColour,weeklyGoal:goal,examDate:exam});
       closeOverlays(); mutate(name+" added.");
     }
@@ -5110,6 +5049,7 @@
       }
       closeOverlays(); mutate("Session saved.");
     }else{
+      if(!createGuard("session",JSON.stringify(data))){ closeOverlays(); return; }
       data.id=uid(); data.status="planned"; data.actualMinutes=null;
       state.sessions.push(data);
       closeOverlays(); mutate("Session planned for "+fmtDate(date)+".");
@@ -5314,15 +5254,18 @@
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },400);
   }
-  function exportBackup(){
-    var payload={
+  function backupPayload(data){
+    return {
       app:"study-planner", version:2,
       exportedAt:new Date().toISOString(),
       accountEmail: session && session.user ? session.user.email : "",
-      subjects:state.subjects, sessions:state.sessions,
-      syllabus:state.syllabus, chat:state.chat, notes:state.notes, tasks:state.tasks,
-      favorites:state.favorites, settings:state.settings, profile:state.profile
+      subjects:data.subjects, sessions:data.sessions,
+      syllabus:data.syllabus, chat:data.chat, notes:data.notes, tasks:data.tasks,
+      favorites:data.favorites, settings:data.settings, profile:data.profile
     };
+  }
+  function exportBackup(){
+    var payload=backupPayload(state);
     downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),
       "studify-backup-"+todayStr()+".json");
     toast("Backup downloaded. Keep it somewhere safe.");
@@ -5334,25 +5277,34 @@
       var parsed;
       try{ parsed=JSON.parse(String(reader.result||"")); }
       catch(e){ toast("That file is not a valid backup."); return; }
-      if(!parsed||parsed.app!=="study-planner"||!(parsed.version===2||parsed.version===1)||
-         !Array.isArray(parsed.subjects)||!Array.isArray(parsed.sessions)){
-        toast("That file does not look like a Studify backup."); return;
-      }
-      var incoming=cleanData(parsed);
-      var emailNote = parsed.accountEmail && session && parsed.accountEmail !== session.user.email
-        ? " The backup was exported from " + parsed.accountEmail + "."
-        : "";
+      var preview=backupPreview(parsed, state);
+      if(!preview.ok){ toast(preview.error); return; }
+      var c=preview.counts, cur=preview.currentCounts;
+      function countLine(n,label){ return n+" "+label+(n===1?"":"s"); }
+      var emailNote = preview.accountEmail && session && preview.accountEmail !== session.user.email
+        ? " The backup was exported from " + preview.accountEmail + "." : "";
+      var nameNote = preview.profileName ? " Profile in backup: " + preview.profileName + "." : "";
+      var dateNote = preview.exportedAt
+        ? " Exported " + new Date(preview.exportedAt).toLocaleString("en-GB") + "." : "";
       confirmDialog("Import backup?",
-        "This replaces everything in your account with "+incoming.subjects.length+" subject"+(incoming.subjects.length===1?"":"s")+
-        ", "+incoming.sessions.length+" session"+(incoming.sessions.length===1?"":"s")+
-        ", "+incoming.syllabus.length+" syllabus topic"+(incoming.syllabus.length===1?"":"s")+
-        ", "+incoming.notes.length+" note"+(incoming.notes.length===1?"":"s")+
-        " and "+incoming.tasks.length+" task"+(incoming.tasks.length===1?"":"s")+
-        " from the backup, and syncs that replacement to your other devices."+emailNote+" This cannot be undone.",
+        "Backup contains " + countLine(c.subjects,"subject") + ", " + countLine(c.sessions,"session") +
+        ", " + countLine(c.syllabus,"syllabus topic") + ", " + countLine(c.notes,"note") +
+        " and " + countLine(c.tasks,"task") + "." + nameNote + dateNote + emailNote +
+        " This will replace your current " + countLine(cur.subjects,"subject") + ", " +
+        countLine(cur.sessions,"session") + ", " + countLine(cur.syllabus,"syllabus topic") + ", " +
+        countLine(cur.notes,"note") + " and " + countLine(cur.tasks,"task") +
+        ", and sync that replacement to your other devices. Before replacing, Studify downloads a " +
+        "pre-restore snapshot of your current entries and keeps a copy on this device, so you can undo by importing it.",
         "Replace my entries",
         function(){
-          state=incoming;
-          mutate("Backup imported and syncing to your account.");
+          try{
+            if(session&&session.user) storageSet("studify-pre-restore-"+session.user.id,
+              JSON.stringify({savedAt:new Date().toISOString(), data:state}));
+          }catch(e){}
+          downloadBlob(new Blob([JSON.stringify(backupPayload(state),null,2)],{type:"application/json"}),
+            "studify-pre-restore-"+todayStr()+".json");
+          state=preview.incoming;
+          mutate("Backup imported and syncing to your account. Your previous entries were saved as a pre-restore snapshot.");
           renderChat();
         });
     };
@@ -5374,15 +5326,14 @@
       btn.setAttribute("aria-selected",String(btn.getAttribute("data-view")==="today"));
     });
     clone.querySelectorAll(".overlay").forEach(function(el){ el.classList.remove("open"); });
-    ["welcome","todayList","upcomingList","goalsCard","statsRow","weekChart","ttList","sessionList",
+    ["welcome","ttList","sessionList",
      "subjectSuggestions","subjectGrid","syllabusList","chatMessages","chatChips","focusSubject",
-     "headerEmail","moreEmail","syncDetail","dashSubjects","dashPending",
-     "revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList",
-     "weekSub","ttTitle","ttSummary","syllabusOverallText","twDateHead","twDateNum","twDayPct","twDayDots","twDayMeta",
+     "headerEmail","moreEmail","syncDetail","revisionPanel","analyticsContent","calGrid","calWeek","calDayList","focusHistory","paletteList",
+     "ttTitle","ttSummary","syllabusOverallText","twDateHead","twDateNum","twDayPct","twDayDots","twDayMeta",
      "twNotesMeta","twTasksMeta","favoritesList","notesList","tasksList","favoritesManageList","tasksSummary",
      "syllabusOverallBig","calTitle","calDayTitle","doneSub","confirmTitle","confirmMessage",
      "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours",
-     "profilePrompt","profileOverview","examCountdown","weekSummary","pfSubjectChips","menuName","menuEmail","moreProfileName",
+     "profilePrompt","profileOverview","examCountdown","pfSubjectChips","menuName","menuEmail","moreProfileName",
      "moreProfileMeta","onboardingContent","pfSubjects","notifStatus"].forEach(function(id){
       var el=clone.querySelector("#"+id);
       if(el) el.innerHTML="";
@@ -5888,6 +5839,7 @@
         });
       }
       if(!edited){
+        if(!createGuard("note",noteText)) return;
         if(state.notes.length>=200){ showError("noteError","You have reached 200 notes. Delete one before adding another."); return; }
         state.notes.push({id:uid(),text:noteText,createdAt:nowTs,updatedAt:nowTs});
       }
@@ -5901,6 +5853,7 @@
       if(!taskText){ showError("taskError","Type a task first."); $("taskText").focus(); return; }
       if(taskText.length>160){ showError("taskError","Tasks can be up to 160 characters."); return; }
       if(state.tasks.length>=500){ showError("taskError","You have reached 500 tasks. Delete some before adding more."); return; }
+      if(!createGuard("task",taskText.toLowerCase())) return;
       showError("taskError","");
       state.tasks.push({id:uid(),text:taskText.slice(0,160),date:todayStr(),done:false,createdAt:Date.now()});
       $("taskText").value="";
@@ -5925,6 +5878,7 @@
         return t.subjectId===subjectId && t.title.toLowerCase()===title.toLowerCase();
       });
       if(dupe){ toast("That topic is already on this syllabus."); return; }
+      if(!createGuard("topic",subjectId+":"+title.toLowerCase())) return;
       state.syllabus.push({id:uid(),subjectId:subjectId,title:title.slice(0,140),done:false,revision:false,revisionCount:0,lastRevised:null});
       mutate("Topic added.");
       var next=$("topic-input-"+subjectId);
@@ -6021,8 +5975,8 @@
       {label:"Go to Subjects",hint:"Page",run:function(){switchView("subjects");}},
       {label:"Go to Syllabus & revision",hint:"Page",run:function(){switchView("syllabus");}},
       {label:"Go to Focus timer",hint:"Page",run:function(){switchView("focus");}},
-      {label:"Go to Analytics",hint:"Page",run:function(){switchView("analytics");}},
-      {label:"Go to Calendar",hint:"Page",run:function(){switchView("calendar");}},
+      {label:"Go to Insights",hint:"Page",run:function(){switchView("analytics");}},
+      {label:"Go to Schedule calendar",hint:"Page",run:function(){switchView("calendar");}},
       {label:"Go to Study assistant chat",hint:"Page",run:function(){switchView("chat");}},
       {label:"Go to More (goals, account, backup)",hint:"Page",run:function(){switchView("more");}},
       {label:"My Profile",hint:"Page",run:function(){switchView("profile");}},
@@ -6210,7 +6164,6 @@
     viewFromHash: viewFromHash,
     hashForView: hashForView,
     timerRestoreState: timerRestoreState,
-    dottedRingsSVG: dottedRingsSVG,
     accountLabel: accountLabel,
     accountDisplayName: accountDisplayName,
     cleanProfile: cleanProfile,
@@ -6233,6 +6186,10 @@
     tasksForTodayIn: tasksForTodayIn,
     taskStatsIn: taskStatsIn,
     DEFAULT_FAVORITES: DEFAULT_FAVORITES,
+    mergeData: mergeData,
+    backupPreview: backupPreview,
+    backupCounts: backupCounts,
+    createGuard: createGuard,
     applyAppearance: applyAppearance,
     appearancePref: appearancePref
   };
