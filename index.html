@@ -1223,6 +1223,37 @@
   }
   @media(prefers-reduced-motion:reduce){.profile-menu,.onboarding-sheet{transition:none!important}}
   .topbar .dateline{display:none}
+
+  /* ---------- Home redesign + smart selections ---------- */
+  .greeting{display:block;margin:4px 0 20px}
+  .greeting h2{font-size:clamp(30px,5.5vw,42px)}
+  .greeting p{margin-top:6px}
+  .home-card{margin:0 0 20px}
+  .card-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .card-head-row h2{margin:0}
+  .quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .quick-action{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:104px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+  .quick-action:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--blue,#0071E3) 45%,var(--line))}
+  .quick-action:active{transform:scale(.98)}
+  .quick-action .qa-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue,#0071E3) 12%,transparent);color:var(--blue,#0071E3)}
+  .quick-action svg{width:22px;height:22px}
+  .subject-progress-row{padding:14px 0;border-bottom:1px solid var(--line)}
+  .subject-progress-row:last-child{border-bottom:0;padding-bottom:2px}
+  .subject-progress-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .subject-progress-top .muted{color:var(--muted);font-size:14px}
+  .exam-small{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:4px 2px}
+  .exam-small p{margin:0;color:var(--muted);font-weight:600}
+  .smart-custom{margin-top:10px}
+  .smart-custom[hidden]{display:none}
+  .subject-selector{margin:8px 0 4px}
+  .subject-selector .chip-row,.ob-subjects{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+  .subject-selector .chip[aria-pressed="true"]{background:var(--blue,#0071E3);color:#fff;border-color:transparent}
+  .selector-note{color:var(--muted);font-size:13.5px;line-height:1.45;margin:6px 0 0}
+  .overview-rows{margin-top:8px}
+  .review-rows{margin:18px 0}
+  @media(max-width:760px){.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-action{min-height:92px}}
+  @media(max-width:380px){.quick-action{padding:14px}.quick-action .qa-icon{width:38px;height:38px}}
+  @media(prefers-reduced-motion:reduce){.quick-action{transition:none}}
 </style>
 </head>
 <body>
@@ -1319,64 +1350,55 @@
     <section class="view active" id="view-today" aria-label="Today">
       <div id="welcome"></div>
       <div id="profilePrompt"></div>
-      <div class="grid-2 personal-grid" id="personalWidgets">
-        <article class="card" id="academicOverview"></article>
-        <article class="card" id="examCountdown"></article>
-      </div>
-      <div class="grid-2 wide-left" style="margin-top:0">
-        <article class="card">
-          <h2>Today&rsquo;s progress</h2>
-          <p class="sub" id="todaySub"></p>
-          <div class="ring-wrap" id="todayRings" role="img" aria-label="Daily and weekly goal progress rings"></div>
-          <div class="progress-big" id="todayBig">0 min</div>
-          <div class="bar" role="progressbar" aria-label="Today's study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
-            <div id="todayBar" style="width:0%"></div>
-          </div>
-          <p class="sub" id="todayProgressText" style="margin:0"></p>
-          <p class="goal-line" id="todayGoalText"></p>
-          <div class="hero-actions">
-            <button type="button" class="btn primary" data-action="add-session">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              Plan a session
-            </button>
-            <button type="button" class="btn" data-action="nav" data-view="timetable">See today&rsquo;s schedule</button>
-            <button type="button" class="btn" data-action="nav" data-view="focus">Start focus timer</button>
-          </div>
-        </article>
-        <article class="card" id="weekCard">
-          <h2>This week</h2>
-          <p class="sub" id="weekSub"></p>
-          <div class="week-chart" id="weekChart" role="img" aria-label="Study minutes completed each day this week, Monday to Sunday"></div>
-        </article>
-      </div>
 
-      <div class="stats-row" id="statsRow"></div>
+      <article class="card home-card" id="todayProgressCard">
+        <h2>Today&rsquo;s progress</h2>
+        <p class="sub" id="todaySub"></p>
+        <div class="ring-wrap" id="todayRings" role="img" aria-label="Daily and weekly goal progress rings"></div>
+        <div class="progress-big" id="todayBig">0 min</div>
+        <div class="bar" role="progressbar" aria-label="Today's daily goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todayBarWrap">
+          <div id="todayBar" style="width:0%"></div>
+        </div>
+        <p class="sub" id="todayProgressText" style="margin:0"></p>
+        <p class="goal-line" id="todayGoalText"></p>
+      </article>
 
-      <div class="grid-2">
-        <article class="card">
-          <h2>Today &amp; overdue</h2>
-          <p class="sub">Tick sessions off as you finish them.</p>
-          <div id="todayList"></div>
-        </article>
-        <article class="card">
-          <h2>Coming up</h2>
-          <p class="sub">Your next planned sessions.</p>
-          <div id="upcomingList"></div>
-        </article>
-      </div>
-      <div id="goalsCard" style="margin-top:16px"></div>
-      <div class="grid-2" id="dashLower">
-        <article class="card">
-          <h2>Subjects at a glance</h2>
-          <p class="sub">Study time this week and syllabus progress per subject.</p>
-          <div id="dashSubjects"></div>
-        </article>
-        <article class="card">
-          <h2>Pending</h2>
-          <p class="sub">What still needs attention.</p>
-          <div id="dashPending"></div>
-        </article>
-      </div>
+      <article class="card home-card" id="homeScheduleCard">
+        <div class="card-head-row"><div><h2>Today&rsquo;s schedule</h2>
+        <p class="sub">Upcoming and completed sessions for today.</p></div>
+        <button type="button" class="btn small" data-action="nav" data-view="timetable">Full schedule</button></div>
+        <div id="todayList"></div>
+        <div id="upcomingWrap"><p class="list-heading">Coming up</p><div id="upcomingList"></div></div>
+        <div id="dashPending"></div>
+      </article>
+
+      <article class="card home-card" id="quickActionsCard">
+        <h2>Quick actions</h2>
+        <div class="quick-actions" style="margin-top:16px">
+          <button type="button" class="quick-action" data-action="nav" data-view="focus"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>Start Focus Timer</button>
+          <button type="button" class="quick-action" data-action="add-session"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Plan a Session</button>
+          <button type="button" class="quick-action" data-action="nav" data-view="subjects"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>View Subjects</button>
+          <button type="button" class="quick-action" data-action="nav" data-view="syllabus"><span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span>Continue Syllabus</button>
+        </div>
+      </article>
+
+      <article class="card home-card" id="homeSubjectsCard">
+        <div class="card-head-row"><div><h2>Subject progress</h2>
+        <p class="sub">Syllabus completion for your actual subjects.</p></div>
+        <button type="button" class="btn small" data-action="nav" data-view="subjects">Manage subjects</button></div>
+        <div id="dashSubjects"></div>
+      </article>
+
+      <article class="card home-card" id="weekCard">
+        <h2>Weekly study activity</h2>
+        <p class="sub" id="weekSub"></p>
+        <div class="week-chart" id="weekChart" role="img" aria-label="Study minutes completed each day this week, Monday to Sunday"></div>
+        <div id="weekSummary"></div>
+        <div class="stats-row" id="statsRow"></div>
+      </article>
+
+      <div id="examCountdown"></div>
+      <div id="goalsCard" hidden></div>
     </section>
 
     <!-- TIMETABLE -->
@@ -1664,6 +1686,7 @@
     <!-- PROFILE -->
     <section class="view" id="view-profile" aria-label="My profile">
       <div class="section-head"><div><h2>My Profile</h2><p>Your personal student profile — private to your account and synced across your devices.</p></div></div>
+      <article class="card home-card" id="profileOverview"></article>
       <article class="card">
         <div class="profile-hero">
           <span class="avatar avatar-lg" id="profileHeroAvatar" aria-hidden="true"></span>
@@ -1691,27 +1714,54 @@
           <div class="field"><label for="pfBio">Short bio <span class="hint">(optional)</span></label><textarea id="pfBio" rows="3" maxlength="280" placeholder="A line about you and your goals"></textarea></div>
           <h3 class="profile-section-title">Academic information</h3>
           <div class="form-grid two">
-            <div class="field"><label for="pfClassGrade">Class or grade</label><input type="text" id="pfClassGrade" maxlength="40" placeholder="e.g. Class 10"></div>
-            <div class="field"><label for="pfBoard">Education board</label><input type="text" id="pfBoard" maxlength="60" placeholder="e.g. CBSE, ICSE, State board"></div>
+            <div class="field"><label for="pfClassGrade">Class or grade</label>
+              <select id="pfClassGrade" data-smart-select="pfClassGradeCustom"></select>
+              <input type="text" id="pfClassGradeCustom" class="smart-custom" maxlength="40" placeholder="Enter your class or grade" aria-label="Custom class or grade" hidden></div>
+            <div class="field"><label for="pfBoard">Education board</label>
+              <select id="pfBoard" data-smart-select="pfBoardCustom"></select>
+              <input type="text" id="pfBoardCustom" class="smart-custom" maxlength="60" placeholder="Enter your education board" aria-label="Custom education board" hidden></div>
             <div class="field"><label for="pfSchool">School name <span class="hint">(optional)</span></label><input type="text" id="pfSchool" maxlength="100" autocomplete="organization"></div>
-            <div class="field"><label for="pfStream">Stream <span class="hint">(if applicable)</span></label><input type="text" id="pfStream" maxlength="60" placeholder="e.g. Science, Commerce, Humanities"></div>
-            <div class="field"><label for="pfAcademicYear">Academic year</label><input type="text" id="pfAcademicYear" maxlength="30" placeholder="e.g. 2026–27"></div>
-            <div class="field"><label for="pfTargetYear">Target examination year</label><input type="number" id="pfTargetYear" min="2020" max="2100" step="1" inputmode="numeric" placeholder="e.g. 2027"></div>
+            <div class="field" id="pfStreamField"><label for="pfStream">Stream <span class="hint">(if applicable)</span></label>
+              <select id="pfStream" data-smart-select="pfStreamCustom"></select>
+              <input type="text" id="pfStreamCustom" class="smart-custom" maxlength="60" placeholder="Enter your stream" aria-label="Custom stream" hidden></div>
+            <div class="field"><label for="pfAcademicYear">Academic year</label>
+              <select id="pfAcademicYear" data-smart-select="pfAcademicYearCustom"></select>
+              <input type="text" id="pfAcademicYearCustom" class="smart-custom" maxlength="30" placeholder="e.g. 2026-27" aria-label="Custom academic year" hidden></div>
+            <div class="field"><label for="pfTargetYear">Target examination year</label>
+              <select id="pfTargetYear" data-smart-select="pfTargetYearCustom"></select>
+              <input type="number" id="pfTargetYearCustom" class="smart-custom" min="2020" max="2100" step="1" inputmode="numeric" placeholder="Enter year" aria-label="Custom target year" hidden></div>
           </div>
-          <div class="field"><label>Selected subjects</label><div id="pfSubjects" class="sub"></div>
+          <div class="field"><label for="pfSubjectSearch">Selected subjects</label>
+            <div class="subject-selector">
+              <input type="search" id="pfSubjectSearch" placeholder="Search suggested subjects" aria-label="Search suggested subjects">
+              <div id="pfSubjectChips" class="chip-row" role="group" aria-label="Suggested subjects"></div>
+              <p class="selector-note">Suggestions update with your class and stream. Tapping a subject adds it straight away. Tapping a selected subject asks before removing it — saved subjects are never deleted automatically when class or stream changes.</p>
+              <div class="form-grid two" style="margin-top:12px">
+                <input type="text" id="pfCustomSubject" maxlength="60" placeholder="Add a custom subject" aria-label="Custom subject name">
+                <button type="button" class="btn" data-action="pf-add-custom-subject">Add custom subject</button>
+              </div>
+              <div id="pfSubjects" class="sub" style="margin-top:10px"></div>
+            </div>
             <button type="button" class="btn small" data-action="nav" data-view="subjects">Manage subjects</button></div>
           <h3 class="profile-section-title">Examination</h3>
           <div class="form-grid two">
-            <div class="field"><label for="pfTargetExam">Target examination</label><input type="text" id="pfTargetExam" maxlength="80" placeholder="e.g. Board exams, JEE, NEET"></div>
-            <div class="field"><label for="pfExamName">Exam countdown name</label><input type="text" id="pfExamName" maxlength="80" placeholder="e.g. Maths board exam"></div>
+            <div class="field"><label for="pfTargetExam">Target examination</label>
+              <select id="pfTargetExam" data-smart-select="pfTargetExamCustom"></select>
+              <input type="text" id="pfTargetExamCustom" class="smart-custom" maxlength="80" placeholder="Enter examination name" aria-label="Custom target examination" hidden></div>
+            <div class="field"><label for="pfExamName">Exam countdown name <span class="hint">(optional)</span></label><input type="text" id="pfExamName" maxlength="80" placeholder="e.g. Maths board exam"></div>
             <div class="field"><label for="pfExamDate">Exam date</label><input type="date" id="pfExamDate"></div>
           </div>
           <h3 class="profile-section-title">Study preferences</h3>
           <div class="form-grid two">
-            <div class="field"><label for="pfDailyGoal">Daily study goal <span class="hint">(minutes)</span></label><input type="number" id="pfDailyGoal" min="5" max="1440" step="5" inputmode="numeric"></div>
-            <div class="field"><label for="pfWeeklyGoal">Weekly study goal <span class="hint">(minutes)</span></label><input type="number" id="pfWeeklyGoal" min="5" max="10080" step="10" inputmode="numeric"></div>
-            <div class="field"><label for="pfPreferredDuration">Preferred focus duration <span class="hint">(minutes)</span></label>
-              <select id="pfPreferredDuration"><option value="15">15 minutes</option><option value="25">25 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></div>
+            <div class="field"><label for="pfDailyGoal">Daily study goal</label>
+              <select id="pfDailyGoal" data-smart-select="pfDailyGoalCustom"></select>
+              <input type="number" id="pfDailyGoalCustom" class="smart-custom" min="5" max="1440" step="5" inputmode="numeric" placeholder="Custom minutes per day" aria-label="Custom daily goal in minutes" hidden></div>
+            <div class="field"><label for="pfWeeklyGoal">Weekly study goal</label>
+              <select id="pfWeeklyGoal" data-smart-select="pfWeeklyGoalCustom"></select>
+              <input type="number" id="pfWeeklyGoalCustom" class="smart-custom" min="5" max="10080" step="10" inputmode="numeric" placeholder="Custom minutes per week" aria-label="Custom weekly goal in minutes" hidden></div>
+            <div class="field"><label for="pfPreferredDuration">Preferred focus duration</label>
+              <select id="pfPreferredDuration" data-smart-select="pfPreferredDurationCustom"></select>
+              <input type="number" id="pfPreferredDurationCustom" class="smart-custom" min="5" max="240" step="5" inputmode="numeric" placeholder="Custom minutes" aria-label="Custom preferred duration in minutes" hidden></div>
           </div>
           <div class="field"><label for="pfAcademicGoals">Personal academic goals</label><textarea id="pfAcademicGoals" rows="3" maxlength="500" placeholder="What are you working towards this year?"></textarea></div>
           <div class="sheet-actions" style="justify-content:flex-start">
@@ -2043,7 +2093,7 @@
       targetYear:(year>=2020&&year<=2100)?year:null,
       examName:str(raw.examName,80),
       examDate:parseDate(raw.examDate)?raw.examDate:"",
-      preferredDuration:[15,25,45,60,90].indexOf(dur)>=0?dur:25,
+      preferredDuration:(dur>=5&&dur<=240)?dur:25,
       academicGoals:str(raw.academicGoals,500),
       onboarded:raw.onboarded===true, onboardingSkipped:raw.onboardingSkipped===true,
       avatar:avatar, notifications:{ reminders:notif.reminders===true }
@@ -2082,6 +2132,71 @@
     var days=daysBetween(today,pr.examDate);
     return { state:days>0?"future":(days===0?"today":"past"), days:days,
       name:pr.examName||pr.targetExam||"Your exam", date:pr.examDate };
+  }
+
+  /* ---------- Smart profile selections (shared profile + onboarding) ---------- */
+  var CLASS_OPTIONS=["Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12","Undergraduate","Postgraduate","Other"];
+  var BOARD_OPTIONS=["JKBOSE","CBSE","CISCE / ICSE","NIOS","Other State Board","Other"];
+  var STREAM_OPTIONS=["Science","Commerce","Arts / Humanities","Vocational","Other"];
+  var EXAM_OPTIONS=["School examinations","Board examinations","JEE","NEET","CUET","Other"];
+  var DAILY_GOAL_PRESETS=[30,60,90,120,180,240];
+  var WEEKLY_GOAL_PRESETS=[300,600,900,1200,1500];
+  var DURATION_PRESETS=[15,25,45,60,90];
+  function classNumber(classGrade){
+    var m=String(classGrade||"").match(/class\s*(\d{1,2})/i);
+    return m?Number(m[1]):null;
+  }
+  function streamRelevant(classGrade){
+    var n=classNumber(classGrade);
+    if(n!==null) return n>=11;
+    return true; /* undergrad/postgrad/other/unknown: keep available, never delete saved stream */
+  }
+  function subjectSuggestionsFor(classGrade,stream,board){
+    var n=classNumber(classGrade), st=String(stream||"").toLowerCase();
+    if(n!==null&&n<=5) return ["English","Mathematics","Hindi","Environmental Studies","Computer Science","Art"];
+    if(n!==null&&n<=8) return ["English","Mathematics","Science","Social Science","Hindi","Sanskrit","Computer Science"];
+    if(n!==null&&n<=10) return ["English","Mathematics","Science","Social Science","Hindi","Information Technology"];
+    if(st.indexOf("science")>=0) return ["Physics","Chemistry","Mathematics","Biology","English","Computer Science","Physical Education"];
+    if(st.indexOf("commerce")>=0) return ["Accountancy","Business Studies","Economics","Mathematics","English","Entrepreneurship","Informatics Practices"];
+    if(st.indexOf("arts")>=0||st.indexOf("humanities")>=0) return ["History","Political Science","Geography","Sociology","Psychology","Economics","English"];
+    if(st.indexOf("vocational")>=0) return ["English","Mathematics","Computer Science","Entrepreneurship","Physical Education","Informatics Practices"];
+    if(n!==null&&n>=11) return ["English","Mathematics","Physics","Chemistry","Biology","Accountancy","Business Studies","Economics","History","Political Science","Computer Science"];
+    return ["English","Mathematics","Science","Social Science","Hindi","Computer Science","Physics","Chemistry","Biology","History","Geography","Economics"];
+  }
+  function resolveSmartValue(value,options){
+    value=String(value==null?"":value).trim();
+    if(!value) return {selected:"",custom:""};
+    if(options.indexOf(value)>=0) return {selected:value,custom:""};
+    return {selected:"Other",custom:value}; /* preserve existing free text */
+  }
+  function smartOptionsHTML(options,value,placeholder){
+    var r=resolveSmartValue(value,options);
+    var html='<option value="">'+esc(placeholder||"Select")+'</option>';
+    html+=options.map(function(o){
+      return '<option value="'+esc(o)+'"'+(o===r.selected?" selected":"")+'>'+esc(o)+'</option>';
+    }).join("");
+    return html;
+  }
+  function academicYearOptions(nowYear){
+    var y=Number(nowYear)||new Date().getFullYear(), out=[];
+    for(var i=y-2;i<=y+10;i++) out.push(i+"-"+String(i+1).slice(2));
+    return out;
+  }
+  function targetYearOptions(nowYear){
+    var y=Number(nowYear)||new Date().getFullYear(), out=[];
+    for(var i=y-2;i<=y+10;i++) out.push(String(i));
+    return out;
+  }
+  function goalPresetHTML(presets,minutes,labelFn){
+    var val=Number(minutes), isPreset=presets.indexOf(val)>=0;
+    var html=presets.map(function(m){
+      return '<option value="'+m+'"'+(m===val?" selected":"")+'>'+esc(labelFn(m))+'</option>';
+    }).join("");
+    html+='<option value="custom"'+(!isPreset?" selected":"")+'>Custom</option>';
+    return html;
+  }
+  function greetingText(hour,name){
+    return greetingForHour(hour)+(name?", "+name:"")+".";
   }
   function validateAvatarFile(file){
     if(!file) return { ok:false, error:"Choose an image first." };
@@ -3190,14 +3305,15 @@
     var todays=state.sessions.filter(function(s){return s.date===today;});
     var planned=todays.reduce(function(a,s){return a+s.duration;},0);
     var done=todays.reduce(function(a,s){return a+doneMinutes(s);},0);
-    var pct=planned>0?Math.min(100,Math.round(done/planned*100)):0;
-    $("todayBig").innerHTML=esc(fmtMinutes(done))+(planned>0?' <span class="of">of '+esc(fmtMinutes(planned))+' planned</span>':'');
+    var dailyGoal=settings().dailyGoalMinutes;
+    var pct=goalPct(done,dailyGoal);
+    $("todayBig").innerHTML=esc(fmtMinutes(done))+' <span class="of">of '+esc(fmtMinutes(dailyGoal))+' daily goal</span>';
     $("todayBar").style.width=pct+"%";
     $("todayBarWrap").setAttribute("aria-valuenow",String(pct));
     $("todayProgressText").textContent =
-      planned===0 ? "Nothing planned for today yet. Plan a session, check your schedule, or start the focus timer." :
-      done>=planned ? "All of today's planned study is done. Great work." :
-      pct+"% of today's plan done — "+fmtMinutes(Math.max(0,planned-done))+" to go.";
+      done>=dailyGoal ? pct+"% of your daily goal complete. Great work." :
+      pct+"% of your daily goal complete — "+fmtMinutes(Math.max(0,dailyGoal-done))+" to go."+
+      (planned>0?" "+fmtMinutes(planned)+" planned for today.":"");
 
     var week=weekDoneByDayIn(state, today);
     var weekTotal=week.reduce(function(a,d){return a+d.minutes;},0);
@@ -3224,12 +3340,9 @@
 
     var welcome=$("welcome");
     var greetName=greetingNameIn(state);
-    var pr=profile();
-    var greetSub=profileMetaLine(pr)||"Your personal study space.";
     var greeting='<section class="greeting" aria-label="Greeting">'+
-      '<span class="avatar avatar-md" aria-hidden="true">'+avatarInnerHTML(pr)+'</span>'+
-      '<div class="greet-text"><h2>'+esc(greetingForHour(new Date().getHours()))+
-      (greetName?', '+esc(greetName):'')+'</h2><p>'+esc(greetSub)+' · '+esc(fmtDateLong(today))+'</p></div></section>';
+      '<h2>'+esc(greetingText(new Date().getHours(),greetName))+'</h2>'+
+      '<p>'+esc(fmtDateLong(today))+'</p></section>';
     if(state.subjects.length===0 && state.sessions.length===0){
       welcome.innerHTML=greeting+'<article class="card welcome"><h2>Welcome to Studify</h2>'+
         '<p class="sub" style="margin-bottom:0">Add your subjects, plan sessions in your schedule, tick off your syllabus and build a streak. Everything saves to your account and syncs across your devices. Stuck? Ask the study assistant in More → Chat.</p>'+
@@ -3241,7 +3354,7 @@
     }
 
     var isEmptyPlanner=state.subjects.length===0&&state.sessions.length===0;
-    ["statsRow","dashLower","weekCard"].forEach(function(id){
+    ["homeSubjectsCard","weekCard"].forEach(function(id){
       var el=$(id); if(el) el.hidden=isEmptyPlanner;
     });
     var overdue=state.sessions.filter(isOverdue).sort(sortPlanned);
@@ -3256,16 +3369,16 @@
         todaySorted.map(function(s){return sessionHTML(s,false);}).join("")+'</div>';
     }
     if(!html){
-      html=emptyHTML("Nothing due today","Plan a session for today, or use the focus timer and it will be logged here when you finish.","Plan a session","add-session");
+      html=emptyHTML("Nothing planned for today yet.","Plan a session for today, or start the focus timer and it will be logged here when you finish.","+ Plan a session","add-session");
     }
     $("todayList").innerHTML=html;
 
     var upcoming=state.sessions.filter(function(s){return s.status==="planned"&&s.date>today;}).sort(sortPlanned).slice(0,8);
+    var upWrap=$("upcomingWrap"); if(upWrap) upWrap.hidden=!upcoming.length;
     $("upcomingList").innerHTML=upcoming.length
-      ? '<div class="list">'+upcoming.map(function(s){return sessionHTML(s,true);}).join("")+'</div>'
-      : emptyHTML("Nothing coming up","Plan your next session so future-you knows what to study.","Plan a session","add-session");
+      ? '<div class="list">'+upcoming.map(function(s){return sessionHTML(s,true);}).join("")+'</div>' : "";
 
-    var goalSubjects=state.subjects.filter(function(s){return s.weeklyGoal;});
+    var goalSubjects=[];
     if(goalSubjects.length){
       $("goalsCard").innerHTML='<article class="card"><h2>Weekly goals</h2><p class="sub">Progress from Monday to Sunday this week.</p>'+
         goalSubjects.map(function(sub){
@@ -3535,18 +3648,28 @@
     var subjEl=$("dashSubjects");
     if(subjEl){
       if(!state.subjects.length){
-        subjEl.innerHTML=emptyHTML("No subjects yet","Add a subject to see weekly study time and syllabus progress here.","Add a subject","add-subject");
+        subjEl.innerHTML=emptyHTML("No subjects yet","Add a subject to see syllabus completion here.","Add a subject","add-subject");
       }else{
-        var weekBySubject={};
-        subjectMinutesIn(state,mon,sun).forEach(function(r){ if(r.id) weekBySubject[r.id]=r.minutes; });
-        subjEl.innerHTML='<div class="mini-rows">'+state.subjects.map(function(sub){
+        subjEl.innerHTML=state.subjects.map(function(sub){
           var st=syl.perSubject[sub.id]||{total:0,done:0,pct:0};
-          var nextTopic=state.syllabus.filter(function(t){return t.subjectId===sub.id&&!t.done;})[0];
-          return barRowHTML(sub.name,
-            fmtMinutes(weekBySubject[sub.id]||0)+" this week · syllabus "+(st.total?st.pct+"%":"—")+
-            (nextTopic?" · next: "+nextTopic.title:""), st.pct);
-        }).join("")+'</div>';
+          var remaining=Math.max(0,st.total-st.done);
+          var detail=st.total
+            ? st.pct+"% complete · "+st.done+" completed · "+remaining+" remaining chapter"+(remaining===1?"":"s")
+            : "No chapters yet";
+          return '<div class="subject-progress-row"><div class="subject-progress-top"><strong>'+esc(sub.name)+'</strong>'+
+            '<span class="muted">'+esc(detail)+'</span></div>'+
+            '<div class="goal-bar" aria-hidden="true"><div style="width:'+st.pct+'%"></div></div>'+
+            (st.total?'':'<button type="button" class="btn small" style="margin-top:10px" data-action="goto-syllabus" data-id="'+esc(sub.id)+'">Add chapters</button>')+
+            '</div>';
+        }).join("");
       }
+    }
+    var weekSummaryEl=$("weekSummary");
+    if(weekSummaryEl){
+      var cons=consistencyIn(state,today,1)[0]||{days:0};
+      weekSummaryEl.innerHTML='<p class="goal-line">'+esc(fmtMinutes(weekDone))+' studied this week · '+
+        goalPct(weekDone,set.weeklyGoalMinutes)+'% of weekly goal · '+cons.days+' study day'+(cons.days===1?"":"s")+
+        ' this week · '+calcStreak()+'-day streak (best '+bestStreakIn(state)+')</p>';
     }
     var pendEl=$("dashPending");
     if(pendEl){
@@ -3765,73 +3888,144 @@
           '<button type="button" class="btn" data-action="prompt-dismiss">Not now</button></div></article>'
         : "";
     }
-    var pw=$("personalWidgets");
-    if(pw) pw.hidden=!hasEntriesIn(state)&&!profileHasInfo(pr);
-    var acad=$("academicOverview");
-    if(acad){
+    var overview=$("profileOverview");
+    if(overview){
       var rows=[];
       rows.push(countRowHTML("Subjects", state.subjects.length?state.subjects.map(function(x){return x.name;}).join(", "):"None yet"));
       if(pr.classGrade||pr.board) rows.push(countRowHTML("Class & board",[pr.classGrade,pr.board].filter(Boolean).join(" · ")));
       if(pr.stream) rows.push(countRowHTML("Stream",pr.stream));
+      if(pr.school) rows.push(countRowHTML("School",pr.school));
+      if(pr.academicYear) rows.push(countRowHTML("Academic year",pr.academicYear));
       if(pr.targetExam||pr.targetYear) rows.push(countRowHTML("Academic target",[pr.targetExam,pr.targetYear].filter(Boolean).join(" · ")));
       rows.push(countRowHTML("Daily goal",fmtMinutes(set.dailyGoalMinutes)));
       rows.push(countRowHTML("Weekly goal",fmtMinutes(set.weeklyGoalMinutes)));
-      var syl=syllabusStatsIn(state);
-      rows.push(countRowHTML("Syllabus",syl.total?(syl.done+" of "+syl.total+" chapters · "+syl.pct+"%"):"No chapters yet"));
-      acad.innerHTML='<h2>Academic overview</h2><p class="sub">'+
-        esc(profileMetaLine(pr)||"Your subjects, targets and goals at a glance.")+
-        '</p><div class="mini-rows">'+rows.join("")+'</div>';
+      var syl2=syllabusStatsIn(state);
+      rows.push(countRowHTML("Syllabus status",syl2.total?(syl2.done+" of "+syl2.total+" chapters · "+syl2.pct+"%"):"No chapters yet"));
+      overview.innerHTML='<div class="card-head-row"><div><h2>Academic overview</h2><p class="sub">Your academic identity, subjects, targets and goals.</p></div>'+
+        '<button type="button" class="btn small" data-action="profile-edit">Edit profile</button></div>'+
+        '<div class="mini-rows overview-rows">'+rows.join("")+'</div>';
     }
     var examEl=$("examCountdown");
     if(examEl){
       var cd=examCountdownIn(pr,today);
       if(cd.state==="none"){
-        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">Add an examination date and Studify will count down the days for you.</p>'+
-          '<button type="button" class="btn" data-action="exam-setup">Set up exam countdown</button>';
+        examEl.innerHTML='<div class="exam-small"><p>No upcoming examination set.</p>'+
+          '<button type="button" class="btn small" data-action="exam-setup">Add examination</button></div>';
       }else if(cd.state==="future"){
-        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
-          '<div class="exam-big">'+cd.days+' <small>day'+(cd.days===1?"":"s")+' to go</small></div>'+
-          '<button type="button" class="btn small" data-action="exam-setup">Edit exam</button>';
+        examEl.innerHTML='<article class="card home-card"><h2>Upcoming examination</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
+          '<div class="exam-big">'+cd.days+' <small>day'+(cd.days===1?"":"s")+' remaining</small></div>'+
+          '<button type="button" class="btn small" data-action="exam-setup">Edit exam</button></article>';
       }else if(cd.state==="today"){
-        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
-          '<div class="exam-big">Today</div><p class="sub">Exam day is here. Good luck — you have prepared for this.</p>';
+        examEl.innerHTML='<article class="card home-card"><h2>Upcoming examination</h2><p class="sub">'+esc(cd.name)+' · '+esc(fmtDateLong(cd.date))+'</p>'+
+          '<div class="exam-big">Today</div><p class="sub">Exam day is here. Good luck — you have prepared for this.</p></article>';
       }else{
-        examEl.innerHTML='<h2>Exam countdown</h2><p class="sub">'+esc(cd.name)+' was on '+esc(fmtDateLong(cd.date))+'.</p>'+
+        examEl.innerHTML='<article class="card home-card"><h2>Upcoming examination</h2><p class="sub">'+esc(cd.name)+' was on '+esc(fmtDateLong(cd.date))+'.</p>'+
           '<p class="sub">That date has passed — update it for your next examination.</p>'+
-          '<button type="button" class="btn" data-action="exam-setup">Update exam date</button>';
+          '<button type="button" class="btn" data-action="exam-setup">Update exam date</button></article>';
       }
     }
+    renderProfileSubjects();
     renderNotifications();
+  }
+
+  function setSmartSelect(id,customId,options,value,placeholder){
+    var sel=$(id), custom=$(customId); if(!sel) return;
+    sel.innerHTML=smartOptionsHTML(options,value,placeholder);
+    var r=resolveSmartValue(value,options);
+    sel.value=r.selected;
+    if(custom){ custom.value=r.custom; custom.hidden=r.selected!=="Other"; }
+  }
+  function smartValue(id,customId){
+    var sel=$(id); if(!sel) return "";
+    if(sel.value==="Other"){ var c=$(customId); return c?c.value.trim():""; }
+    return sel.value;
+  }
+  function setGoalPreset(id,customId,presets,minutes,labelFn){
+    var sel=$(id), custom=$(customId); if(!sel) return;
+    sel.innerHTML=goalPresetHTML(presets,minutes,labelFn);
+    var isPreset=presets.indexOf(Number(minutes))>=0;
+    sel.value=isPreset?String(minutes):"custom";
+    if(custom){ custom.value=isPreset?"":minutes; custom.hidden=isPreset; }
+  }
+  function goalPresetValue(id,customId){
+    var sel=$(id); if(!sel) return "";
+    if(sel.value==="custom"){ var c=$(customId); return c?c.value:""; }
+    return sel.value;
+  }
+  function durationLabel(m){ return m>=60?fmtMinutes(m):m+" minutes"; }
+  function updateStreamVisibility(prefix,classGrade){
+    var field=$(prefix+"StreamField");
+    if(field) field.hidden=!streamRelevant(classGrade);
+  }
+  var pfSubjectQuery="";
+  function currentProfileClassStream(){
+    var clsEl=$("pfClassGrade"), strEl=$("pfStream");
+    if(clsEl&&strEl&&clsEl.options.length)
+      return {classGrade:smartValue("pfClassGrade","pfClassGradeCustom"),
+              stream:smartValue("pfStream","pfStreamCustom"),
+              board:smartValue("pfBoard","pfBoardCustom")};
+    var pr=profile();
+    return {classGrade:pr.classGrade,stream:pr.stream,board:pr.board};
+  }
+  function renderProfileSubjects(){
+    var chips=$("pfSubjectChips"), subj=$("pfSubjects");
+    if(subj) subj.textContent=state.subjects.length
+      ? "Selected: "+state.subjects.map(function(x){return x.name;}).join(", ")
+      : "No subjects selected yet.";
+    if(!chips) return;
+    var ctx=currentProfileClassStream();
+    var suggestions=subjectSuggestionsFor(ctx.classGrade,ctx.stream,ctx.board).slice();
+    state.subjects.forEach(function(x){
+      if(!suggestions.some(function(n){return n.toLowerCase()===x.name.toLowerCase();})) suggestions.push(x.name);
+    });
+    var q=pfSubjectQuery.trim().toLowerCase();
+    var shown=suggestions.filter(function(n){ return !q||n.toLowerCase().indexOf(q)>=0; });
+    chips.innerHTML=shown.length?shown.map(function(n){
+      var on=state.subjects.some(function(x){return x.name.toLowerCase()===n.toLowerCase();});
+      return '<button type="button" class="chip" data-action="pf-subject-toggle" data-name="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+'</button>';
+    }).join(""):'<p class="selector-note">No suggested subjects match your search. Add it as a custom subject below.</p>';
+    updateStreamVisibility("pf",ctx.classGrade);
   }
   function renderProfileForm(force){
     var form=$("profileForm"); if(!form) return;
     if(profileFormDirty&&!force) return;
     var pr=profile(), set=settings();
     profileAvatarDraft=pr.avatar;
-    var vals={pfFullName:pr.fullName,pfDisplayName:pr.displayName,pfBio:pr.bio,pfClassGrade:pr.classGrade,
-      pfBoard:pr.board,pfSchool:pr.school,pfStream:pr.stream,pfAcademicYear:pr.academicYear,
-      pfTargetYear:pr.targetYear||"",pfTargetExam:pr.targetExam,pfExamName:pr.examName,pfExamDate:pr.examDate,
-      pfDailyGoal:set.dailyGoalMinutes,pfWeeklyGoal:set.weeklyGoalMinutes,
-      pfPreferredDuration:String(pr.preferredDuration),pfAcademicGoals:pr.academicGoals,pfEmail:accountEmail()};
+    var vals={pfFullName:pr.fullName,pfDisplayName:pr.displayName,pfBio:pr.bio,
+      pfSchool:pr.school,pfExamName:pr.examName,pfExamDate:pr.examDate,
+      pfAcademicGoals:pr.academicGoals,pfEmail:accountEmail()};
     Object.keys(vals).forEach(function(id){ var el=$(id); if(el) el.value=vals[id]; });
+    setSmartSelect("pfClassGrade","pfClassGradeCustom",CLASS_OPTIONS,pr.classGrade,"Select class or grade");
+    setSmartSelect("pfBoard","pfBoardCustom",BOARD_OPTIONS,pr.board,"Select education board");
+    setSmartSelect("pfStream","pfStreamCustom",STREAM_OPTIONS,pr.stream,"Select stream");
+    setSmartSelect("pfAcademicYear","pfAcademicYearCustom",academicYearOptions().concat(["Other"]),pr.academicYear,"Select academic year");
+    setSmartSelect("pfTargetYear","pfTargetYearCustom",targetYearOptions().concat(["Other"]),pr.targetYear?String(pr.targetYear):"","Select target year");
+    setSmartSelect("pfTargetExam","pfTargetExamCustom",EXAM_OPTIONS,pr.targetExam,"Select examination");
+    setGoalPreset("pfDailyGoal","pfDailyGoalCustom",DAILY_GOAL_PRESETS,set.dailyGoalMinutes,durationLabel);
+    setGoalPreset("pfWeeklyGoal","pfWeeklyGoalCustom",WEEKLY_GOAL_PRESETS,set.weeklyGoalMinutes,durationLabel);
+    setGoalPreset("pfPreferredDuration","pfPreferredDurationCustom",DURATION_PRESETS,pr.preferredDuration,durationLabel);
+    updateStreamVisibility("pf",pr.classGrade);
     var prev=$("pfAvatarPreview");
     if(prev) prev.innerHTML=avatarInnerHTML({avatar:profileAvatarDraft,displayName:pr.displayName,fullName:pr.fullName});
     var rm=$("avatarRemoveBtn"); if(rm) rm.hidden=!profileAvatarDraft;
-    var subj=$("pfSubjects");
-    if(subj) subj.textContent=state.subjects.length
-      ? state.subjects.map(function(x){return x.name;}).join(", ")
-      : "No subjects selected yet. Add them in Subjects or during setup.";
+    renderProfileSubjects();
     profileFormDirty=false;
   }
   function collectProfileForm(){
     function v(id){ var el=$(id); return el?el.value:""; }
     return {
       fullName:v("pfFullName"),displayName:v("pfDisplayName"),bio:v("pfBio"),
-      classGrade:v("pfClassGrade"),board:v("pfBoard"),school:v("pfSchool"),stream:v("pfStream"),
-      academicYear:v("pfAcademicYear"),targetYear:v("pfTargetYear"),targetExam:v("pfTargetExam"),
-      examName:v("pfExamName"),examDate:v("pfExamDate"),preferredDuration:v("pfPreferredDuration"),
+      classGrade:smartValue("pfClassGrade","pfClassGradeCustom"),
+      board:smartValue("pfBoard","pfBoardCustom"),school:v("pfSchool"),
+      stream:smartValue("pfStream","pfStreamCustom"),
+      academicYear:smartValue("pfAcademicYear","pfAcademicYearCustom"),
+      targetYear:smartValue("pfTargetYear","pfTargetYearCustom"),
+      targetExam:smartValue("pfTargetExam","pfTargetExamCustom"),
+      examName:v("pfExamName"),examDate:v("pfExamDate"),
+      preferredDuration:goalPresetValue("pfPreferredDuration","pfPreferredDurationCustom"),
       academicGoals:v("pfAcademicGoals"),
-      dailyGoal:v("pfDailyGoal"),weeklyGoal:v("pfWeeklyGoal")
+      dailyGoal:goalPresetValue("pfDailyGoal","pfDailyGoalCustom"),
+      weeklyGoal:goalPresetValue("pfWeeklyGoal","pfWeeklyGoalCustom")
     };
   }
   function validateProfileValues(vals){
@@ -3997,7 +4191,8 @@
     return {
       fullName:pr.fullName,displayName:pr.displayName,avatar:pr.avatar,
       classGrade:pr.classGrade,board:pr.board,school:pr.school,stream:pr.stream,
-      subjects:state.subjects.map(function(x){return x.name;}),customSubject:"",
+      subjects:state.subjects.map(function(x){return x.name;}),customSubject:"",subjectQuery:"",
+      academicYear:pr.academicYear,
       targetExam:pr.targetExam,targetYear:pr.targetYear||"",examName:pr.examName,examDate:pr.examDate,
       dailyGoal:set.dailyGoalMinutes,weeklyGoal:set.weeklyGoalMinutes
     };
@@ -4022,13 +4217,18 @@
     var d=onboardingDraft;
     if(onboardingStep===1){ d.fullName=obValue("obFullName"); d.displayName=obValue("obDisplayName"); }
     else if(onboardingStep===2){
-      d.classGrade=obValue("obClassGrade"); d.board=obValue("obBoard");
-      d.school=obValue("obSchool"); d.stream=obValue("obStream");
+      d.classGrade=smartValue("obClassGrade","obClassGradeCustom");
+      d.board=smartValue("obBoard","obBoardCustom");
+      d.school=obValue("obSchool");
+      d.stream=smartValue("obStream","obStreamCustom");
     }else if(onboardingStep===3){ d.customSubject=obValue("obCustomSubject"); }
     else if(onboardingStep===4){
-      d.targetExam=obValue("obTargetExam"); d.targetYear=obValue("obTargetYear");
+      d.targetExam=smartValue("obTargetExam","obTargetExamCustom");
+      d.targetYear=smartValue("obTargetYear","obTargetYearCustom");
+      d.academicYear=smartValue("obAcademicYear","obAcademicYearCustom");
       d.examName=obValue("obExamName"); d.examDate=obValue("obExamDate");
-      d.dailyGoal=obValue("obDailyGoal"); d.weeklyGoal=obValue("obWeeklyGoal");
+      d.dailyGoal=goalPresetValue("obDailyGoal","obDailyGoalCustom");
+      d.weeklyGoal=goalPresetValue("obWeeklyGoal","obWeeklyGoalCustom");
     }
     return d;
   }
@@ -4052,7 +4252,7 @@
     var d=collectOnboardingStep(), old=profile();
     state.profile=cleanProfile({
       fullName:d.fullName,displayName:d.displayName,bio:old.bio,classGrade:d.classGrade,
-      board:d.board,school:d.school,stream:d.stream,academicYear:old.academicYear,
+      board:d.board,school:d.school,stream:d.stream,academicYear:d.academicYear||old.academicYear,
       targetExam:d.targetExam,targetYear:d.targetYear,examName:d.examName,examDate:d.examDate,
       preferredDuration:old.preferredDuration,academicGoals:old.academicGoals,
       onboarded:old.onboarded,onboardingSkipped:old.onboardingSkipped,
@@ -4094,8 +4294,8 @@
     if(!onboardingDraft) onboardingDraft=newOnboardingDraft();
     var d=onboardingDraft, step=onboardingStep;
     var progress='<div class="onboarding-progress" aria-hidden="true">'+
-      [0,1,2,3,4,5].map(function(i){return '<i class="'+(i<=step?"on":"")+'"></i>';}).join("")+'</div>'+
-      '<p class="sub" style="margin:-14px 0 0">Step '+(step+1)+' of 6</p>';
+      [0,1,2,3,4,5,6].map(function(i){return '<i class="'+(i<=step?"on":"")+'"></i>';}).join("")+'</div>'+
+      '<p class="sub" style="margin:-14px 0 0">Step '+(step+1)+' of 7</p>';
     var body="", actions="";
     if(step===0){
       body='<div class="ob-centre"><span class="avatar avatar-xl" id="obAvatarPreview">'+avatarInnerHTML({avatar:d.avatar,displayName:d.displayName,fullName:d.fullName})+'</span>'+
@@ -4113,45 +4313,83 @@
         '<div class="field"><label for="obDisplayName">Display name</label><input type="text" id="obDisplayName" autocomplete="nickname" maxlength="40" value="'+esc(d.displayName)+'" placeholder="Used in your greeting"></div>';
       actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Continue</button>';
     }else if(step===2){
-      body='<h2 id="onboardingTitle">Academic details</h2><p class="lead">This helps Studify show the right context on your dashboard.</p>'+
+      var classR=resolveSmartValue(d.classGrade,CLASS_OPTIONS);
+      var boardR=resolveSmartValue(d.board,BOARD_OPTIONS);
+      var streamR=resolveSmartValue(d.stream,STREAM_OPTIONS);
+      body='<h2 id="onboardingTitle">Academic details</h2><p class="lead">Choose from the lists — or pick Other and type your own.</p>'+
         '<div class="form-grid two">'+
-        '<div class="field"><label for="obClassGrade">Class or grade</label><input type="text" id="obClassGrade" maxlength="40" value="'+esc(d.classGrade)+'" placeholder="e.g. Class 10"></div>'+
-        '<div class="field"><label for="obBoard">Education board</label><input type="text" id="obBoard" maxlength="60" value="'+esc(d.board)+'" placeholder="e.g. CBSE"></div>'+
+        '<div class="field"><label for="obClassGrade">Class or grade</label><select id="obClassGrade" data-smart-select="obClassGradeCustom">'+smartOptionsHTML(CLASS_OPTIONS,d.classGrade,"Select class or grade")+'</select>'+
+        '<input type="text" id="obClassGradeCustom" class="smart-custom" maxlength="40" value="'+esc(classR.custom)+'" placeholder="Enter your class or grade" aria-label="Custom class or grade"'+(classR.selected==="Other"?"":" hidden")+'></div>'+
+        '<div class="field"><label for="obBoard">Education board</label><select id="obBoard" data-smart-select="obBoardCustom">'+smartOptionsHTML(BOARD_OPTIONS,d.board,"Select education board")+'</select>'+
+        '<input type="text" id="obBoardCustom" class="smart-custom" maxlength="60" value="'+esc(boardR.custom)+'" placeholder="Enter your education board" aria-label="Custom education board"'+(boardR.selected==="Other"?"":" hidden")+'></div>'+
         '<div class="field"><label for="obSchool">School name <span class="hint">(optional)</span></label><input type="text" id="obSchool" maxlength="100" value="'+esc(d.school)+'"></div>'+
-        '<div class="field"><label for="obStream">Stream <span class="hint">(if applicable)</span></label><input type="text" id="obStream" maxlength="60" value="'+esc(d.stream)+'" placeholder="Science, Commerce…"></div></div>';
+        '<div class="field" id="obStreamField"'+(streamRelevant(d.classGrade)?"":" hidden")+'><label for="obStream">Stream</label><select id="obStream" data-smart-select="obStreamCustom">'+smartOptionsHTML(STREAM_OPTIONS,d.stream,"Select stream")+'</select>'+
+        '<input type="text" id="obStreamCustom" class="smart-custom" maxlength="60" value="'+esc(streamR.custom)+'" placeholder="Enter your stream" aria-label="Custom stream"'+(streamR.selected==="Other"?"":" hidden")+'></div></div>'+
+        (streamRelevant(d.classGrade)?"":'<p class="selector-note">Stream selection appears for Class 11 and 12. Any stream you saved before is kept.</p>');
       actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Continue</button>';
     }else if(step===3){
-      var all=SUGGESTIONS.slice();
-      d.subjects.forEach(function(n){ if(all.indexOf(n)<0) all.push(n); });
-      body='<h2 id="onboardingTitle">Your subjects</h2><p class="lead">Tap the subjects you study. You can edit them any time.</p>'+
-        '<div class="ob-subjects">'+all.map(function(n){
+      var all=subjectSuggestionsFor(d.classGrade,d.stream,d.board).slice();
+      d.subjects.forEach(function(n){ if(!all.some(function(x){return x.toLowerCase()===n.toLowerCase();})) all.push(n); });
+      var q=String(d.subjectQuery||"").trim().toLowerCase();
+      var shown=all.filter(function(n){ return !q||n.toLowerCase().indexOf(q)>=0; });
+      body='<h2 id="onboardingTitle">Your subjects</h2><p class="lead">Suggested for '+
+        esc([d.classGrade,d.stream].filter(Boolean).join(" · ")||"your studies")+
+        '. Tap to select — suggestions only, never forced, and changing class or stream never deletes saved subjects.</p>'+
+        '<div class="field"><label for="obSubjectSearch">Search subjects</label><input type="search" id="obSubjectSearch" value="'+esc(d.subjectQuery||"")+'" placeholder="Search subjects"></div>'+
+        '<div class="ob-subjects">'+(shown.length?shown.map(function(n){
           var on=d.subjects.some(function(x){return x.toLowerCase()===n.toLowerCase();});
           return '<button type="button" class="chip" data-action="ob-subject" data-name="'+esc(n)+'" aria-pressed="'+on+'">'+esc(n)+'</button>';
-        }).join("")+'</div>'+
-        '<div class="field"><label for="obCustomSubject">Add a custom subject</label><input type="text" id="obCustomSubject" maxlength="60" value="'+esc(d.customSubject)+'" placeholder="e.g. Sanskrit"></div>';
+        }).join(""):'<p class="selector-note">No subjects match your search. Add it as a custom subject below.</p>')+'</div>'+
+        '<div class="form-grid two"><div class="field"><label for="obCustomSubject">Add a custom subject</label><input type="text" id="obCustomSubject" maxlength="60" value="'+esc(d.customSubject)+'" placeholder="e.g. Sanskrit"></div>'+
+        '<div class="field"><label aria-hidden="true">&nbsp;</label><button type="button" class="btn" data-action="ob-add-custom-subject">Add custom subject</button></div></div>';
       actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Continue</button>';
     }else if(step===4){
+      var examR=resolveSmartValue(d.targetExam,EXAM_OPTIONS);
+      var yearR=resolveSmartValue(d.targetYear?String(d.targetYear):"",targetYearOptions().concat(["Other"]));
+      var acadR=resolveSmartValue(d.academicYear,academicYearOptions().concat(["Other"]));
+      var dailyPreset=DAILY_GOAL_PRESETS.indexOf(Number(d.dailyGoal))>=0;
+      var weeklyPreset=WEEKLY_GOAL_PRESETS.indexOf(Number(d.weeklyGoal))>=0;
       body='<h2 id="onboardingTitle">Goals &amp; exam</h2><p class="lead">Set targets that feel achievable. You can adjust them whenever you like.</p>'+
         '<div class="form-grid two">'+
-        '<div class="field"><label for="obTargetExam">Target examination</label><input type="text" id="obTargetExam" maxlength="80" value="'+esc(d.targetExam)+'" placeholder="e.g. Board exams"></div>'+
-        '<div class="field"><label for="obTargetYear">Target year</label><input type="number" id="obTargetYear" min="2020" max="2100" inputmode="numeric" value="'+esc(d.targetYear)+'"></div>'+
+        '<div class="field"><label for="obTargetExam">Target examination</label><select id="obTargetExam" data-smart-select="obTargetExamCustom">'+smartOptionsHTML(EXAM_OPTIONS,d.targetExam,"Select examination")+'</select>'+
+        '<input type="text" id="obTargetExamCustom" class="smart-custom" maxlength="80" value="'+esc(examR.custom)+'" placeholder="Enter examination name" aria-label="Custom target examination"'+(examR.selected==="Other"?"":" hidden")+'></div>'+
+        '<div class="field"><label for="obTargetYear">Target year</label><select id="obTargetYear" data-smart-select="obTargetYearCustom">'+smartOptionsHTML(targetYearOptions().concat(["Other"]),d.targetYear?String(d.targetYear):"","Select target year")+'</select>'+
+        '<input type="number" id="obTargetYearCustom" class="smart-custom" min="2020" max="2100" inputmode="numeric" value="'+esc(yearR.custom)+'" placeholder="Enter year" aria-label="Custom target year"'+(yearR.selected==="Other"?"":" hidden")+'></div>'+
+        '<div class="field"><label for="obAcademicYear">Academic year</label><select id="obAcademicYear" data-smart-select="obAcademicYearCustom">'+smartOptionsHTML(academicYearOptions().concat(["Other"]),d.academicYear,"Select academic year")+'</select>'+
+        '<input type="text" id="obAcademicYearCustom" class="smart-custom" maxlength="30" value="'+esc(acadR.custom)+'" placeholder="e.g. 2026-27" aria-label="Custom academic year"'+(acadR.selected==="Other"?"":" hidden")+'></div>'+
         '<div class="field"><label for="obExamName">Exam countdown name <span class="hint">(optional)</span></label><input type="text" id="obExamName" maxlength="80" value="'+esc(d.examName)+'"></div>'+
         '<div class="field"><label for="obExamDate">Exam date <span class="hint">(optional)</span></label><input type="date" id="obExamDate" value="'+esc(d.examDate)+'"></div>'+
-        '<div class="field"><label for="obDailyGoal">Daily goal <span class="hint">(minutes)</span></label><input type="number" id="obDailyGoal" min="5" max="1440" step="5" inputmode="numeric" value="'+esc(d.dailyGoal)+'"></div>'+
-        '<div class="field"><label for="obWeeklyGoal">Weekly goal <span class="hint">(minutes)</span></label><input type="number" id="obWeeklyGoal" min="5" max="10080" step="10" inputmode="numeric" value="'+esc(d.weeklyGoal)+'"></div></div>';
-      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Finish setup</button>';
+        '<div class="field"><label for="obDailyGoal">Daily study goal</label><select id="obDailyGoal" data-smart-select="obDailyGoalCustom">'+goalPresetHTML(DAILY_GOAL_PRESETS,d.dailyGoal,durationLabel)+'</select>'+
+        '<input type="number" id="obDailyGoalCustom" class="smart-custom" min="5" max="1440" step="5" inputmode="numeric" value="'+(dailyPreset?"":esc(d.dailyGoal))+'" placeholder="Custom minutes per day" aria-label="Custom daily goal in minutes"'+(dailyPreset?" hidden":"")+'></div>'+
+        '<div class="field"><label for="obWeeklyGoal">Weekly study goal</label><select id="obWeeklyGoal" data-smart-select="obWeeklyGoalCustom">'+goalPresetHTML(WEEKLY_GOAL_PRESETS,d.weeklyGoal,durationLabel)+'</select>'+
+        '<input type="number" id="obWeeklyGoalCustom" class="smart-custom" min="5" max="10080" step="10" inputmode="numeric" value="'+(weeklyPreset?"":esc(d.weeklyGoal))+'" placeholder="Custom minutes per week" aria-label="Custom weekly goal in minutes"'+(weeklyPreset?" hidden":"")+'></div></div>';
+      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Review</button>';
+    }else if(step===5){
+      var reviewName=d.displayName||d.fullName||"Not set";
+      body='<h2 id="onboardingTitle">Review your profile</h2><p class="lead">Check everything looks right. You can go back or edit later in My Profile.</p>'+
+        '<div class="mini-rows review-rows">'+
+        countRowHTML("Name",reviewName)+
+        countRowHTML("Class & board",[d.classGrade,d.board].filter(Boolean).join(" · ")||"Not set")+
+        (d.stream?countRowHTML("Stream",d.stream):"")+
+        (d.school?countRowHTML("School",d.school):"")+
+        countRowHTML("Subjects",d.subjects.length?d.subjects.join(", "):"None selected")+
+        countRowHTML("Target",[d.targetExam,d.targetYear].filter(Boolean).join(" · ")||"Not set")+
+        countRowHTML("Daily goal",fmtMinutes(Number(d.dailyGoal)||0))+
+        countRowHTML("Weekly goal",fmtMinutes(Number(d.weeklyGoal)||0))+
+        '</div>';
+      actions='<button type="button" class="btn" data-action="ob-back">Back</button><button type="button" class="btn primary" data-action="ob-next">Complete setup</button>';
     }else{
       var name=d.displayName||(d.fullName?d.fullName.split(/\s+/)[0]:"");
       body='<div class="ob-centre"><span class="avatar avatar-xl" id="obAvatarPreview">'+avatarInnerHTML({avatar:d.avatar,displayName:d.displayName,fullName:d.fullName})+'</span>'+
         '<h2 id="onboardingTitle">You are all set'+(name?", "+esc(name):"")+'</h2>'+
-        '<p class="lead">Your personal study space is ready'+(d.subjects.length?" with "+d.subjects.length+" subject"+(d.subjects.length===1?"":"s"):"")+
+        '<p class="lead">Your personalised Studify is ready'+(d.subjects.length?" with "+d.subjects.length+" subject"+(d.subjects.length===1?"":"s"):"")+
         '. Plan your first session, start a focus timer, or explore your dashboard.</p></div>';
       actions='<button type="button" class="btn primary" data-action="ob-finish">Go to my dashboard</button>';
     }
     box.innerHTML=progress+body+
       '<div class="form-error" id="obError" role="alert"></div>'+
       '<div class="onboarding-actions">'+actions+'</div>'+
-      (step<5?'<button type="button" class="btn onboarding-skip" data-action="ob-skip-step">Skip this step</button>'+
+      (step<6?'<button type="button" class="btn onboarding-skip" data-action="ob-skip-step">Skip this step</button>'+
         '<button type="button" class="link-btn onboarding-skip" data-action="ob-skip-all">Skip setup for now</button>':"");
     var first=box.querySelector("input:not([type=hidden])");
     if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
@@ -4757,7 +4995,7 @@
      "todaySub","todayBig","todayProgressText","weekSub","ttTitle","ttSummary","syllabusOverallText",
      "syllabusOverallBig","calTitle","calDayTitle","doneSub","confirmTitle","confirmMessage",
      "timerStatus","syncStatus","headerDate","sessionSubject","subjectColours","todayRings",
-     "profilePrompt","academicOverview","examCountdown","menuName","menuEmail","moreProfileName",
+     "profilePrompt","profileOverview","examCountdown","weekSummary","pfSubjectChips","menuName","menuEmail","moreProfileName",
      "moreProfileMeta","onboardingContent","pfSubjects","notifStatus"].forEach(function(id){
       var el=clone.querySelector("#"+id);
       if(el) el.innerHTML="";
@@ -5093,13 +5331,43 @@
       var st=$("avatarStatus"); if(st) st.textContent="Photo will be removed when you save your profile.";
       var rmBtn=$("avatarRemoveBtn"); if(rmBtn) rmBtn.hidden=true;
     }
+    else if(action==="pf-subject-toggle"){
+      var pfName=el.getAttribute("data-name");
+      var existing=null;
+      state.subjects.forEach(function(x){ if(x.name.toLowerCase()===pfName.toLowerCase()) existing=x; });
+      if(!existing){
+        state.subjects.push({id:uid(),name:pfName,colour:COLOURS[state.subjects.length%COLOURS.length].value,weeklyGoal:null,examDate:null});
+        mutate(pfName+" added to your subjects.");
+      }else{
+        var tc=state.syllabus.filter(function(t){return t.subjectId===existing.id;}).length;
+        confirmDialog("Remove "+existing.name+"?",
+          "This deletes the subject and its "+tc+" syllabus topic"+(tc===1?"":"s")+". Its sessions stay as General study. This is never done automatically.",
+          "Remove subject",
+          function(){
+            state.subjects=state.subjects.filter(function(x){return x.id!==existing.id;});
+            state.syllabus=state.syllabus.filter(function(t){return t.subjectId!==existing.id;});
+            state.sessions.forEach(function(x){ if(x.subjectId===existing.id) x.subjectId=null; });
+            mutate(existing.name+" removed.");
+          },true);
+      }
+    }
+    else if(action==="pf-add-custom-subject"){
+      var custEl=$("pfCustomSubject"), custName=custEl?custEl.value.trim().slice(0,60):"";
+      if(!custName){ toast("Type a subject name first."); if(custEl) custEl.focus(); return; }
+      if(state.subjects.some(function(x){return x.name.toLowerCase()===custName.toLowerCase();})){
+        toast(custName+" is already in your subjects."); return;
+      }
+      state.subjects.push({id:uid(),name:custName,colour:COLOURS[state.subjects.length%COLOURS.length].value,weeklyGoal:null,examDate:null});
+      if(custEl) custEl.value="";
+      mutate(custName+" added to your subjects.");
+    }
     else if(action==="notifications-toggle") toggleNotifications();
     else if(action==="reopen-onboarding") openOnboarding(0,true);
     else if(action==="ob-next"){
       var obErr=validateOnboardingStep();
       if(obErr){ showError("obError",obErr); return; }
       applyOnboardingDraft(onboardingStep===3);
-      onboardingStep=Math.min(5,onboardingStep+1);
+      onboardingStep=Math.min(6,onboardingStep+1);
       renderOnboarding();
     }
     else if(action==="ob-back"){
@@ -5110,11 +5378,20 @@
     else if(action==="ob-skip-step"){
       collectOnboardingStep();
       applyOnboardingDraft(false);
-      onboardingStep=Math.min(5,onboardingStep+1);
+      onboardingStep=Math.min(6,onboardingStep+1);
       renderOnboarding();
     }
     else if(action==="ob-skip-all") finishOnboarding(true);
     else if(action==="ob-finish") finishOnboarding(false);
+    else if(action==="ob-add-custom-subject"){
+      collectOnboardingStep();
+      var obCust=onboardingDraft.customSubject.trim().slice(0,60);
+      if(!obCust){ toast("Type a subject name first."); return; }
+      if(!onboardingDraft.subjects.some(function(n){return n.toLowerCase()===obCust.toLowerCase();}))
+        onboardingDraft.subjects.push(obCust);
+      onboardingDraft.customSubject="";
+      renderOnboarding();
+    }
     else if(action==="ob-subject"){
       collectOnboardingStep();
       var sName=el.getAttribute("data-name");
@@ -5224,6 +5501,18 @@
         renderOnboarding();
       });
     }
+    if(el.getAttribute&&el.getAttribute("data-smart-select")){
+      var customEl=$(el.getAttribute("data-smart-select"));
+      if(customEl){
+        customEl.hidden=!(el.value==="Other"||el.value==="custom");
+        if(!customEl.hidden) customEl.focus();
+      }
+      profileFormDirty=true;
+      if(el.id==="pfClassGrade"||el.id==="pfStream"||el.id==="pfBoard") renderProfileSubjects();
+      if(el.id==="obClassGrade"||el.id==="obStream"||el.id==="obBoard"){
+        collectOnboardingStep(); renderOnboarding();
+      }
+    }
     if(el.id==="ttDate" && parseDate(el.value)){
       timetableDate=el.value;
       renderTimetable();
@@ -5231,6 +5520,18 @@
   });
   document.addEventListener("input",function(e){
     if(e.target&&e.target.closest&&e.target.closest("#profileForm")) profileFormDirty=true;
+    if(e.target&&e.target.id==="pfSubjectSearch"){
+      pfSubjectQuery=e.target.value; renderProfileSubjects();
+      var searchEl=$("pfSubjectSearch");
+      if(searchEl&&document.activeElement!==searchEl) searchEl.focus();
+    }
+    if(e.target&&e.target.id==="obSubjectSearch"&&onboardingDraft){
+      onboardingDraft.subjectQuery=e.target.value;
+      var pos=e.target.selectionStart;
+      renderOnboarding();
+      var obSearch=$("obSubjectSearch");
+      if(obSearch){ obSearch.focus(); try{obSearch.setSelectionRange(pos,pos);}catch(err){} }
+    }
   });
   $("importFile").addEventListener("change",function(e){
     var file=e.target.files&&e.target.files[0];
@@ -5451,6 +5752,11 @@
     examCountdownIn: examCountdownIn,
     validateAvatarFile: validateAvatarFile,
     validateProfileValues: validateProfileValues,
+    subjectSuggestionsFor: subjectSuggestionsFor,
+    resolveSmartValue: resolveSmartValue,
+    streamRelevant: streamRelevant,
+    greetingText: greetingText,
+    academicYearOptions: academicYearOptions,
     applyAppearance: applyAppearance,
     appearancePref: appearancePref
   };
