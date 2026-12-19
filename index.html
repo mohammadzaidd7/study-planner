@@ -956,6 +956,113 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none !important;animation:none !important}
   }
+
+  /* ============================================================
+     Permanent 5-tab mobile navigation + More sheet.
+     Mobile: Today / Schedule / Subjects / Focus / More only.
+     Syllabus, Chat, Analytics, Calendar live in the More sheet
+     on mobile and in the bar/sidebar from 760px up.
+     ============================================================ */
+  .nav-label{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+  @media(max-width:759px){
+    .main-nav{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+      position:fixed;left:12px;right:12px;top:auto;z-index:40;
+      bottom:calc(10px + env(safe-area-inset-bottom,0px));
+      margin:0;padding:6px;box-sizing:border-box;
+    }
+    .main-nav .nav-secondary,.main-nav .nav-extra,.main-nav .nav-side-label{display:none}
+    .main-nav button{
+      width:100%;min-width:0;min-height:58px;padding:6px 2px;gap:3px;
+      flex-direction:column;align-items:center;justify-content:center;
+      font-size:10.5px;font-weight:600;letter-spacing:0;box-sizing:border-box;
+    }
+    .main-nav button svg{width:22px;height:22px;flex:0 0 auto}
+    .main-nav button:active{transform:none}
+    .app{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+  }
+  @media(max-width:430px){
+    .main-nav{left:8px;right:8px;padding:5px;border-radius:24px}
+    .main-nav button{font-size:10px;min-height:56px;border-radius:18px}
+  }
+  /* Narrowest phones: full-bleed bar so each of the 5 tabs
+     keeps a full 64px column at 320px viewport width */
+  @media(max-width:360px){
+    .main-nav{
+      left:0;right:0;bottom:0;border-left:0;border-right:0;border-bottom:0;
+      border-radius:24px 24px 0 0;
+      padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));
+    }
+    .app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  }
+  /* Landscape phones: same 5-tab dock, compact */
+  @media(orientation:landscape) and (max-height:560px) and (max-width:1023px){
+    .main-nav{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+      position:fixed;left:10px;right:10px;top:auto;z-index:40;margin:0;padding:5px;
+      bottom:calc(8px + env(safe-area-inset-bottom,0px));box-sizing:border-box;
+    }
+    .main-nav .nav-secondary,.main-nav .nav-extra,.main-nav .nav-side-label{display:none}
+    .main-nav button{
+      width:100%;min-width:0;min-height:52px;padding:5px 2px;gap:2px;
+      flex-direction:column;align-items:center;justify-content:center;
+      font-size:10px;font-weight:600;letter-spacing:0;box-sizing:border-box;
+    }
+    .main-nav button svg{width:20px;height:20px;flex:0 0 auto}
+    .main-nav button:active{transform:none}
+    .app{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  }
+  /* Tablet index bar + desktop sidebar: every section visible */
+  @media(min-width:760px){
+    .main-nav .nav-secondary,.main-nav .nav-extra{display:flex}
+    .nav-label{display:inline;overflow:visible}
+  }
+  @media(min-width:760px) and (max-width:1023px) and (min-height:561px){
+    .main-nav{display:flex}
+  }
+  @media(min-width:1024px){
+    .main-nav{display:flex;flex-direction:column}
+  }
+
+  /* More bottom sheet (Liquid Glass) */
+  .more-overlay{align-items:flex-end;padding:0}
+  .more-sheet{
+    width:100%;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;
+    border-radius:28px 28px 0 0;
+    padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));
+    box-sizing:border-box;
+  }
+  .more-grabber{width:40px;height:5px;border-radius:999px;background:var(--line);margin:2px auto 12px}
+  .more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .more-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .more-close{
+    width:36px;height:36px;flex:0 0 auto;border:0;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;background:var(--card-2);color:var(--muted);
+  }
+  .more-close svg{width:16px;height:16px}
+  .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .more-item{
+    display:flex;align-items:center;gap:12px;min-height:72px;padding:12px;
+    border:1px solid var(--glass-border);border-radius:18px;cursor:pointer;text-align:left;
+    background:var(--card);color:var(--ink);font:inherit;box-sizing:border-box;min-width:0;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .more-item:active{transform:scale(.98)}
+  .more-icon{
+    width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;
+    background:var(--blue-soft);color:var(--blue);
+  }
+  .more-icon svg{width:21px;height:21px}
+  .more-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .more-label{font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .more-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .more-item[aria-current="true"]{background:var(--blue-soft);border-color:var(--blue)}
+  .more-item[aria-current="true"] .more-label{color:var(--blue)}
+  @media(max-width:359px){.more-grid{grid-template-columns:minmax(0,1fr)}}
+  @media(min-width:620px){
+    .more-overlay{align-items:center;padding:20px}
+    .more-sheet{width:min(560px,calc(100vw - 40px));border-radius:28px;padding-bottom:22px}
+  }
 </style>
 </head>
 <body>
@@ -993,41 +1100,41 @@
   <nav class="main-nav" role="tablist" aria-label="Studify sections">
     <button type="button" role="tab" data-action="nav" data-view="today" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-      Today
+      <span class="nav-label">Today</span>
     </button>
-    <button type="button" role="tab" data-action="nav" data-view="timetable" aria-selected="false" aria-label="Daily timetable">
+    <button type="button" role="tab" data-action="nav" data-view="timetable" aria-selected="false" aria-label="Schedule">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v3l2 1.5"/></svg>
-      Timetable
+      <span class="nav-label">Schedule</span>
     </button>
     <button type="button" role="tab" data-action="nav" data-view="subjects" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      Subjects
+      <span class="nav-label">Subjects</span>
     </button>
-    <button type="button" role="tab" data-action="nav" data-view="syllabus" aria-selected="false" aria-label="Syllabus checklist">
+    <button type="button" role="tab" class="nav-secondary" data-action="nav" data-view="syllabus" aria-selected="false" aria-label="Syllabus checklist">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg>
-      Syllabus
+      <span class="nav-label">Syllabus</span>
     </button>
     <button type="button" role="tab" data-action="nav" data-view="focus" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
-      Focus
+      <span class="nav-label">Focus</span>
     </button>
-    <button type="button" role="tab" data-action="nav" data-view="chat" aria-selected="false" aria-label="Study assistant chat">
+    <button type="button" role="tab" class="nav-secondary" data-action="nav" data-view="chat" aria-selected="false" aria-label="Study assistant chat">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Chat
+      <span class="nav-label">Chat</span>
     </button>
     <span class="nav-side-label" aria-hidden="true">Insights</span>
     <button type="button" role="tab" class="nav-extra" data-action="nav" data-view="analytics" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-      Analytics
+      <span class="nav-label">Analytics</span>
     </button>
     <button type="button" role="tab" class="nav-extra" data-action="nav" data-view="calendar" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-      Calendar
+      <span class="nav-label">Calendar</span>
     </button>
     <span class="nav-side-label" aria-hidden="true">Account</span>
-    <button type="button" role="tab" data-action="nav" data-view="more" aria-selected="false">
+    <button type="button" role="tab" class="nav-more" id="navMoreBtn" data-action="nav" data-view="more" aria-selected="false" aria-haspopup="dialog" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
-      More
+      <span class="nav-label">More</span>
     </button>
   </nav>
 
@@ -1050,7 +1157,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               Plan a session
             </button>
-            <button type="button" class="btn" data-action="nav" data-view="timetable">See today&rsquo;s timetable</button>
+            <button type="button" class="btn" data-action="nav" data-view="timetable">See today&rsquo;s schedule</button>
             <button type="button" class="btn" data-action="nav" data-view="focus">Start focus timer</button>
           </div>
         </article>
@@ -1101,10 +1208,10 @@
     </section>
 
     <!-- TIMETABLE -->
-    <section class="view" id="view-timetable" aria-label="Daily timetable">
+    <section class="view" id="view-timetable" aria-label="Schedule">
       <div class="section-head">
         <div>
-          <h2>Daily timetable</h2>
+          <h2>Schedule</h2>
           <p>Your sessions for one day, in time order.</p>
         </div>
         <div class="spacer"></div>
@@ -1242,7 +1349,7 @@
         </div>
       </div>
 
-      <article class="card">
+      <article class="card" id="moreAccount">
         <h2>Your account</h2>
         <p class="sub">Signed in as <strong id="moreEmail"></strong>. Your entries sync to your cloud account, so you can log in on another phone or tablet and pick up where you left off. Sync needs an internet connection; changes made offline save on this device and sync when you are back online.</p>
         <p class="sub" id="syncDetail" role="status"></p>
@@ -1272,7 +1379,7 @@
         </form>
       </article>
 
-      <article class="card" style="margin-top:16px">
+      <article class="card" id="moreSettings" style="margin-top:16px">
         <h2>Study goals &amp; settings</h2>
         <p class="sub">Set daily and weekly study targets. Progress is measured from your completed sessions and shown on the dashboard and in Analytics. A study day for your streak is any day with at least one completed session.</p>
         <form id="goalsForm" novalidate>
@@ -1296,7 +1403,7 @@
         </div>
       </article>
 
-      <article class="card" style="margin-top:16px">
+      <article class="card" id="moreBackup" style="margin-top:16px">
         <h2>Backup</h2>
         <p class="sub">Your subjects, sessions, syllabus checklist and chat save automatically and sync to your cloud account. A backup file is an extra safety copy you can restore from, or use to move entries if you ever change accounts.</p>
         <div class="backup-actions">
@@ -1506,6 +1613,28 @@
     <div class="sheet-actions">
       <button type="button" class="btn" data-action="close-modal">Cancel</button>
       <button type="button" class="btn primary" id="confirmYes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- More menu (mobile secondary sections) -->
+<div class="overlay more-overlay" id="moreOverlay" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle">
+  <div class="sheet more-sheet">
+    <div class="more-grabber" aria-hidden="true"></div>
+    <div class="more-head">
+      <h2 id="moreSheetTitle">More</h2>
+      <button type="button" class="more-close" data-action="close-modal" aria-label="Close More menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="more-grid" role="list" aria-label="More sections">
+      <button type="button" class="more-item" data-action="more-nav" data-view="syllabus" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4M3 12l2 2 4-4M3 18l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><span class="more-text"><span class="more-label">Syllabus</span><span class="more-sub">Checklist & revision</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="chat" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="more-text"><span class="more-label">Chat</span><span class="more-sub">Study assistant</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="analytics" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="more-text"><span class="more-label">Analytics</span><span class="more-sub">Trends & goals</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="calendar" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="more-text"><span class="more-label">Calendar</span><span class="more-sub">Month & day view</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreSettings" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="more-text"><span class="more-label">Settings & goals</span><span class="more-sub">Daily & weekly targets</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreAccount" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span><span class="more-text"><span class="more-label">Account</span><span class="more-sub">Sync & password</span></span></button>
+      <button type="button" class="more-item" data-action="more-nav" data-view="more" data-target="moreBackup" aria-current="false"><span class="more-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span><span class="more-text"><span class="more-label">Backup & restore</span><span class="more-sub">Export & import</span></span></button>
     </div>
   </div>
 </div>
@@ -2150,9 +2279,11 @@
     if(first) setTimeout(function(){ try{first.focus();}catch(e){} },60);
   }
   function closeOverlays(){
-    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay"].forEach(function(id){
-      $(id).classList.remove("open");
+    ["subjectOverlay","sessionOverlay","doneOverlay","confirmOverlay","moreOverlay"].forEach(function(id){
+      var el=$(id); if(el) el.classList.remove("open");
     });
+    var btn=$("navMoreBtn");
+    if(btn) btn.setAttribute("aria-expanded","false");
   }
   var confirmCallback=null;
   function confirmDialog(title,message,confirmLabel,cb,danger){
@@ -2187,7 +2318,7 @@
     revision: "Revision that sticks:\n• Test yourself instead of re-reading — close the book and write or say what you remember, then check.\n• Spread revision out: revisit a topic after a day, then a few days, then a week.\n• Mix topics in one session rather than doing only one subject for hours.\n• Tick topics off in the Syllabus tab so you can see what still needs work.",
     exam: "Preparing for an exam:\n• Work backwards from the exam date and plan sessions for the topics you are least sure of first.\n• Do past-paper questions under timed conditions, then mark them honestly.\n• In the last few days, switch to light revision and early nights — sleep helps memory.\n• Set the exam date on each subject and I can tell you what is coming up.",
     motivation: "When motivation is low:\n• Shrink the task: promise yourself just 10 minutes. Starting is the hard part; you can stop after that if you must.\n• Look at your streak and weekly chart — protecting a streak is a strong motivator.\n• Study at the same time and place each day so it becomes automatic.\n• Reward yourself after a finished session, not before.",
-    timetable: "Building a timetable that works:\n• Plan sessions in the Timetable tab with real start times, and leave gaps between them.\n• Put hard subjects when your energy is highest, and easier review later.\n• Plan less than you think you can do — a finished plan beats an abandoned perfect one.\n• Review the week every Sunday and move anything you missed instead of letting it pile up.",
+    timetable: "Building a timetable that works:\n• Plan sessions in the Schedule tab with real start times, and leave gaps between them.\n• Put hard subjects when your energy is highest, and easier review later.\n• Plan less than you think you can do — a finished plan beats an abandoned perfect one.\n• Review the week every Sunday and move anything you missed instead of letting it pile up.",
     procrastination: "Beating procrastination:\n• Make the first step tiny and specific, like “open the book to chapter 4”.\n• Start a 15-minute focus timer — a deadline you can see helps.\n• Remove friction: lay out your books and close other apps before you sit down.\n• If a session keeps slipping, move it to a better time instead of feeling guilty about it.",
     memory: "Remembering more:\n• Recall actively: after studying, write down everything you remember without looking.\n• Teach the topic out loud as if explaining to a friend — gaps show up fast.\n• Connect new ideas to things you already know, with examples.\n• Revisit topics over several days instead of cramming them into one.",
     sleep: "Sleep and study:\n• Memory consolidates while you sleep, so a full night before an exam beats late cramming.\n• Keep a regular wake-up time, even on weekends.\n• Wind down screens and bright light in the last hour before bed.\n• Short daytime naps (20 minutes) can help; long late naps usually hurt night sleep.",
@@ -2330,7 +2461,7 @@
       var o = overdue[0];
       return "Start with your overdue " + sessionSubjectNameIn(st,o) + " session from " + fmtDate(o.date) +
         " (" + fmtMinutes(o.duration) + " planned)" + (overdue.length>1 ? ". You have " + overdue.length + " overdue sessions in total." : ".") +
-        "\n\nIf it no longer matters, edit or delete it in the Timetable tab so it stops hanging over you.";
+        "\n\nIf it no longer matters, edit or delete it in the Schedule tab so it stops hanging over you.";
     }
     var todayPlanned = st.sessions.filter(function(s){
       return s.date === today && s.status === "planned";
@@ -2339,7 +2470,7 @@
       var t = todayPlanned[0];
       return "You have " + todayPlanned.length + " session" + (todayPlanned.length===1?"":"s") + " planned today. Next up: " +
         sessionSubjectNameIn(st,t) + (t.startTime ? " at " + t.startTime : "") + " for " + fmtMinutes(t.duration) +
-        (t.notes ? " — " + t.notes : "") + ".\n\nOpen the Timetable tab to see your whole day, or start the Focus timer when you are ready.";
+        (t.notes ? " — " + t.notes : "") + ".\n\nOpen the Schedule tab to see your whole day, or start the Focus timer when you are ready.";
     }
     var upcoming = st.sessions.filter(function(s){
       return s.status === "planned" && s.date > today;
@@ -2409,7 +2540,7 @@
       var when = cmd.date === today ? "today" : cmd.date === addDaysStr(today,1) ? "tomorrow" : "on " + fmtDate(cmd.date);
       return "Planned: " + (cmd.subjectName || "General study") + " " + when +
         (cmd.startTime ? " at " + cmd.startTime : "") + " for " + fmtMinutes(cmd.duration) + "." + createdNote +
-        "\n\nYou can see it in the Timetable tab and mark it done there when you finish.";
+        "\n\nYou can see it in the Schedule tab and mark it done there when you finish.";
     }
     if(cmd.type === "add-topic"){
       var topicSubject = matchSubject(st, cmd.subjectName);
@@ -2514,7 +2645,7 @@
         overdueList.slice(0,6).map(function(s){
           return "• " + sessionSubjectNameIn(st,s) + " — " + fmtDate(s.date) + ", " + fmtMinutes(s.duration);
         }).join("\n") +
-        "\n\nTackle the oldest first, or reschedule them in the Timetable tab.";
+        "\n\nTackle the oldest first, or reschedule them in the Schedule tab.";
     }
     if(cmd.type === "exams"){
       var exams = st.subjects.filter(function(s){ return s.examDate; })
@@ -3702,16 +3833,49 @@
   }
 
   /* ---------- Navigation & actions ---------- */
+  var currentView="today";
+  var SECONDARY_VIEWS=["syllabus","chat","analytics","calendar","more"];
+  function isMobileNav(){
+    try{
+      return window.matchMedia("(max-width:759px), (orientation:landscape) and (max-height:560px) and (max-width:1023px)").matches;
+    }catch(e){ return window.innerWidth<760; }
+  }
+  function updateNavActive(view){
+    var mobile=isMobileNav();
+    document.querySelectorAll(".main-nav button").forEach(function(btn){
+      var bv=btn.getAttribute("data-view");
+      var selected = mobile && SECONDARY_VIEWS.indexOf(view)>-1
+        ? bv==="more"
+        : bv===view;
+      btn.setAttribute("aria-selected",String(selected));
+    });
+    document.querySelectorAll(".more-item").forEach(function(item){
+      var active=item.getAttribute("data-view")===view && !item.getAttribute("data-target");
+      item.setAttribute("aria-current",String(active));
+    });
+  }
   function switchView(view){
+    currentView=view;
     document.querySelectorAll(".view").forEach(function(el){
       el.classList.toggle("active",el.id==="view-"+view);
     });
-    document.querySelectorAll(".main-nav button").forEach(function(btn){
-      btn.setAttribute("aria-selected",String(btn.getAttribute("data-view")===view));
-    });
+    updateNavActive(view);
     if(view==="chat") renderChat();
     window.scrollTo(0,0);
   }
+  function openMoreSheet(){
+    updateNavActive(currentView);
+    var btn=$("navMoreBtn");
+    if(btn) btn.setAttribute("aria-expanded","true");
+    openOverlay("moreOverlay");
+  }
+  window.addEventListener("resize",function(){
+    if(!isMobileNav()){
+      var ov=$("moreOverlay");
+      if(ov && ov.classList.contains("open")) closeOverlays();
+    }
+    updateNavActive(currentView);
+  });
   function findSession(id){
     var found=null;
     state.sessions.forEach(function(x){ if(x.id===id) found=x; });
@@ -3723,7 +3887,22 @@
     var action=el.getAttribute("data-action");
     var id=el.getAttribute("data-id");
     if(action==="auth-mode"){ authNotice=""; renderAuth(el.getAttribute("data-mode")); }
-    else if(action==="nav") switchView(el.getAttribute("data-view"));
+    else if(action==="nav"){
+      var navView=el.getAttribute("data-view");
+      if(navView==="more" && isMobileNav()) openMoreSheet();
+      else switchView(navView);
+    }
+    else if(action==="more-nav"){
+      var moreTarget=el.getAttribute("data-target");
+      closeOverlays();
+      switchView(el.getAttribute("data-view"));
+      if(moreTarget){
+        setTimeout(function(){
+          var t=$(moreTarget);
+          if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
+        },60);
+      }
+    }
     else if(action==="logout") doLogout();
     else if(action==="sync-now"){
       toast(isOnline() ? "Syncing…" : "You are offline. Changes will sync when you reconnect.");
@@ -3966,7 +4145,7 @@
   function paletteCommands(){
     var cmds=[
       {label:"Go to Today (dashboard)",hint:"Page",run:function(){switchView("today");}},
-      {label:"Go to Timetable",hint:"Page",run:function(){switchView("timetable");}},
+      {label:"Go to Schedule",hint:"Page",run:function(){switchView("timetable");}},
       {label:"Go to Subjects",hint:"Page",run:function(){switchView("subjects");}},
       {label:"Go to Syllabus & revision",hint:"Page",run:function(){switchView("syllabus");}},
       {label:"Go to Focus timer",hint:"Page",run:function(){switchView("focus");}},
